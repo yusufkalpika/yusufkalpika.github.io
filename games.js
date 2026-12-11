@@ -30,8 +30,8 @@ window.GAMES = [
   {
     id: 'rambu-lalu-lintas',
     title: 'Rambu Jalan',
-    desc: 'Kenali rambu lalu lintas Indonesia sambil berkendara atau berjalan kaki. Ada zebra cross, lampu lalu lintas, kuis arti rambu, dan Buku Rambu.',
-    tags: ['Belajar', 'Rambu', 'Jalan kaki'],
+    desc: 'Free play lalu lintas Indonesia: rambu & lampu mengikat. Lampu merah, STOP, zebra cross, batas kecepatan, dilarang parkir. Melanggar = layar sirine polisi!',
+    tags: ['Belajar', 'Rambu', 'Free play'],
     img: 'rambu.jpg',
     url: 'https://yusufkalpika.github.io/rambu-lalu-lintas/',
     status: 'live',
