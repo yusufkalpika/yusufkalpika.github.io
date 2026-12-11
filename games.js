@@ -18,4 +18,13 @@ window.GAMES = [
     url: 'https://yusufkalpika.github.io/jelajah-roda/',
     status: 'live',
   },
+  {
+    id: 'labirin',
+    title: 'Labirin Roda',
+    desc: 'Labirin tampak atas: kemudikan kendaraan dari Jelajah Roda lewat lorong semak sampai ke bianglala. Ada petunjuk, level bertambah besar, dan catatan waktu.',
+    tags: ['Puzzle', 'Berkendara', 'Santai'],
+    img: 'labirin.jpg',
+    url: 'https://yusufkalpika.github.io/labirin-roda/',
+    status: 'live',
+  },
 ];
