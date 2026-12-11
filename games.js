@@ -28,12 +28,12 @@ window.GAMES = [
     status: 'live',
   },
   {
-    id: 'antar-barang',
-    title: 'Antar Barang',
-    desc: 'Kota mini: antar paket, jemput penumpang, padamkan api, dan misi lain sesuai kendaraan. Ada bintang, level, dan catatan waktu terbaik.',
-    tags: ['Misi', 'Berkendara', 'Kota'],
-    img: 'antar.jpg',
-    url: 'https://yusufkalpika.github.io/antar-barang/',
+    id: 'rambu-lalu-lintas',
+    title: 'Rambu Jalan',
+    desc: 'Kenali rambu lalu lintas Indonesia sambil berkendara atau berjalan kaki. Ada zebra cross, lampu lalu lintas, kuis arti rambu, dan Buku Rambu.',
+    tags: ['Belajar', 'Rambu', 'Jalan kaki'],
+    img: 'rambu.jpg',
+    url: 'https://yusufkalpika.github.io/rambu-lalu-lintas/',
     status: 'live',
   },
 ];
