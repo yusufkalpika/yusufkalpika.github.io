@@ -27,4 +27,13 @@ window.GAMES = [
     url: 'https://yusufkalpika.github.io/labirin-roda/',
     status: 'live',
   },
+  {
+    id: 'antar-barang',
+    title: 'Antar Barang',
+    desc: 'Kota mini: antar paket, jemput penumpang, padamkan api, dan misi lain sesuai kendaraan. Ada bintang, level, dan catatan waktu terbaik.',
+    tags: ['Misi', 'Berkendara', 'Kota'],
+    img: 'antar.jpg',
+    url: 'https://yusufkalpika.github.io/antar-barang/',
+    status: 'live',
+  },
 ];
