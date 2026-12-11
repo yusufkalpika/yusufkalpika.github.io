@@ -14,9 +14,8 @@ window.GAMES = [
     title: 'Jelajah Roda',
     desc: 'Menyusuri bukit, lembah, dan sungai dengan mobil, bus, truk, polisi, atau pemadam. Warna dan aksesoris bisa diganti.',
     tags: ['3D', 'Berkendara'],
-    img: '',
-    emoji: '🚙',
-    url: '',
-    status: 'soon',
+    img: 'jelajah.jpg',
+    url: 'https://yusufkalpika.github.io/jelajah-roda/',
+    status: 'live',
   },
 ];
