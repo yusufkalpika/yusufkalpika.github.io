@@ -45,4 +45,13 @@ window.GAMES = [
     url: 'https://yusufkalpika.github.io/balok-ceria/',
     status: 'live',
   },
+  {
+    id: 'kebun-binatang',
+    title: 'Kebun Binatang Keliling',
+    desc: 'Setir mobil safari keliling kebun binatang 3D. Dekati 12 hewan, dengar suara dan namanya, lalu kumpulkan di album.',
+    tags: ['3D', 'Berkendara', 'Belajar'],
+    img: 'kebun.jpg',
+    url: 'https://yusufkalpika.github.io/kebun-binatang/',
+    status: 'live',
+  },
 ];
