@@ -36,4 +36,13 @@ window.GAMES = [
     url: 'https://yusufkalpika.github.io/rambu-lalu-lintas/',
     status: 'live',
   },
+  {
+    id: 'balok-ceria',
+    title: 'Balok Ceria',
+    desc: 'Susun balok warna-warni di papan 3D: tumpuk, putar, dan hapus sesukamu. Ada contoh rumah, menara pelangi, dan kereta.',
+    tags: ['3D', 'Kreatif', 'Santai'],
+    img: 'balok.jpg',
+    url: 'https://yusufkalpika.github.io/balok-ceria/',
+    status: 'live',
+  },
 ];
