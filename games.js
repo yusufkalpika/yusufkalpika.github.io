@@ -39,7 +39,7 @@ window.GAMES = [
   {
     id: 'balok-ceria',
     title: 'Balok Ceria',
-    desc: 'Susun balok warna-warni di papan 3D: tumpuk, putar, dan hapus sesukamu. Ada contoh rumah, menara pelangi, dan kereta.',
+    desc: 'Susun 18 bentuk balok warna-warni di papan 3D yang ukurannya bisa diganti. Ada 10 bangunan jadi: rumah, istana, roket, kapal, dan lainnya.',
     tags: ['3D', 'Kreatif', 'Santai'],
     img: 'balok.jpg',
     url: 'https://yusufkalpika.github.io/balok-ceria/',
