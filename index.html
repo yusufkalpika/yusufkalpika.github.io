@@ -43,6 +43,8 @@ a.card:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
 .card.soon{opacity:.78}
 .card.soon .play{background:rgba(255,255,255,.1);color:var(--muted);font-weight:500}
 footer{padding:20px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .owner{display:block;margin-top:6px}
+footer .owner b{color:var(--accent);font-weight:800}
 
 /* ===== Animasi ===== */
 .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -98,7 +100,7 @@ a.card:hover .thumb::after{transform:scale(1.06)}
     <p>Kumpulan game 3D yang jalan langsung di browser, di HP maupun komputer. Tanpa unduh.</p>
   </header>
   <main class="grid" id="grid" aria-live="polite"></main>
-  <footer>Dibuat dengan Three.js. Game baru akan muncul di sini.</footer>
+  <footer>Dibuat dengan Three.js. Game baru akan muncul di sini.<span class="owner">Pemilik &amp; pembuat: <b>Dresthia Yusuf Kalpika Wiratama</b></span></footer>
 </div>
 <script src="games.js?v=6"></script>
 <script>
