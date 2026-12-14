@@ -81,9 +81,9 @@ a.card:hover .thumb::after{transform:scale(1.06)}
 .consts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .const{position:absolute;left:0;width:var(--w);animation:cdrift var(--t) linear infinite;animation-delay:var(--dl);will-change:transform}
 .const svg{display:block;width:100%;height:auto;overflow:visible}
-.const path{fill:none;stroke:rgba(190,220,255,.38);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+.const path{fill:none;stroke:rgba(190,220,255,.2);stroke-width:.6;stroke-linecap:round;stroke-linejoin:round;
  stroke-dasharray:1;stroke-dashoffset:1;animation:cdraw 16s ease-in-out infinite;animation-delay:var(--dl2)}
-.const circle{fill:#fff;filter:drop-shadow(0 0 3px rgba(180,220,255,.9));animation:twinkle var(--d,3s) ease-in-out infinite}
+.const circle{fill:rgba(255,255,255,.75);filter:drop-shadow(0 0 2px rgba(180,220,255,.5));animation:twinkle var(--d,3s) ease-in-out infinite}
 @keyframes cdrift{from{transform:translateX(calc(-1 * var(--w) - 20px))}to{transform:translateX(calc(100vw + 20px))}}
 @keyframes cdraw{0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}35%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.consts{display:none}}
@@ -124,7 +124,7 @@ a.card:hover .thumb::after{transform:scale(1.06)}
       if(line.length>1&&(line[0][0]!==line[1][0]||line[0][1]!==line[1][1]))
         paths+='<path pathLength="1" d="M'+line.map(function(p){return p[0]+' '+p[1];}).join(' L')+'"/>';
       line.forEach(function(p){var k=p[0]+','+p[1];if(!seen[k]){seen[k]=1;
-        dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(1.4+Math.random()*1.1).toFixed(1)+'" style="--d:'+(2+Math.random()*3).toFixed(1)+'s;animation-delay:-'+(Math.random()*4).toFixed(1)+'s"/>';}});
+        dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(0.8+Math.random()*0.6).toFixed(1)+'" style="--d:'+(2+Math.random()*3).toFixed(1)+'s;animation-delay:-'+(Math.random()*4).toFixed(1)+'s"/>';}});
     });
     var w=small?110+Math.random()*30:160+Math.random()*70, dur=small?70+Math.random()*30:95+Math.random()*40;
     var top=4+((i*37)%80)+Math.random()*6;
