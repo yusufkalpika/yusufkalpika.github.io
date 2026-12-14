@@ -54,4 +54,13 @@ window.GAMES = [
     url: 'https://yusufkalpika.github.io/kebun-binatang/',
     status: 'live',
   },
+  {
+    id: 'beres-beres',
+    title: 'Ayo Beres-Beres!',
+    desc: 'Rapikan kamar, ruang main, dan dapur 3D. Ketuk mainan, baju, buku, atau piring yang berserakan, lalu bawa ke tempatnya. Namanya dibacakan dan ada bintang.',
+    tags: ['3D', 'Belajar', 'Santai'],
+    img: 'beres.jpg',
+    url: 'https://yusufkalpika.github.io/beres-beres/',
+    status: 'live',
+  },
 ];
