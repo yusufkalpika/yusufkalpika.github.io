@@ -63,4 +63,14 @@ window.GAMES = [
     url: 'https://yusufkalpika.github.io/beres-beres/',
     status: 'live',
   },
+  {
+    id: 'puzzle-gambar',
+    title: 'Puzzle Gambar',
+    desc: 'Susun 9 potongan sampai gambarnya jadi: kucing, mobil, roket, bianglala, dan lainnya. Seret atau ketuk potongan, ada bantuan bayangan dan hadiah konfeti.',
+    tags: ['Puzzle', 'Belajar', 'Santai'],
+    img: 'puzzle.jpg',
+    url: 'https://yusufkalpika.github.io/puzzle-gambar/',
+    status: 'live',
+    emoji: '🧩',
+  },
 ];
