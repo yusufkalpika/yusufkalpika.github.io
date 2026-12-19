@@ -37,6 +37,18 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
 .keys button{margin:0;padding:14px 0;font-size:22px;background:rgba(255,255,255,.1);color:var(--fg)}
 .q{font-size:30px;font-weight:700;text-align:center;margin:10px 0 0;color:var(--accent)}
 [hidden]{display:none!important}
+.link{background:none;border:0;color:var(--accent2);font-weight:600;padding:6px 0;width:auto;margin:14px auto 0;display:block;font-size:15px;text-decoration:underline}
+.help{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);font-size:14.5px;color:var(--muted)}
+.help b{color:var(--fg)}
+.help ul{margin:6px 0 0;padding-left:18px}
+.avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.avatars button{margin:0;padding:8px 0;font-size:24px;background:rgba(255,255,255,.08);border:2px solid transparent}
+.avatars button.on{border-color:var(--accent);background:rgba(255,209,102,.18)}
+select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#141a47;color:var(--fg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card2{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06)}
+.card2 div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15px}
+.card2 span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -50,6 +62,7 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
     <div class="q" id="g-q">…</div>
     <div class="keys" id="g-keys"></div>
     <div class="msg" id="g-msg" role="alert"></div>
+    <button class="link" id="b-guest" type="button">Main dulu tanpa akun</button>
   </section>
 
   <!-- 2. Email -->
@@ -76,15 +89,52 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
       <button id="b-verify" type="submit">Masuk</button>
     </form>
     <button class="ghost" id="b-resend" type="button" disabled>Kirim ulang kode</button>
-    <button class="ghost" id="b-change" type="button">Ganti email</button>
     <div class="msg" id="c-msg" role="alert"></div>
+    <div class="help">
+      <b>Belum dapat email?</b>
+      <ul>
+        <li>Di email yang sama ada tombol <b>Masuk sekarang</b>, bisa diketuk tanpa mengetik kode.</li>
+        <li>Cek folder Spam atau Promosi.</li>
+        <li>Tunggu 1 menit, lalu ketuk Kirim ulang kode.</li>
+      </ul>
+    </div>
+    <button class="link" id="b-change" type="button">Ganti email</button>
+    <button class="link" id="b-guest2" type="button">Main dulu tanpa akun</button>
+  </section>
+
+  <!-- 3b. Profil (boleh dilewati) -->
+  <section id="s-profil" hidden>
+    <h1>Profil keluarga</h1>
+    <p>Supaya sapaan di game pas. Cukup nama panggilan, tanpa nama lengkap.</p>
+    <form id="f-profil" novalidate>
+      <label for="p-parent">Nama Ayah/Bunda</label>
+      <input id="p-parent" type="text" maxlength="60" autocomplete="given-name" placeholder="mis. Bunda Sari">
+      <div class="row">
+        <div><label for="p-child">Panggilan anak</label>
+          <input id="p-child" type="text" maxlength="30" autocomplete="off" placeholder="mis. Adik"></div>
+        <div><label for="p-age">Usia anak</label>
+          <select id="p-age"><option value="">Pilih</option></select></div>
+      </div>
+      <label>Gambar profil</label>
+      <div class="avatars" id="p-avatars"></div>
+      <button id="b-psave" type="submit">Simpan dan main</button>
+    </form>
+    <button class="link" id="b-pskip" type="button">Lewati dulu</button>
+    <div class="msg" id="p-msg" role="alert"></div>
   </section>
 
   <!-- 4. Sudah login: akun -->
   <section id="s-akun" hidden>
     <h1>Akun orang tua</h1>
-    <p>Masuk sebagai <b id="a-email"></b>. Progres main tersimpan di akun ini.</p>
+    <p>Progres main tersimpan di akun ini dan tetap masuk di perangkat ini sampai kamu keluar.</p>
+    <div class="card2" id="a-card">
+      <div><span>Email</span><b id="a-email"></b></div>
+      <div><span>Ayah/Bunda</span><b id="a-parent">-</b></div>
+      <div><span>Anak</span><b id="a-child">-</b></div>
+      <div><span>Usia</span><b id="a-age">-</b></div>
+    </div>
     <button id="b-play" type="button">Main sekarang</button>
+    <button class="ghost" id="b-edit" type="button">Ubah profil</button>
     <button class="ghost" id="b-out" type="button">Keluar</button>
     <button class="danger" id="b-del" type="button">Hapus akun dan semua progres</button>
     <div class="msg" id="a-msg" role="alert"></div>
@@ -93,7 +143,7 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
   <p class="small"><a href="/privasi/">Kebijakan Privasi</a></p>
 </main>
 
-<script src="/rm/rm-save.js?v=1"></script>
+<script src="/rm/rm-save.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -103,7 +153,7 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
   var timer = null;
 
   function show(id) {
-    ['s-gate', 's-email', 's-code', 's-akun'].forEach(function (s) { $(s).hidden = s !== id; });
+    ['s-gate', 's-email', 's-code', 's-profil', 's-akun'].forEach(function (s) { $(s).hidden = s !== id; });
   }
   function msg(el, text, ok) { $(el).textContent = text || ''; $(el).className = 'msg' + (ok ? ' ok' : ''); }
   function nice(e) {
@@ -149,8 +199,8 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
   function send() {
     $('b-send').disabled = true;
     msg('e-msg', '');
-    return RM.sendCode(email).then(function () {
-      $('c-info').textContent = 'Kode sudah dikirim ke ' + email + '. Cek juga folder spam.';
+    return RM.sendCode(email, next).then(function () {
+      $('c-info').textContent = 'Kode 6 angka sudah dikirim ke ' + email + '.';
       $('code').value = '';
       show('s-code'); $('code').focus(); cooldown();
     }).catch(function (e) { msg($('s-code').hidden ? 'e-msg' : 'c-msg', nice(e)); })
@@ -169,14 +219,14 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
     var c = $('code').value.replace(/\D/g, '');
     if (c.length < 6) { msg('c-msg', 'Kode berisi 6 angka.'); return; }
     $('b-verify').disabled = true; msg('c-msg', 'Memeriksa…', true);
-    RM.verifyCode(email, c).then(function () { location.replace(next); })
+    RM.verifyCode(email, c).then(afterLogin)
       .catch(function (e) { msg('c-msg', nice(e)); $('b-verify').disabled = false; });
   };
   $('code').addEventListener('input', function () {
     this.value = this.value.replace(/\D/g, '');
     if (this.value.length === 6) $('f-code').requestSubmit();
   });
-  $('b-resend').onclick = function () { msg('c-msg', ''); RM.sendCode(email).then(function () { msg('c-msg', 'Kode baru sudah dikirim.', true); cooldown(); }).catch(function (e) { msg('c-msg', nice(e)); }); };
+  $('b-resend').onclick = function () { msg('c-msg', ''); RM.sendCode(email, next).then(function () { msg('c-msg', 'Kode baru sudah dikirim.', true); cooldown(); }).catch(function (e) { msg('c-msg', nice(e)); }); };
   $('b-change').onclick = function () { show('s-email'); $('email').focus(); };
 
   $('b-play').onclick = function () { location.href = next; };
@@ -192,11 +242,66 @@ button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;
       .catch(function (e) { msg('a-msg', nice(e)); }).then(function () { $('b-del').disabled = false; });
   };
 
-  newQ();
-  RM.session().then(function (s) {
-    if (s) { $('a-email').textContent = s.user.email; show('s-akun'); }
-    else show('s-gate');
+  // --- Profil ---
+  var AV = ['🦁','🐼','🐰','🐯','🦊','🐻','🐸','🐵','🦄','🐧','🐙','🦖'], pickAv = AV[0];
+  for (var a = 1; a <= 12; a++) { var o = document.createElement('option'); o.value = a; o.textContent = a + ' tahun'; $('p-age').appendChild(o); }
+  AV.forEach(function (e) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = e; b.setAttribute('aria-label', 'Pilih ' + e);
+    b.onclick = function () { pickAv = e; [].forEach.call($('p-avatars').children, function (x) { x.className = x === b ? 'on' : ''; }); };
+    $('p-avatars').appendChild(b);
   });
+  function fillProfile(p) {
+    p = p || {};
+    $('p-parent').value = p.parent_name || ''; $('p-child').value = p.child_name || ''; $('p-age').value = p.child_age || '';
+    pickAv = p.avatar || AV[0];
+    [].forEach.call($('p-avatars').children, function (x) { x.className = x.textContent === pickAv ? 'on' : ''; });
+  }
+  var editing = false;
+  function showProfile(p, isEdit) { editing = !!isEdit; fillProfile(p); $('b-pskip').textContent = isEdit ? 'Batal' : 'Lewati dulu'; show('s-profil'); }
+  $('f-profil').onsubmit = function (ev) {
+    ev.preventDefault();
+    $('b-psave').disabled = true; msg('p-msg', '');
+    RM.saveProfile({ parent_name: $('p-parent').value.trim(), child_name: $('p-child').value.trim(), child_age: $('p-age').value, avatar: pickAv })
+      .then(function () { if (editing) openAccount(); else location.replace(next); })
+      .catch(function (e) { msg('p-msg', nice(e)); }).then(function () { $('b-psave').disabled = false; });
+  };
+  $('b-pskip').onclick = function () { if (editing) openAccount(); else location.replace(next); };
+  $('b-edit').onclick = function () { showProfile(RM.cachedProfile(), true); };
+
+  function afterLogin() {
+    var p = RM.cachedProfile();
+    if (p && (p.child_name || p.parent_name)) location.replace(next); else showProfile(null, false);
+  }
+  function openAccount() {
+    RM.session().then(function (s) {
+      if (!s) { newQ(); show('s-gate'); return; }
+      $('a-email').textContent = s.user.email;
+      var p = RM.cachedProfile() || {};
+      $('a-parent').textContent = p.parent_name || '-';
+      $('a-child').textContent = p.child_name ? (p.avatar ? p.avatar + ' ' : '') + p.child_name : '-';
+      $('a-age').textContent = p.child_age ? p.child_age + ' tahun' : '-';
+      show('s-akun');
+      RM.getProfile().then(function (q) {
+        if (!q) return;
+        $('a-parent').textContent = q.parent_name || '-';
+        $('a-child').textContent = q.child_name ? (q.avatar ? q.avatar + ' ' : '') + q.child_name : '-';
+        $('a-age').textContent = q.child_age ? q.child_age + ' tahun' : '-';
+      });
+    });
+  }
+
+  // --- Main tanpa akun ---
+  function guest() { RM.playAsGuest(); location.replace(next); }
+  $('b-guest').onclick = guest; $('b-guest2').onclick = guest;
+
+  newQ();
+  if (location.hash.indexOf('access_token') >= 0 || location.hash.indexOf('error') >= 0) {
+    $('g-q').textContent = 'Memeriksa…';
+    RM.consumeLink().then(function (s) { if (s) afterLogin(); else openAccount(); })
+      .catch(function (e) { show('s-email'); msg('e-msg', 'Tombol di email sudah tidak berlaku. Minta kode baru di sini.'); });
+  } else {
+    openAccount();
+  }
 })();
 </script>
 </body>
