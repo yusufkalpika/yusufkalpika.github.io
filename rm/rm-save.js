@@ -33,7 +33,7 @@
     'rambu-lalu-lintas': ['rambu.']
   };
 
-  var SK = 'rm-session', OWNER = 'rm-owner', SENT = 'rm-sent:';
+  var SK = 'rm-session', OWNER = 'rm-owner', SENT = 'rm-sent:', PROF = 'rm-profile', GUEST = 'rm-guest';
   var MAX = 200 * 1024;
   var ls = window.localStorage;
   var refreshing = null;
@@ -188,26 +188,67 @@
   }
 
   // ---------- Login ----------
-  function sendCode(email) {
-    return api('/auth/v1/otp', { body: { email: email, create_user: true } });
+  function afterLogin(s) {
+    ls.removeItem(GUEST);
+    return hydrate(s).then(function () { return loadProfile(s); }).then(function () { return s; });
+  }
+  // Kirim kode 6 angka + tombol "Masuk" di email yang sama (cadangan kalau kode sulit diketik).
+  function sendCode(email, next) {
+    var back = location.origin + CFG.loginPath + (next && next !== '/' ? '?next=' + encodeURIComponent(next) : '');
+    return api('/auth/v1/otp?redirect_to=' + encodeURIComponent(back), { body: { email: email, create_user: true } });
   }
   function verifyCode(email, code) {
     return api('/auth/v1/verify', { body: { type: 'email', email: email, token: code } })
-      .then(function (r) { var s = saveSession(r); return hydrate(s).then(function () { return s; }); });
+      .then(function (r) { return afterLogin(saveSession(r)); });
   }
+  // Masuk dari tombol di email: token datang di bagian # alamat.
+  function consumeLink() {
+    var h = location.hash.replace(/^#/, '');
+    if (!h) return Promise.resolve(null);
+    var q = new URLSearchParams(h);
+    if (q.get('error') || q.get('error_description')) {
+      history.replaceState(null, '', location.pathname + location.search);
+      var e = new Error(q.get('error_description') || q.get('error')); e.code = q.get('error_code'); return Promise.reject(e);
+    }
+    var at = q.get('access_token'), rt = q.get('refresh_token');
+    if (!at || !rt) return Promise.resolve(null);
+    history.replaceState(null, '', location.pathname + location.search);
+    return api('/auth/v1/user', { token: at }).then(function (u) {
+      var s = saveSession({ access_token: at, refresh_token: rt, expires_at: Number(q.get('expires_at')) || 0, expires_in: Number(q.get('expires_in')) || 3600, user: u });
+      return afterLogin(s);
+    });
+  }
+  // ---------- Profil (orang tua + anak, data minimal) ----------
+  function cachedProfile() { return readJSON(PROF); }
+  function loadProfile(s) {
+    return api('/rest/v1/profiles?select=parent_name,child_name,child_age,avatar', { token: s.access_token })
+      .then(function (rows) { var p = rows && rows[0] || null; if (p) ls.setItem(PROF, JSON.stringify(p)); else ls.removeItem(PROF); return p; })
+      .catch(function () { return cachedProfile(); });
+  }
+  function getProfile() { return getSession().then(function (s) { return s ? loadProfile(s) : null; }); }
+  function saveProfile(p) {
+    return getSession().then(function (s) {
+      if (!s) throw new Error('Belum login');
+      var row = { user_id: s.user.id, parent_name: p.parent_name || null, child_name: p.child_name || null,
+        child_age: p.child_age ? Number(p.child_age) : null, avatar: p.avatar || null };
+      return api('/rest/v1/profiles?on_conflict=user_id', { token: s.access_token, prefer: 'resolution=merge-duplicates,return=minimal', body: [row] })
+        .then(function () { delete row.user_id; ls.setItem(PROF, JSON.stringify(row)); return row; });
+    });
+  }
+  function playAsGuest() { ls.setItem(GUEST, '1'); }
   function signOut() {
     return getSession().then(function (s) {
       if (!s) return;
       return flushAll(s)
         .then(function () { return api('/auth/v1/logout', { token: s.access_token, method: 'POST' }); })
         .catch(function () {});
-    }).then(function () { clearGameData(); ls.removeItem(OWNER); dropSession(); });
+    }).then(function () { clearGameData(); ls.removeItem(OWNER); ls.removeItem(PROF); dropSession(); });
   }
   function deleteAccount() {
     return getSession().then(function (s) {
       if (!s) throw new Error('Belum login');
       return api('/rest/v1/rpc/delete_me', { token: s.access_token, body: {} });
-    }).then(function () { clearGameData(); ls.removeItem(OWNER); dropSession(); });
+    }).then(function () { clearGameData(); ls.removeItem(OWNER); ls.removeItem(PROF); dropSession(); });
   }
 
   function safeNext(n) {
@@ -223,14 +264,15 @@
   var GAME = me && me.getAttribute('data-game');
 
   function addAccountButton(s) {
+    var prof = s && cachedProfile();
     if (!document.body) { document.addEventListener('DOMContentLoaded', function () { addAccountButton(s); }); return; }
     if (document.getElementById('rm-akun')) return;
     var a = document.createElement('a');
     a.id = 'rm-akun';
     a.href = CFG.loginPath;
-    a.title = 'Akun orang tua: ' + s.user.email;
-    a.setAttribute('aria-label', 'Akun orang tua');
-    a.textContent = '👤';
+    a.title = s ? 'Akun orang tua: ' + s.user.email : 'Masuk untuk menyimpan progres';
+    a.setAttribute('aria-label', s ? 'Akun orang tua' : 'Masuk untuk menyimpan progres');
+    a.textContent = (prof && prof.avatar) || '👤';
     a.style.cssText = 'position:fixed;top:12px;right:12px;z-index:50;width:42px;height:42px;display:grid;place-items:center;' +
       'border-radius:50%;background:rgba(11,16,48,.75);border:1px solid rgba(255,255,255,.2);font-size:20px;text-decoration:none';
     document.body.appendChild(a);
@@ -238,11 +280,14 @@
 
   var ready = getSession().then(function (s) {
     if (mode === 'lib') return s;
-    if (!s) { goLogin(); return null; }
+    if (!s) {
+      if (ls.getItem(GUEST)) { if (mode === 'hub') addAccountButton(null); return null; }
+      goLogin(); return null;
+    }
     if (mode === 'hub') {
       addAccountButton(s);
       // Kirim perubahan yang belum terkirim, lalu ambil versi terbaru dari akun.
-      return flushAll(s).then(function () { return hydrate(s); }).catch(function (e) {
+      return flushAll(s).then(function () { return hydrate(s); }).then(function () { return loadProfile(s); }).catch(function (e) {
         console.warn('[RM] sinkron dilewati:', e.message);
       }).then(function () { return s; });
     }
@@ -276,6 +321,12 @@
     verifyCode: verifyCode,
     signOut: signOut,
     deleteAccount: deleteAccount,
+    consumeLink: consumeLink,
+    getProfile: getProfile,
+    cachedProfile: cachedProfile,
+    saveProfile: saveProfile,
+    playAsGuest: playAsGuest,
+    isGuest: function () { return !!ls.getItem(GUEST); },
     safeNext: safeNext,
     // Untuk game baru: simpan objek sebagai "<id-game>:data".
     save: function (game, obj) { ls.setItem(game + ':data', JSON.stringify(obj)); },
