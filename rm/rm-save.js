@@ -3,9 +3,9 @@
  * Tanpa pustaka luar: memakai REST Supabase langsung, ~6 KB.
  *
  * Pasang di hub (wajib login dulu), di <head> tanpa defer agar cepat dialihkan:
- *   <script src="/rm/rm-save.js?v=1" data-hub></script>
+ *   <script src="/rm/rm-save.js?v=3" data-hub></script>
  * Pasang di tiap game (sinkron progres otomatis):
- *   <script src="/rm/rm-save.js?v=1" data-game="puzzle-gambar"></script>
+ *   <script src="/rm/rm-save.js?v=3" data-game="puzzle-gambar"></script>
  *
  * Game tidak perlu diubah: progres yang sudah disimpan game di localStorage
  * (dengan awalan di PREFIX di bawah, atau kunci "<id-game>:...") ikut terkirim
@@ -18,7 +18,10 @@
   var CFG = {
     url: 'https://bnacnaveonbtmhtntava.supabase.co',
     key: 'sb_publishable_5mgwKRmNJJL2W5BEKSDo_w_W6bxbegF',
-    loginPath: '/masuk/'
+    loginPath: '/masuk/',
+    // Cloudflare Web Analytics (tanpa cookie). Token situs ini publik, boleh ada di kode.
+    cfBeacon: 'c1098ccabe354c5f94d61adec8aaecbc',
+    cfHost: 'main.tumbuhtahu.com'
   };
 
   // Awalan kunci localStorage yang sudah dipakai game yang ada (id = id di games.js).
@@ -254,9 +257,6 @@
   function safeNext(n) {
     return (typeof n === 'string' && /^\/(?!\/)[^\s\\]*$/.test(n)) ? n : '/';
   }
-  function goLogin() {
-    location.replace(CFG.loginPath + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash));
-  }
 
   // ---------- Mode halaman ----------
   var me = document.currentScript;
@@ -272,17 +272,30 @@
     a.href = CFG.loginPath;
     a.title = s ? 'Akun orang tua: ' + s.user.email : 'Masuk untuk menyimpan progres';
     a.setAttribute('aria-label', s ? 'Akun orang tua' : 'Masuk untuk menyimpan progres');
-    a.textContent = (prof && prof.avatar) || '👤';
-    a.style.cssText = 'position:fixed;top:12px;right:12px;z-index:50;width:42px;height:42px;display:grid;place-items:center;' +
-      'border-radius:50%;background:rgba(11,16,48,.75);border:1px solid rgba(255,255,255,.2);font-size:20px;text-decoration:none';
+    a.textContent = s ? ((prof && prof.avatar) || '👤') : '👤 Simpan progres';
+    a.style.cssText = 'position:fixed;top:12px;right:12px;z-index:50;height:42px;display:grid;place-items:center;' +
+      (s ? 'width:42px;font-size:20px;' : 'padding:0 14px;font:600 14px/1 system-ui,sans-serif;color:#fff;') +
+      'border-radius:999px;background:rgba(11,16,48,.75);border:1px solid rgba(255,255,255,.2);text-decoration:none';
     document.body.appendChild(a);
   }
 
+  // Analitik kunjungan: hitung halaman dibuka, tanpa cookie dan tanpa data akun.
+  (function addBeacon() {
+    if (!CFG.cfBeacon || location.hostname !== CFG.cfHost) return;
+    if (document.querySelector('script[data-cf-beacon]')) return;
+    var b = document.createElement('script');
+    b.type = 'module';
+    b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    b.setAttribute('data-cf-beacon', JSON.stringify({ token: CFG.cfBeacon }));
+    (document.head || document.documentElement).appendChild(b);
+  })();
+
+  // Login opsional: tanpa akun anak tetap bisa main, progres tersimpan di perangkat ini.
   var ready = getSession().then(function (s) {
     if (mode === 'lib') return s;
     if (!s) {
-      if (ls.getItem(GUEST)) { if (mode === 'hub') addAccountButton(null); return null; }
-      goLogin(); return null;
+      if (mode === 'hub') addAccountButton(null);
+      return null;
     }
     if (mode === 'hub') {
       addAccountButton(s);
