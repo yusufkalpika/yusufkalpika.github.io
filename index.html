@@ -26,10 +26,11 @@ h1 em{font-style:normal;color:var(--accent)}
 header p{margin:0;max-width:560px;color:var(--muted);font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:18px 0 40px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;color:inherit;text-decoration:none;
- transition:transform .18s,border-color .18s,box-shadow .18s;backdrop-filter:blur(8px)}
+ transition:transform .18s,border-color .18s,box-shadow .18s;background:linear-gradient(var(--card),var(--card)),rgba(11,16,48,.9)}
 a.card:hover{transform:translateY(-4px);border-color:rgba(255,209,102,.7);box-shadow:0 14px 34px rgba(0,0,0,.4)}
 a.card:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
-.thumb{aspect-ratio:16/9;background:#141a47 center/cover no-repeat;position:relative;display:grid;place-items:center}
+.thumb{aspect-ratio:16/9;background:#141a47;position:relative;display:grid;place-items:center}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;z-index:0}
 .thumb .big{font-size:64px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
 .badge{position:absolute;top:12px;left:12px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(11,16,48,.8);border:1px solid var(--line)}
 .badge.live{color:var(--go);border-color:rgba(61,220,151,.5)}
@@ -47,12 +48,12 @@ footer .owner{display:block;margin-top:6px}
 footer .owner b{color:var(--accent);font-weight:800}
 
 /* ===== Animasi ===== */
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
 .stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.2;
  animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--dl)}
-.glow{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;opacity:.35;animation:float 18s ease-in-out infinite}
-.glow.g1{background:#38bdf8;top:-180px;right:-140px}
-.glow.g2{background:#ffd166;top:120px;left:-220px;opacity:.18;animation-duration:24s;animation-direction:reverse}
+.glow{position:fixed;width:640px;height:640px;border-radius:50%;pointer-events:none;z-index:0;opacity:.35;animation:float 18s ease-in-out infinite;will-change:transform}
+.glow.g1{background:radial-gradient(closest-side,#38bdf8 62%,rgba(56,189,248,0));top:-240px;right:-200px}
+.glow.g2{background:radial-gradient(closest-side,#ffd166 62%,rgba(255,209,102,0));top:60px;left:-280px;opacity:.18;animation-duration:24s;animation-direction:reverse}
 .wrap{position:relative;z-index:1}
 body{overflow-x:hidden}
 .brand i{animation:bob 3s ease-in-out infinite}
@@ -61,11 +62,10 @@ header>*{animation:rise .6s ease-out both}
 header .brand{animation-delay:0s}header h1{animation-delay:.08s}header p{animation-delay:.16s}
 .card{animation:rise .6s ease-out both;animation-delay:calc(.2s + var(--i,0)*.08s)}
 .thumb{overflow:hidden}
-.thumb::after{content:"";position:absolute;inset:0;background-image:inherit;background-size:cover;background-position:center;transition:transform .5s ease;z-index:0}
 .thumb .badge,.thumb .big{z-index:1}
-a.card:hover .thumb::after{transform:scale(1.06)}
+a.card:hover .thumb img{transform:scale(1.06)}
 .play{position:relative;overflow:hidden}
-.play::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite;animation-delay:calc(1s + var(--i,0)*.4s)}
+.play::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-150%) skewX(-20deg);animation:sweep 3.2s ease-in-out infinite;animation-delay:calc(1s + var(--i,0)*.4s)}
 .card.soon .play::after{display:none}
 .badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--go);margin-right:6px;vertical-align:1px;animation:pulse 1.8s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
@@ -73,17 +73,17 @@ a.card:hover .thumb::after{transform:scale(1.06)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes shine{to{background-position:-200% 0}}
 @keyframes rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-@keyframes sweep{0%{left:-60%}35%,100%{left:130%}}
+@keyframes sweep{0%{transform:translateX(-150%) skewX(-20deg)}35%,100%{transform:translateX(325%) skewX(-20deg)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}50%{box-shadow:0 0 0 5px rgba(61,220,151,0)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ===== Rasi bintang mainan ===== */
-.consts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.consts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
 .const{position:absolute;left:0;width:var(--w);animation:cdrift var(--t) linear infinite;animation-delay:var(--dl);will-change:transform}
 .const svg{display:block;width:100%;height:auto;overflow:visible}
 .const path{fill:none;stroke:rgba(190,220,255,.2);stroke-width:.6;stroke-linecap:round;stroke-linejoin:round;
  stroke-dasharray:1;stroke-dashoffset:1;animation:cdraw 16s ease-in-out infinite;animation-delay:var(--dl2)}
-.const circle{fill:rgba(255,255,255,.75);filter:drop-shadow(0 0 2px rgba(180,220,255,.5));animation:twinkle var(--d,3s) ease-in-out infinite}
+.const circle{fill:rgba(255,255,255,.8);animation:twinkle var(--d,3s) ease-in-out infinite}
 @keyframes cdrift{from{transform:translateX(calc(-1 * var(--w) - 20px))}to{transform:translateX(calc(100vw + 20px))}}
 @keyframes cdraw{0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}35%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.consts{display:none}}
@@ -102,7 +102,7 @@ a.card:hover .thumb::after{transform:scale(1.06)}
   <main class="grid" id="grid" aria-live="polite"></main>
   <footer>Dibuat dengan Three.js. Game baru akan muncul di sini.<span class="owner">Pemilik &amp; pembuat: <b>Dresthia Yusuf Kalpika Wiratama</b></span></footer>
 </div>
-<script src="games.js?v=10"></script>
+<script src="games.js?v=11"></script>
 <script>
 (function(){
   var st=document.getElementById('stars'),n=window.innerWidth<600?28:50,h='';
@@ -139,7 +139,7 @@ a.card:hover .thumb::after{transform:scale(1.06)}
     el.className='card'+(live?'':' soon');
     el.style.setProperty('--i',i);
     if(live){el.href=g.url;}
-    var th=g.img?'<div class="thumb" style="background-image:url(\''+g.img+'\')">':'<div class="thumb"><span class="big">'+(g.emoji||'🎮')+'</span>';
+    var th=g.img?'<div class="thumb"><img src="'+g.img+'" alt="" width="640" height="360"'+(i<3?' fetchpriority="high"':' loading="lazy"')+' decoding="async">':'<div class="thumb"><span class="big">'+(g.emoji||'🎮')+'</span>';
     th+='<span class="badge '+(live?'live':'soon')+'">'+(live?'Bisa dimainkan':'Segera hadir')+'</span></div>';
     var tags=(g.tags||[]).map(function(t){return '<span>'+t+'</span>';}).join('');
     el.innerHTML=th+'<div class="body"><h2>'+g.title+'</h2><p>'+g.desc+'</p><div class="tags">'+tags+'</div><span class="play">'+(live?'Main sekarang ▸':'Belum tersedia')+'</span></div>';
@@ -147,5 +147,6 @@ a.card:hover .thumb::after{transform:scale(1.06)}
   });
 })();
 </script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
