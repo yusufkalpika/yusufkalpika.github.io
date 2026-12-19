@@ -40,6 +40,15 @@ function strip(id, n, name, say) {
   return { id, name, say, flanges: [{ ...FRAME_FLAT, outline: { kind: 'stadium', a: [0, 0], b: [n - 1, 0] }, holes: stripHoles(n) }], center: (n % 2) ? (n - 1) / 2 : -1 };
 }
 const triE = R + R * Math.SQRT2;
+// Siku bentuk L: sayap tidur (lubang 0..n-1 ke +x) dan sayap berdiri di sisi +y, tebal ke +y, u ke -x, v ke +z
+function bracket(id, name, say, n, rows = 1) {
+  const a = [], b = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) { a.push([i, -j]); b.push([-i, 0.75 + j]); }
+  return { id, name, say, center: -1, bracket: true, flanges: [
+    { ...FRAME_FLAT, outline: { kind: 'rect', u0: -R, v0: -R - (rows - 1), u1: n - 1 + R, v1: R, rad: 0.28 }, holes: a },
+    { o: [0, R, 0], ax: [-1, 0, 0], ay: [0, 0, 1], n: [0, 1, 0], outline: { kind: 'rect', u0: -(n - 1) - R, v0: 0, u1: R, v1: 0.75 + (rows - 1) + R, rad: 0.28, flatBottom: true }, holes: b },
+  ] };
+}
 
 export const PARTS = [
   strip('b3', 3, 'Batang 3', 'Batang tiga lubang'),
@@ -48,15 +57,13 @@ export const PARTS = [
   strip('b9', 9, 'Batang 9', 'Batang sembilan lubang'),
   { id: 'k3', name: 'Kotak 3×3', say: 'Papan kotak', center: 4, flanges: [{ ...FRAME_FLAT, outline: { kind: 'rect', u0: -R, v0: -R, u1: 2 + R, v1: 2 + R, rad: 0.3 }, holes: gridHoles(3, 3) }] },
   { id: 'k53', name: 'Lebar 5×3', say: 'Papan lebar', center: 7, flanges: [{ ...FRAME_FLAT, outline: { kind: 'rect', u0: -R, v0: -R, u1: 4 + R, v1: 2 + R, rad: 0.3 }, holes: gridHoles(5, 3) }] },
-  { id: 'L', name: 'Papan L', say: 'Papan huruf L', center: -1, flanges: [{ ...FRAME_FLAT, outline: { kind: 'poly', pts: [[-R, -R], [2 + R, -R], [2 + R, R], [R, R], [R, 2 + R], [-R, 2 + R]] }, holes: [[0, 0], [1, 0], [2, 0], [0, 1], [0, 2]] }] },
+  { id: 'L', name: 'Huruf L', say: 'Papan huruf L', center: -1, flanges: [{ ...FRAME_FLAT, outline: { kind: 'poly', pts: [[-R, -R], [2 + R, -R], [2 + R, R], [R, R], [R, 2 + R], [-R, 2 + R]] }, holes: [[0, 0], [1, 0], [2, 0], [0, 1], [0, 2]] }] },
   { id: 'seg', name: 'Segitiga', say: 'Papan segitiga', center: -1, flanges: [{ ...FRAME_FLAT, outline: { kind: 'poly', pts: [[-R, -R], [2 + triE, -R], [-R, 2 + triE]] }, holes: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [0, 2]] }] },
   { id: 'roda', name: 'Roda', say: 'Roda', center: 0, wheel: true, flanges: [{ ...FRAME_FLAT, outline: { kind: 'circle', r: 1.42 }, holes: [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]], pad: 0.18 }] },
   { id: 'cak', name: 'Cakram', say: 'Cakram kecil', center: 0, flanges: [{ ...FRAME_FLAT, outline: { kind: 'circle', r: 0.46 }, holes: [[0, 0]] }] },
-  { id: 'siku', name: 'Siku', say: 'Siku', center: -1, flanges: [
-    { ...FRAME_FLAT, outline: { kind: 'rect', u0: -R, v0: -R, u1: 1 + R, v1: R, rad: 0.28 }, holes: [[0, 0], [1, 0]] },
-    // sayap tegak di sisi +y, tebal ke +y, u ke -x, v ke +z
-    { o: [0, R, 0], ax: [-1, 0, 0], ay: [0, 0, 1], n: [0, 1, 0], outline: { kind: 'rect', u0: -1 - R, v0: 0, u1: R, v1: 0.75 + R, rad: 0.28, flatBottom: true }, holes: [[0, 0.75], [-1, 0.75]] },
-  ] },
+  bracket('Lk', 'L kecil', 'L kecil', 1),
+  bracket('siku', 'L sedang', 'L sedang', 2),
+  bracket('Lb', 'L besar', 'L besar', 3, 2),
 ];
 export const PART = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 

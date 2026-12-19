@@ -335,12 +335,12 @@ function partIcon(def, color) {
   const pts = sh.getPoints(18);
   let mnx = Infinity, mny = Infinity, mxx = -Infinity, mxy = -Infinity;
   for (const p of pts) { mnx = Math.min(mnx, p.x); mny = Math.min(mny, p.y); mxx = Math.max(mxx, p.x); mxy = Math.max(mxy, p.y); }
-  if (def.id === 'siku') mxy += 0.5;
+  if (def.bracket) mxy += 0.5;
   const w = mxx - mnx, h = mxy - mny, s = 40 / Math.max(w, h, 2.2);
   const tx = (x) => ((x - mnx) * s + (48 - w * s) / 2).toFixed(1), ty = (y) => (48 - ((y - mny) * s + (48 - h * s) / 2)).toFixed(1);
   let d = pts.map((p, i) => (i ? 'L' : 'M') + tx(p.x) + ' ' + ty(p.y)).join(' ') + 'Z';
   let extra = '';
-  if (def.id === 'siku') extra = `<rect x="${tx(-0.42)}" y="${ty(0.42 + 0.5)}" width="${(1.84 * s).toFixed(1)}" height="${(0.5 * s).toFixed(1)}" rx="3" fill="${color}" style="filter:brightness(.75)"/>`;
+  if (def.bracket) extra = `<rect x="${tx(mnx)}" y="${ty(0.42 + 0.5)}" width="${(w * s).toFixed(1)}" height="${(0.5 * s).toFixed(1)}" rx="3" fill="${color}" style="filter:brightness(.75)"/>`;
   if (def.wheel) extra = `<circle cx="${tx(0)}" cy="${ty(0)}" r="${(1.5 * s).toFixed(1)}" fill="none" stroke="#222831" stroke-width="${(0.3 * s).toFixed(1)}"/>`;
   const holes = f.holes.map(([u, v]) => `<circle cx="${tx(u)}" cy="${ty(v)}" r="${Math.max(2, C.HOLE_R * s).toFixed(1)}" fill="#0e1628"/>`).join('');
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="${color}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>${extra}${holes}</svg>`;
@@ -441,6 +441,7 @@ function showGhost(t) {
 }
 function refreshGhost() {
   if (!ghostTarget || mode !== 'papan') { clearGhost(); return; }
+  if (upright && !ghostTarget.mat) { if (ghost) scene.remove(ghost); ghost = null; ghostCand = null; ghostOkFlag = false; setMarker(ghostTarget, false); $('ghostBar').hidden = true; return; }
   const cand = upright ? C.placementUpright(selType, ghostTarget.F, ghostTarget.n, anchor, roll) : C.placement(selType, ghostTarget.F, ghostTarget.n, anchor, roll);
   const col = C.collides(state, cand);
   ghostOkFlag = !col;
@@ -470,7 +471,7 @@ function placeNow() {
   clearGhost(); setMarker(null); hoverKey = null;
   updateCounts(); save();
   firstHints.placed++;
-  if (upright && !ghostWasMat && !firstHints.upHint) { firstHints.upHint = 1; setTimeout(() => !playing && toast('Papan berdiri bisa dibaut lewat Siku 🟨', 3400), 700); }
+  if (upright && !firstHints.upHint) { firstHints.upHint = 1; setTimeout(() => !playing && toast('Supaya papan berdiri menyatu, pasang L lalu tempel papan di sisi tegaknya', 3800), 700); }
   if (firstHints.placed === 1) setTimeout(() => !playing && toast('Bagus! Taruh papan lain menumpuk di atas lubangnya', 3200), 600);
   if (firstHints.placed === 2 && !firstHints.bolted) setTimeout(() => !playing && toast('Sekarang pilih 🔩 Baut, lalu ketuk lubang yang bertumpuk', 3600), 600);
 }
@@ -551,6 +552,7 @@ function tap(x, y, isMouse) {
   const t = pickTarget(x, y);
   if (mode === 'papan') {
     if (!t || !t.F) { if (t && t.bolt) toast('Itu baut. Ketuk lubang yang kosong'); return; }
+    if (upright && !t.mat) { sfx.no(); setMarker(t, false); toast('Papan berdiri hanya di alas. Untuk menyambung, pakai L kecil, L sedang, atau L besar', 3600); return; }
     if (isMouse || (ghostTarget && ghostTarget.key === t.key)) { if (!ghostTarget || ghostTarget.key !== t.key) showGhost(t); placeNow(); }
     else { showGhost(t); sfx.ui(); }
   } else if (mode === 'baut') {
