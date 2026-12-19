@@ -9,23 +9,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=6">
-<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+<link rel="stylesheet" href="style.css?v=7">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip,#btnHome'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body data-mode="papan">
 <canvas id="c"></canvas>
 <div id="loading">🔩 Menyiapkan bengkel…</div>
 
-<div id="title"><span class="te">🔩</span><span class="tt"><b>Rakit Mur Baut</b><small><span id="cntParts">0</span> papan · <span id="cntBolts">0</span> baut</small></span></div>
 <div id="topbar">
-  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
-  <button id="btnUndo" class="chip" type="button" title="Urungkan (Ctrl+Z)">↶</button>
-  <button id="btnAlas" class="chip" type="button" title="Ukuran alas">📐</button>
-  <button id="btnSamples" class="chip" type="button" title="Contoh rakitan">📚</button>
-  <button id="btnClear" class="chip" type="button" title="Kosongkan alas">🗑️</button>
-  <button id="btnMute" class="chip" type="button" title="Suara (M)">🔊</button>
-  <button id="btnMusic" class="chip" type="button" title="Musik">🎵</button>
+  <a id="btnHome" class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
+  <button id="btnUndo" class="chip" type="button" title="Urungkan (Ctrl+Z)" aria-label="Urungkan">↶</button>
+  <button id="btnCam" class="chip" type="button" title="Kamera awal (C)" aria-label="Kamera awal">🎥</button>
+  <button id="btnMute" class="chip" type="button" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
 </div>
+<div id="counter" title="Jumlah papan dan baut">🟥 <b id="cntParts">0</b> <span class="dot">·</span> 🔩 <b id="cntBolts">0</b></div>
+
+<aside id="side">
+  <header class="phead">
+    <h1><span class="logo">🔩</span> Rakit Mur Baut</h1>
+    <button id="closePanel" class="x" type="button" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section id="pickSec">
+      <h2><i>🟥</i> Pilih papan</h2>
+      <div id="orient" role="group" aria-label="Posisi papan"><button id="oFlat" type="button" class="on">▭<span>Tidur</span></button><button id="oUp" type="button">▯<span>Berdiri</span></button></div>
+      <div id="cats" role="tablist" aria-label="Jenis papan"></div>
+      <div id="parts"></div>
+      <h3>🎨 Warna</h3>
+      <div id="colors" class="cols"></div>
+      <button id="btnDone" class="wide go" type="button">✅ Ayo rakit!</button>
+    </section>
+    <section>
+      <h2><i>📐</i> Ukuran papan alas</h2>
+      <div id="sizes" class="sizes"></div>
+      <p class="note">Alas hijau bertonjolan, seperti di Lego. Rakitan yang sudah ada tetap aman.</p>
+    </section>
+    <section>
+      <h2><i>🏗️</i> Rakitan jadi</h2>
+      <div id="tpls" class="tpls"></div>
+      <p class="note">Rakitanmu sekarang diganti. Tidak suka? Tekan ↶ untuk kembali.</p>
+    </section>
+    <section>
+      <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
+      <button id="btnMusic" class="wide" type="button" disabled>🎵 Putar musik</button>
+      <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
+      <div id="musicBox"><div id="ytplayer"></div></div>
+      <p id="musicNote">Lagu yang sama dengan Bianglala 3D dan Balok Ceria, diputar dari YouTube.</p>
+    </section>
+    <section>
+      <h2><i>🗣️</i> Suara warna</h2>
+      <label class="tog"><input type="checkbox" id="optSpeak" checked> Sebutkan nama warna dan papan saat dipilih</label>
+    </section>
+    <section>
+      <h2><i>🧰</i> Lainnya</h2>
+      <button id="btnPhoto" class="wide" type="button">📸 Simpan foto rakitan</button>
+      <button id="btnClear" class="wide danger" type="button">🗑️ Kosongkan alas</button>
+    </section>
+    <section class="help">
+      <h2><i>❓</i> Cara main</h2>
+      <ul>
+        <li><b>Pilih papan</b> dan warna, taruh <b>tidur</b> atau <b>berdiri</b>, lalu ketuk alas. Ketuk sekali lagi atau ✔ Pasang untuk memasang.</li>
+        <li>Tumpuk papan lain di atas lubangnya, lalu pilih 🔩 <b>Baut</b> dan ketuk lubang yang bertumpuk.</li>
+        <li>Tekan ▶ <b>Coba</b>. Yang belum dibaut jatuh, roda berputar, mobil jalan.</li>
+        <li>🎨 Cat untuk mengganti warna, 🧽 Lepas untuk melepas papan atau baut.</li>
+        <li><b>Geser</b> satu jari untuk memutar pandangan, <b>cubit</b> untuk zoom, dua jari untuk menggeser.</li>
+        <li class="kb">Keyboard: B berdiri, R putar, L geser lubang, 1–4 alat, Spasi coba, G menu, C kamera, M suara, Ctrl+Z urungkan.</li>
+      </ul>
+      <p class="note">Rakitanmu tersimpan otomatis di perangkat ini.</p>
+    </section>
+  </div>
+</aside>
 
 <div id="ghostBar">
   <button id="btnRot" type="button" title="Putar (R)">⟳<span>Putar</span></button>
@@ -34,38 +88,20 @@
   <button id="btnOk" type="button" class="go" title="Pasang">✔<span>Pasang</span></button>
 </div>
 
-<div id="tray">
-  <div id="orient" role="group" aria-label="Posisi papan"><button id="oFlat" type="button" class="on">▭<span>Tidur</span></button><button id="oUp" type="button">▯<span>Berdiri</span></button></div>
-  <div id="cats" role="tablist" aria-label="Jenis papan"></div>
-  <div id="parts"></div>
-  <div class="sec csec">Warna</div>
-  <div id="colors"></div>
-</div>
-
 <div id="dock">
   <div id="modes">
     <button type="button" data-m="papan" class="on">🟥<span>Papan</span></button>
     <button type="button" data-m="baut">🔩<span>Baut</span></button>
     <button type="button" data-m="cat">🎨<span>Cat</span></button>
     <button type="button" data-m="hapus">🧽<span>Lepas</span></button>
+    <span class="sep"></span>
+    <button type="button" id="btnPick" class="pick" title="Pilih papan dan warna" aria-label="Pilih papan dan warna"></button>
     <button type="button" id="btnPlay" class="play">▶<span>Coba</span></button>
   </div>
 </div>
 
 <div id="toast"></div>
 <div id="confetti" aria-hidden="true"></div>
-
-<div id="samples" hidden>
-  <div class="pbox"><div class="phead"><h2>📚 Contoh rakitan</h2><button id="samplesClose" class="px" type="button" aria-label="Tutup">✕</button></div>
-  <p class="sub">Pilih satu, lalu ubah sesukamu. Rakitanmu sekarang bisa kembali dengan ↶.</p>
-  <div id="sampleGrid"></div></div>
-</div>
-
-<div id="alas" hidden>
-  <div class="pbox"><div class="phead"><h2>📐 Ukuran alas</h2><button id="alasClose" class="px" type="button" aria-label="Tutup">✕</button></div>
-  <p class="sub">Pilih alas hijau bertonjolan. Tonjolannya masuk ke lubang papan, seperti di Lego.</p>
-  <div id="alasGrid"></div></div>
-</div>
 
 <div id="ask" hidden>
   <div class="box"><div class="big">🗑️</div><h2>Kosongkan alas kerja?</h2><p>Semua papan dan baut dilepas. Masih bisa kembali dengan ↶.</p>
@@ -78,13 +114,14 @@
     <h1>Rakit Mur Baut</h1>
     <p>Pilih papan berlubang, taruh tidur atau berdiri di alas, lalu tumpuk papan lain di atas lubangnya. Pasang baut supaya menyatu, lalu tekan Coba untuk menguji. Buat mobil, robot, rumah, atau apa saja!</p>
     <button id="btnStart" class="go" type="button">▶ Mulai</button>
-    <p class="keys">Keyboard: <kbd>B</kbd> berdiri · <kbd>R</kbd> putar · <kbd>L</kbd> geser · <kbd>1</kbd>–<kbd>4</kbd> alat · <kbd>Spasi</kbd> coba · <kbd>Ctrl</kbd>+<kbd>Z</kbd> urungkan</p>
+    <p class="keys">Semua pilihan ada di 🎛️ Menu: papan, warna, alas, rakitan jadi, musik.</p>
   </div>
 </div>
 
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
+<script src="music.js?v=1"></script>
 </body>
 </html>
