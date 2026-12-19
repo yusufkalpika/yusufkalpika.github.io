@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<meta name="robots" content="noindex">
+<title>Masuk — Ruang Main</title>
+<style>
+:root{--bg:#0b1030;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--fg:#f2f5ff;--muted:#a9b4d6;--accent:#ffd166;--accent2:#38bdf8;--go:#3ddc97;--bad:#ff7a8a;
+--font:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:400 16px/1.5 var(--font);color:var(--fg);min-height:100vh;display:grid;place-items:center;padding:24px 16px;
+ background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.22),transparent 60%),radial-gradient(700px 420px at 0% 10%,rgba(255,209,102,.14),transparent 55%),var(--bg)}
+.box{width:100%;max-width:400px;border:1px solid var(--line);border-radius:24px;background:var(--card);padding:28px 24px;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.brand i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,209,102,.18);font-size:19px}
+h1{font-size:26px;line-height:1.2;margin:16px 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=email],input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--fg)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.code{letter-spacing:.4em;text-align:center;font-size:24px!important}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-weight:400;color:var(--muted);font-size:14.5px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+a{color:var(--accent2)}
+button{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:13px 20px;width:100%;margin-top:18px;font-size:17px;
+ background:linear-gradient(135deg,#3ddc97,#38bdf8);color:#06210f}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:rgba(255,255,255,.1);color:var(--fg);font-weight:500;margin-top:10px}
+button.danger{background:rgba(255,122,138,.16);color:var(--bad);font-weight:600;margin-top:10px}
+.msg{min-height:22px;margin-top:12px;font-size:14.5px;color:var(--bad)}
+.msg.ok{color:var(--go)}
+.small{font-size:13.5px;margin-top:16px;text-align:center}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.keys button{margin:0;padding:14px 0;font-size:22px;background:rgba(255,255,255,.1);color:var(--fg)}
+.q{font-size:30px;font-weight:700;text-align:center;margin:10px 0 0;color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="brand"><i>🎮</i> Ruang Main</div>
+
+  <!-- 1. Gerbang orang tua -->
+  <section id="s-gate">
+    <h1>Untuk Ayah atau Bunda</h1>
+    <p>Login dipakai untuk menyimpan progres main anak. Jawab dulu soal ini.</p>
+    <div class="q" id="g-q">…</div>
+    <div class="keys" id="g-keys"></div>
+    <div class="msg" id="g-msg" role="alert"></div>
+  </section>
+
+  <!-- 2. Email -->
+  <section id="s-email" hidden>
+    <h1>Masuk dengan email</h1>
+    <p>Kami kirim kode 6 angka ke email Ayah atau Bunda. Tanpa kata sandi.</p>
+    <form id="f-email" novalidate>
+      <label for="email">Email orang tua</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" required placeholder="nama@email.com">
+      <label class="check"><input id="agree" type="checkbox">
+        <span>Saya orang tua atau wali anak dan setuju dengan <a href="/privasi/" target="_blank" rel="noopener">Kebijakan Privasi</a>.</span></label>
+      <button id="b-send" type="submit">Kirim kode</button>
+    </form>
+    <div class="msg" id="e-msg" role="alert"></div>
+  </section>
+
+  <!-- 3. Kode -->
+  <section id="s-code" hidden>
+    <h1>Masukkan kode</h1>
+    <p id="c-info">Cek email Ayah atau Bunda.</p>
+    <form id="f-code" novalidate>
+      <label for="code">Kode dari email</label>
+      <input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*" required placeholder="••••••">
+      <button id="b-verify" type="submit">Masuk</button>
+    </form>
+    <button class="ghost" id="b-resend" type="button" disabled>Kirim ulang kode</button>
+    <button class="ghost" id="b-change" type="button">Ganti email</button>
+    <div class="msg" id="c-msg" role="alert"></div>
+  </section>
+
+  <!-- 4. Sudah login: akun -->
+  <section id="s-akun" hidden>
+    <h1>Akun orang tua</h1>
+    <p>Masuk sebagai <b id="a-email"></b>. Progres main tersimpan di akun ini.</p>
+    <button id="b-play" type="button">Main sekarang</button>
+    <button class="ghost" id="b-out" type="button">Keluar</button>
+    <button class="danger" id="b-del" type="button">Hapus akun dan semua progres</button>
+    <div class="msg" id="a-msg" role="alert"></div>
+  </section>
+
+  <p class="small"><a href="/privasi/">Kebijakan Privasi</a></p>
+</main>
+
+<script src="/rm/rm-save.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var next = RM.safeNext(new URLSearchParams(location.search).get('next'));
+  var email = '';
+  var timer = null;
+
+  function show(id) {
+    ['s-gate', 's-email', 's-code', 's-akun'].forEach(function (s) { $(s).hidden = s !== id; });
+  }
+  function msg(el, text, ok) { $(el).textContent = text || ''; $(el).className = 'msg' + (ok ? ' ok' : ''); }
+  function nice(e) {
+    var m = (e && e.message || '').toLowerCase();
+    if (e && e.status === 429 || m.indexOf('rate') >= 0 || m.indexOf('seconds') >= 0) return 'Tunggu sebentar sebelum minta kode lagi.';
+    if (m.indexOf('expired') >= 0 || m.indexOf('invalid') >= 0 || (e && e.code === 'otp_expired')) return 'Kode salah atau sudah kedaluwarsa. Coba lagi atau kirim ulang.';
+    if (!navigator.onLine || m.indexOf('fetch') >= 0) return 'Tidak ada internet. Periksa koneksi lalu coba lagi.';
+    return 'Ada kendala: ' + (e && e.message || 'coba lagi');
+  }
+
+  // --- Gerbang orang tua: soal penjumlahan, jawab dengan tombol angka ---
+  var ans = 0, typed = '';
+  function newQ() {
+    var a = 6 + Math.floor(Math.random() * 4), b = 5 + Math.floor(Math.random() * 4);
+    ans = a + b; typed = '';
+    $('g-q').textContent = a + ' + ' + b + ' = ?';
+  }
+  [1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = k;
+    b.onclick = function () {
+      if (k === '⌫') typed = typed.slice(0, -1);
+      else if (k === 'OK') {
+        if (Number(typed) === ans) { msg('g-msg', ''); show('s-email'); $('email').focus(); return; }
+        msg('g-msg', 'Belum tepat, coba soal baru.'); newQ(); return;
+      } else if (typed.length < 3) typed += k;
+      $('g-q').textContent = $('g-q').textContent.split('=')[0] + '= ' + (typed || '?');
+    };
+    $('g-keys').appendChild(b);
+  });
+
+  function cooldown() {
+    var left = 60;
+    $('b-resend').disabled = true;
+    clearInterval(timer);
+    timer = setInterval(function () {
+      left--;
+      $('b-resend').textContent = left > 0 ? 'Kirim ulang kode (' + left + ')' : 'Kirim ulang kode';
+      if (left <= 0) { clearInterval(timer); $('b-resend').disabled = false; }
+    }, 1000);
+  }
+
+  function send() {
+    $('b-send').disabled = true;
+    msg('e-msg', '');
+    return RM.sendCode(email).then(function () {
+      $('c-info').textContent = 'Kode sudah dikirim ke ' + email + '. Cek juga folder spam.';
+      $('code').value = '';
+      show('s-code'); $('code').focus(); cooldown();
+    }).catch(function (e) { msg($('s-code').hidden ? 'e-msg' : 'c-msg', nice(e)); })
+      .then(function () { $('b-send').disabled = false; });
+  }
+
+  $('f-email').onsubmit = function (ev) {
+    ev.preventDefault();
+    var v = $('email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { msg('e-msg', 'Tulis email yang benar.'); return; }
+    if (!$('agree').checked) { msg('e-msg', 'Centang persetujuan orang tua dulu.'); return; }
+    email = v; send();
+  };
+  $('f-code').onsubmit = function (ev) {
+    ev.preventDefault();
+    var c = $('code').value.replace(/\D/g, '');
+    if (c.length < 6) { msg('c-msg', 'Kode berisi 6 angka.'); return; }
+    $('b-verify').disabled = true; msg('c-msg', 'Memeriksa…', true);
+    RM.verifyCode(email, c).then(function () { location.replace(next); })
+      .catch(function (e) { msg('c-msg', nice(e)); $('b-verify').disabled = false; });
+  };
+  $('code').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '');
+    if (this.value.length === 6) $('f-code').requestSubmit();
+  });
+  $('b-resend').onclick = function () { msg('c-msg', ''); RM.sendCode(email).then(function () { msg('c-msg', 'Kode baru sudah dikirim.', true); cooldown(); }).catch(function (e) { msg('c-msg', nice(e)); }); };
+  $('b-change').onclick = function () { show('s-email'); $('email').focus(); };
+
+  $('b-play').onclick = function () { location.href = next; };
+  $('b-out').onclick = function () {
+    $('b-out').disabled = true;
+    RM.signOut().then(function () { newQ(); show('s-gate'); $('b-out').disabled = false; });
+  };
+  $('b-del').onclick = function () {
+    var t = prompt('Semua progres main akan terhapus permanen dan tidak bisa dikembalikan.\nKetik HAPUS untuk melanjutkan.');
+    if (t !== 'HAPUS') return;
+    $('b-del').disabled = true;
+    RM.deleteAccount().then(function () { msg('a-msg', ''); newQ(); show('s-gate'); alert('Akun dan progres sudah dihapus.'); })
+      .catch(function (e) { msg('a-msg', nice(e)); }).then(function () { $('b-del').disabled = false; });
+  };
+
+  newQ();
+  RM.session().then(function (s) {
+    if (s) { $('a-email').textContent = s.user.email; show('s-akun'); }
+    else show('s-gate');
+  });
+})();
+</script>
+</body>
+</html>
