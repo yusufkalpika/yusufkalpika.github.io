@@ -155,6 +155,32 @@ export function placement(type, F, n, anchor, roll) {
   return { t: type, r, p };
 }
 
+// Papan berdiri: bidang papan tegak lurus permukaan, tepi bawahnya duduk di permukaan.
+// roll 0..7: arah hadap (2) x sisi mana yang ke atas (4)
+export function placementUpright(type, F, n, anchor, roll) {
+  const def = PART[type];
+  const hs = localHoles(def);
+  const h = hs[((anchor % hs.length) + hs.length) % hs.length];
+  const k = ((roll % 8) + 8) % 8;
+  const f = def.flanges[h.fi];
+  const ups = [f.ay, f.ax, mul(f.ay, -1), mul(f.ax, -1)];
+  const upL = ups[Math.floor(k / 2)];
+  // dua sumbu dunia yang tegak lurus n
+  const perp = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].filter((a) => Math.abs(dot(a, n)) < 0.5);
+  const w1 = perp[k % 2];
+  const L = cols(h.n, upL, cross(h.n, upL));
+  const Wm = cols(w1, n, cross(w1, n));
+  const r = mmT(Wm, L);
+  let p = sub(F, mv(r, h.p));
+  // geser sepanjang n supaya titik terendah tepat di permukaan
+  const tmp = { t: type, r, p, u: 0 };
+  let lo = Infinity;
+  for (const b of partBoxes(tmp)) for (let i = 0; i < 3; i++) if (Math.abs(n[i]) > 0.5) lo = Math.min(lo, n[i] > 0 ? b.mn[i] : -b.mx[i]);
+  const base = dot(F, n);
+  p = rv(add(p, mul(n, base - lo)));
+  return { t: type, r, p };
+}
+
 export function collides(state, cand, ignore = new Set()) {
   const boxes = partBoxes(cand);
   for (const q of state.parts) {

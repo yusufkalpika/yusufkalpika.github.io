@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body data-mode="papan">
@@ -28,6 +28,7 @@
 
 <div id="ghostBar" hidden>
   <button id="btnRot" type="button" title="Putar (R)">⟳<span>Putar</span></button>
+  <button id="btnFlip" type="button" title="Tidur atau berdiri (B)">▯<span>Berdiri</span></button>
   <button id="btnHole" type="button" title="Ganti lubang pegangan (L)">⇄<span>Geser</span></button>
   <button id="btnOk" type="button" class="go" title="Pasang">✔<span>Pasang</span></button>
 </div>
@@ -35,7 +36,7 @@
 <div id="dock">
   <div id="tray">
     <div id="parts"></div>
-    <div id="colors"></div>
+    <div id="opts"><div id="orient" role="group" aria-label="Posisi papan"><button id="oFlat" type="button" class="on">▭ Tidur</button><button id="oUp" type="button">▯ Berdiri</button></div><div id="colors"></div></div>
   </div>
   <div id="modes">
     <button type="button" data-m="papan" class="on">🟥<span>Papan</span></button>
@@ -64,15 +65,15 @@
   <div class="box">
     <div class="big">🔩🟥🟦🟨</div>
     <h1>Rakit Mur Baut</h1>
-    <p>Pilih papan berlubang, taruh di alas, lalu tumpuk papan lain di atas lubangnya. Pasang baut supaya menyatu, lalu tekan Coba untuk menguji. Buat mobil, robot, rumah, atau apa saja!</p>
+    <p>Pilih papan berlubang, taruh tidur atau berdiri di alas, lalu tumpuk papan lain di atas lubangnya. Pasang baut supaya menyatu, lalu tekan Coba untuk menguji. Buat mobil, robot, rumah, atau apa saja!</p>
     <button id="btnStart" class="go" type="button">▶ Mulai</button>
-    <p class="keys">Keyboard: <kbd>R</kbd> putar · <kbd>L</kbd> geser · <kbd>1</kbd>–<kbd>4</kbd> alat · <kbd>Spasi</kbd> coba · <kbd>Ctrl</kbd>+<kbd>Z</kbd> urungkan</p>
+    <p class="keys">Keyboard: <kbd>B</kbd> berdiri · <kbd>R</kbd> putar · <kbd>L</kbd> geser · <kbd>1</kbd>–<kbd>4</kbd> alat · <kbd>Spasi</kbd> coba · <kbd>Ctrl</kbd>+<kbd>Z</kbd> urungkan</p>
   </div>
 </div>
 
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
