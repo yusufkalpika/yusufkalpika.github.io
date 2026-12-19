@@ -281,7 +281,7 @@ function undo() {
 }
 
 // ================= suara =================
-let actx = null, muted = false, musicOn = false;
+let actx = null, muted = false;
 function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { return null; } } if (actx.state === 'suspended') actx.resume(); return actx; }
 function tone(freq, dur, type = 'sine', vol = 0.18, when = 0, slide = 0) {
   if (muted) return; const a = ac(); if (!a) return;
@@ -312,22 +312,15 @@ const sfx = {
   yay: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, 'triangle', 0.16, i * 0.11)),
   fall: () => tone(400, 0.5, 'sine', 0.14, 0, -320),
 };
-let musicTimer = null;
-const SCALE = [262, 294, 330, 392, 440, 523, 587, 659];
-function musicTick() {
-  if (!musicOn) return;
-  const i = Math.floor(Math.random() * SCALE.length);
-  tone(SCALE[i], 0.5, 'triangle', 0.05);
-  if (Math.random() < 0.4) tone(SCALE[(i + 2) % SCALE.length] / 2, 0.8, 'sine', 0.04);
-  musicTimer = setTimeout(musicTick, 380 + Math.random() * 260);
-}
 function say(text) {
   if (muted || !('speechSynthesis' in window)) return;
+  const op = $('optSpeak'); if (op && !op.checked) return;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'id-ID'; u.rate = 1; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) { /* tidak ada suara */ }
 }
 
 // ================= UI =================
-const COLORS = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#3b82f6', '#a855f7', '#ec4899', '#f8fafc', '#64748b'];
+const COLOR_NAMES = { '#ef4444': 'Merah', '#f97316': 'Oranye', '#facc15': 'Kuning', '#22c55e': 'Hijau', '#38bdf8': 'Biru muda', '#3b82f6': 'Biru', '#a855f7': 'Ungu', '#ec4899': 'Merah muda', '#f8fafc': 'Putih', '#64748b': 'Abu-abu' };
+const COLORS = Object.keys(COLOR_NAMES);
 let mode = 'papan';
 let selType = 'b5';
 let selColor = '#ef4444';
@@ -399,10 +392,23 @@ function buildTray() {
   const cg = $('colors'); cg.innerHTML = '';
   for (const c of COLORS) {
     const b = document.createElement('button');
-    b.className = 'cbtn' + (c === selColor ? ' on' : ''); b.type = 'button'; b.style.background = c; b.title = 'Warna';
-    b.onclick = () => { selColor = c; sfx.ui(); buildTray(); refreshGhost(); if (mode !== 'cat' && mode !== 'papan') setMode('cat'); };
+    b.className = 'col' + (c === selColor ? ' on' : ''); b.type = 'button'; b.style.setProperty('--c', c); b.title = COLOR_NAMES[c]; b.setAttribute('aria-label', COLOR_NAMES[c]);
+    b.onclick = () => { selColor = c; sfx.ui(); buildTray(); refreshGhost(); say(COLOR_NAMES[c]); if (mode !== 'cat' && mode !== 'papan') setMode('cat'); };
     cg.appendChild(b);
   }
+  updatePick();
+}
+// tombol di baki bawah menampilkan papan & warna yang sedang dipakai
+function updatePick() {
+  const b = $('btnPick'); if (!b) return;
+  b.innerHTML = partIcon(C.PART[selType], selColor);
+  b.title = C.PART[selType].name + ', ' + COLOR_NAMES[selColor] + '. Ketuk untuk memilih papan dan warna';
+}
+// ================= panel =================
+const isWide = () => window.innerWidth >= 1000;
+function setPanel(open) {
+  document.body.classList.toggle('panel', open);
+  resize();
 }
 // tombol kanan selalu tampil; yang tidak bisa dipakai dibuat redup
 function updateGhostBar() {
@@ -416,6 +422,7 @@ function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes [data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   document.body.dataset.mode = m;
+  if (!isWide() && (m === 'baut' || m === 'hapus') && document.body.classList.contains('panel')) setPanel(false);
   dockSize();
   if (typeof updateGhostBar === 'function') updateGhostBar();
   clearGhost(); setMarker(null);
@@ -623,6 +630,7 @@ let play = null;
 function startPlay() {
   if (!state.parts.length) { toast('Rakit dulu beberapa papan'); return; }
   playing = true; document.body.classList.add('playing'); updateGhostBar();
+  if (!isWide()) setPanel(false);
   clearGhost(); setMarker(null);
   $('btnPlay').innerHTML = '⏹<span>Selesai</span>';
   const an = C.analyse(state);
@@ -730,11 +738,11 @@ const SAMPLES = [
   { id: 'kincir', name: 'Kincir angin', e: '🌬️' },
 ];
 function buildSamples() {
-  const g = $('sampleGrid'); g.innerHTML = '';
+  const g = $('tpls'); g.innerHTML = '';
   for (const s of SAMPLES) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'scard';
-    b.innerHTML = `<span class="se">${s.e}</span><b>${s.name}</b>`;
-    b.onclick = () => { loadSample(s.id); $('samples').hidden = true; };
+    const b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = `<span class="e">${s.e}</span>${s.name}`;
+    b.onclick = () => { loadSample(s.id); if (!isWide()) setPanel(false); };
     g.appendChild(b);
   }
 }
@@ -748,21 +756,21 @@ function loadSample(id) {
   say(s.name);
 }
 function setMatSize(size) {
-  if (size === matSize) { $('alas').hidden = true; return; }
+  if (size === matSize) return;
   const h = size / 2;
   const out = state.parts.some((q) => C.partBoxes(q).some((b) => b.mn[0] < -h - 0.6 || b.mx[0] > h + 0.6 || b.mn[2] < -h - 0.6 || b.mx[2] > h + 0.6));
   if (out) { sfx.no(); toast('Rakitanmu lebih lebar dari alas ini. Geser atau lepas dulu papan di pinggir', 3600); return; }
   buildBench(size);
   try { localStorage.setItem('rakit-baut-alas', String(size)); } catch (_) { /* */ }
-  $('alas').hidden = true; buildAlasCards(); sfx.place(); fitView(true);
+  buildAlasCards(); sfx.place(); fitView(true);
   toast(`Alas ${size}×${size} siap`);
 }
 function buildAlasCards() {
-  const g = $('alasGrid'); g.innerHTML = '';
+  const g = $('sizes'); g.innerHTML = '';
   for (const [name, size] of Object.entries(SIZES)) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'scard' + (size === matSize ? ' on' : '');
-    const dots = Math.round(size / 8) + 2;
-    b.innerHTML = `<span class="se" style="font-size:${18 + dots * 6}px">🟩</span><b>${name[0].toUpperCase() + name.slice(1)}</b><small>${size}×${size}</small>`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = size === matSize ? 'on' : '';
+    const px = Math.round(size * 1.15);
+    b.innerHTML = `<span class="sq" style="width:${px}px;height:${px}px"></span><span class="t">${name[0].toUpperCase() + name.slice(1)}</span><span class="s">${size}×${size}</span>`;
     b.onclick = () => setMatSize(size);
     g.appendChild(b);
   }
@@ -793,20 +801,31 @@ $('btnFlip').onclick = () => setUpright(!upright);
 $('btnHole').onclick = () => { anchor = (anchor + 1) % C.localHoles(C.PART[selType]).length; sfx.ui(); refreshGhost(); };
 $('btnOk').onclick = () => { if (!ghostCand) { toast('Ketuk alas atau lubang dulu untuk melihat bayangan papan'); return; } placeNow(); };
 $('btnUndo').onclick = undo;
-$('btnAlas').onclick = () => { if (playing) stopPlay(); buildAlasCards(); $('alas').hidden = false; sfx.ui(); };
-$('alasClose').onclick = () => { $('alas').hidden = true; };
-$('btnSamples').onclick = () => { if (playing) stopPlay(); $('samples').hidden = false; sfx.ui(); };
-$('samplesClose').onclick = () => { $('samples').hidden = true; };
+$('btnPanel').onclick = () => { sfx.ui(); setPanel(!document.body.classList.contains('panel')); };
+$('closePanel').onclick = () => setPanel(false);
+$('btnDone').onclick = () => { setPanel(false); if (mode !== 'papan' && mode !== 'cat') setMode('papan'); };
+$('btnPick').onclick = () => {
+  sfx.ui();
+  const open = document.body.classList.contains('panel');
+  if (open && !isWide()) { setPanel(false); return; }
+  if (!open) setPanel(true);
+  $('pickSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+$('btnCam').onclick = () => { sfx.ui(); fitView(true); };
+$('btnPhoto').onclick = () => {
+  renderer.render(scene, camera);
+  const a = document.createElement('a'); a.download = 'rakit-mur-baut.png'; a.href = canvas.toDataURL('image/png'); a.click();
+  toast('Foto rakitan tersimpan 📸');
+};
 $('btnClear').onclick = () => { if (!state.parts.length) return; $('ask').hidden = false; };
 $('askYes').onclick = () => { $('ask').hidden = true; clearAll(); };
 $('askNo').onclick = () => { $('ask').hidden = true; };
-$('btnMute').onclick = () => { muted = !muted; $('btnMute').textContent = muted ? '🔇' : '🔊'; $('btnMute').classList.toggle('off', muted); if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); };
-$('btnMusic').onclick = () => { musicOn = !musicOn; $('btnMusic').classList.toggle('off', !musicOn); clearTimeout(musicTimer); if (musicOn) { ac(); musicTick(); } };
+$('btnMute').onclick = () => { muted = !muted; $('btnMute').querySelector('.e').textContent = muted ? '🔇' : '🔊'; $('btnMute').classList.toggle('off', muted); if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); };
 $('btnStart').onclick = () => {
   ac();
   $('start').classList.add('hide'); setTimeout(() => { $('start').hidden = true; }, 400);
   sfx.yay();
-  if (!state.parts.length) setTimeout(() => toast('Pilih papan di bawah, lalu ketuk alas kerja', 3600), 500);
+  if (!state.parts.length) setTimeout(() => toast('Pilih papan di panel, lalu ketuk alas kerja', 3600), 500);
 };
 window.addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;
@@ -818,7 +837,9 @@ window.addEventListener('keydown', (e) => {
   else if (k === '1') setMode('papan'); else if (k === '2') setMode('baut'); else if (k === '3') setMode('cat'); else if (k === '4') setMode('hapus');
   else if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
   else if (k === 'm') $('btnMute').click();
-  else if (k === 'escape') { clearGhost(); setMarker(null); $('samples').hidden = true; $('alas').hidden = true; }
+  else if (k === 'g') $('btnPanel').click();
+  else if (k === 'c') $('btnCam').click();
+  else if (k === 'escape') { clearGhost(); setMarker(null); if (!isWide()) setPanel(false); }
 });
 
 // ================= jalan =================
@@ -830,7 +851,7 @@ function resize() {
   camera.aspect = w / h;
   camera.fov = w < h ? 58 : 45;
   // geser pusat pandang ke kanan sebesar setengah panel kiri
-  const tr = $('tray'); const tw0 = tr ? tr.getBoundingClientRect().width : 0; if (tw0 > 0) resize.tw = tw0 + 10; const tw = resize.tw || 0;
+  const tw = isWide() && document.body.classList.contains('panel') ? 342 : 0;
   if (tw > 0 && w > 0) camera.setViewOffset(w, h, -tw / 2, 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
@@ -860,11 +881,11 @@ function loop(now) {
 // mulai
 try { const s = localStorage.getItem(KEY); if (s) state = C.deserialize(s); } catch (_) { state = C.newState(); }
 if (!state.parts.length && !localStorage.getItem(KEY + '-seen')) { state = C.deserialize(PRESETS.mobil); try { localStorage.setItem(KEY + '-seen', '1'); } catch (_) { /* */ } }
-buildTray(); buildSamples(); buildAll(); setMode('papan'); setUpright(false, true); fitView(false);
+if (isWide()) document.body.classList.add('panel');
+buildTray(); buildSamples(); buildAlasCards(); buildAll(); setMode('papan'); setUpright(false, true); fitView(false);
 $('btnUndo').classList.add('off');
 window.addEventListener('orientationchange', () => setTimeout(resize, 250));
 setTimeout(dockSize, 300);
-$('btnMusic').classList.add('off');
 requestAnimationFrame(loop);
 $('loading').classList.add('hide');
 window.__rakit = { get state() { return state; }, C, camera, controls, startPlay, stopPlay, loadSample, pickTarget, renderer, scene, load(s) { state = C.deserialize(s); buildAll(); fitView(false); }, setMatSize };
