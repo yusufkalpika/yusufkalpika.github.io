@@ -17,7 +17,7 @@
 <div id="loading">🔩 Menyiapkan bengkel…</div>
 
 <div id="topbar">
-  <a id="btnHome" class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <a id="btnHome" class="chip" href="/" title="Kembali ke daftar game">🏠</a>
   <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
   <button id="btnUndo" class="chip" type="button" title="Urungkan (Ctrl+Z)" aria-label="Urungkan">↶</button>
   <button id="btnCam" class="chip" type="button" title="Kamera awal (C)" aria-label="Kamera awal">🎥</button>
@@ -121,7 +121,8 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
