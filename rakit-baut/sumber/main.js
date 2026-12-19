@@ -790,6 +790,9 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = w < h ? 58 : 45;
+  // geser pusat pandang ke kanan sebesar setengah panel kiri
+  const tr = $('tray'); const tw0 = tr ? tr.getBoundingClientRect().width : 0; if (tw0 > 0) resize.tw = tw0 + 10; const tw = resize.tw || 0;
+  if (tw > 0 && w > 0) camera.setViewOffset(w, h, -tw / 2, 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
