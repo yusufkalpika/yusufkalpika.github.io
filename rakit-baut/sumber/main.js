@@ -281,10 +281,14 @@ function undo() {
 }
 
 // ================= suara =================
-let actx = null, muted = false;
+const SET_KEY = 'rakit-baut-set';
+const settings = { sfx: true, talk: true, music: 'mati' };
+try { Object.assign(settings, JSON.parse(localStorage.getItem(SET_KEY) || '{}')); } catch (_) { /* */ }
+function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (_) { /* */ } }
+let actx = null;
 function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { return null; } } if (actx.state === 'suspended') actx.resume(); return actx; }
-function tone(freq, dur, type = 'sine', vol = 0.18, when = 0, slide = 0) {
-  if (muted) return; const a = ac(); if (!a) return;
+function tone(freq, dur, type = 'sine', vol = 0.18, when = 0, slide = 0, music = false) {
+  if (!music && !settings.sfx) return; const a = ac(); if (!a) return;
   const t = a.currentTime + when;
   const o = a.createOscillator(), g = a.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t);
@@ -293,7 +297,7 @@ function tone(freq, dur, type = 'sine', vol = 0.18, when = 0, slide = 0) {
   o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
 }
 function noise(dur, vol, when, hp = 2000) {
-  if (muted) return; const a = ac(); if (!a) return;
+  if (!settings.sfx) return; const a = ac(); if (!a) return;
   const t = a.currentTime + when;
   const buf = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate);
   const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
@@ -312,15 +316,29 @@ const sfx = {
   yay: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, 'triangle', 0.16, i * 0.11)),
   fall: () => tone(400, 0.5, 'sine', 0.14, 0, -320),
 };
+const MUSIC = {
+  mati: { name: 'Mati', e: '🔇' },
+  ceria: { name: 'Ceria', e: '🎈', notes: [523, 587, 659, 784, 880, 1046], wave: 'triangle', gap: [230, 160], vol: 0.05, bass: 0.45 },
+  tenang: { name: 'Tenang', e: '🌙', notes: [262, 294, 330, 392, 440, 523], wave: 'sine', gap: [650, 400], vol: 0.06, bass: 0.3 },
+  kotak: { name: 'Kotak musik', e: '🎠', notes: [1046, 1175, 1318, 1568, 1760, 2093], wave: 'sine', gap: [320, 200], vol: 0.035, bass: 0 },
+};
+let musicTimer = null;
+function musicTick() {
+  const m = MUSIC[settings.music];
+  if (!m || !m.notes) return;
+  const i = Math.floor(Math.random() * m.notes.length);
+  tone(m.notes[i], 0.5, m.wave, m.vol, 0, 0, true);
+  if (Math.random() < m.bass) tone(m.notes[(i + 2) % m.notes.length] / 2, 0.8, 'sine', m.vol * 0.8, 0, 0, true);
+  musicTimer = setTimeout(musicTick, m.gap[0] + Math.random() * m.gap[1]);
+}
+function setMusic(k) { settings.music = k; saveSettings(); clearTimeout(musicTimer); if (MUSIC[k] && MUSIC[k].notes) { ac(); musicTick(); } }
 function say(text) {
-  if (muted || !('speechSynthesis' in window)) return;
-  const op = $('optSpeak'); if (op && !op.checked) return;
+  if (!settings.talk || !('speechSynthesis' in window)) return;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'id-ID'; u.rate = 1; u.pitch = 1.15; speechSynthesis.speak(u); } catch (_) { /* tidak ada suara */ }
 }
 
 // ================= UI =================
-const COLOR_NAMES = { '#ef4444': 'Merah', '#f97316': 'Oranye', '#facc15': 'Kuning', '#22c55e': 'Hijau', '#38bdf8': 'Biru muda', '#3b82f6': 'Biru', '#a855f7': 'Ungu', '#ec4899': 'Merah muda', '#f8fafc': 'Putih', '#64748b': 'Abu-abu' };
-const COLORS = Object.keys(COLOR_NAMES);
+const COLORS = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#3b82f6', '#a855f7', '#ec4899', '#f8fafc', '#64748b'];
 let mode = 'papan';
 let selType = 'b5';
 let selColor = '#ef4444';
@@ -348,67 +366,108 @@ function partIcon(def, color) {
   const holes = f.holes.map(([u, v]) => `<circle cx="${tx(u)}" cy="${ty(v)}" r="${Math.max(2, C.HOLE_R * s).toFixed(1)}" fill="#0e1628"/>`).join('');
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="${color}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>${extra}${holes}</svg>`;
 }
-const CATS = [
-  { id: 'semua', name: 'Semua', e: '🧰' },
-  { id: 'batang', name: 'Batang', e: '📏', ids: ['b3', 'b5', 'b7', 'b9'] },
-  { id: 'papan', name: 'Papan', e: '🟥', ids: ['k3', 'k53', 'L', 'seg', 'cak'] },
-  { id: 'siku', name: 'Siku L', e: '📐', ids: ['Lk', 'siku', 'Lb'] },
-  { id: 'roda', name: 'Roda', e: '🛞', ids: ['roda', 'cak'] },
+const GROUPS = [['b3', 'b5', 'b7', 'b9'], ['k3', 'k53', 'L', 'seg'], ['Lk', 'siku', 'Lb'], ['roda', 'cak']];
+const PANELS = [
+  { id: 'bentuk', name: 'Bentuk', e: '🧩' },
+  { id: 'warna', name: 'Warna', e: '🎨' },
+  { id: 'alas', name: 'Alas', e: '🟩' },
+  { id: 'bangunan', name: 'Bangunan', e: '🏗️' },
+  { id: 'musik', name: 'Musik', e: '🎵' },
+  { id: 'suara', name: 'Suara', e: '🔊' },
+  { id: 'lainnya', name: 'Lainnya', e: '⚙️' },
+  { id: 'cara', name: 'Cara main', e: '📖' },
 ];
-let selCat = 'semua';
-const recent = [];
+let panel = 'bentuk';
+let drawerOpen = true;
 function holeCount(def) { return C.localHoles(def).length; }
-function partTile(def) {
-  const b = document.createElement('button');
-  b.className = 'pbtn' + (def.id === selType ? ' on' : '');
-  b.type = 'button'; b.dataset.id = def.id; b.title = def.name;
-  b.innerHTML = partIcon(def, selColor) + `<span>${def.name}</span><small>${holeCount(def)} lubang</small>`;
-  b.onclick = () => {
-    selType = def.id; anchor = 0; roll = upright ? roll : 0;
-    const i = recent.indexOf(def.id); if (i >= 0) recent.splice(i, 1); recent.unshift(def.id); if (recent.length > 4) recent.pop();
-    setMode('papan'); buildTray(); say(def.say); refreshGhost(); updateGhostBar();
-  };
-  return b;
+function tile(html, cls, onclick, title) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tile ' + (cls || ''); b.innerHTML = html; if (title) b.title = title; b.onclick = onclick; return b;
+}
+function svgPlate(up) {
+  return up
+    ? '<svg viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="34" rx="4" fill="#ffd166"/><circle cx="24" cy="13" r="2.6" fill="#0e1628"/><circle cx="24" cy="23" r="2.6" fill="#0e1628"/><circle cx="24" cy="33" r="2.6" fill="#0e1628"/><rect x="6" y="40" width="36" height="4" rx="2" fill="#3aa655"/></svg>'
+    : '<svg viewBox="0 0 48 48"><path d="M6 30 L30 22 L42 28 L18 36 Z" fill="#ffd166"/><circle cx="16" cy="30" r="2.2" fill="#0e1628"/><circle cx="24" cy="27.5" r="2.2" fill="#0e1628"/><circle cx="32" cy="25" r="2.2" fill="#0e1628"/><rect x="6" y="40" width="36" height="4" rx="2" fill="#3aa655"/></svg>';
+}
+function svgBase(n) {
+  let d = '';
+  const step = 36 / (n - 1);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d += `<circle cx="${(6 + i * step).toFixed(1)}" cy="${(6 + j * step).toFixed(1)}" r="${Math.max(1.2, 9 / n).toFixed(1)}" fill="#6fd08a"/>`;
+  return `<svg viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="5" fill="#3aa655"/>${d}</svg>`;
+}
+function buildRail() {
+  const r = $('rail'); r.innerHTML = '';
+  for (const p of PANELS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rbtn' + (p.id === panel && drawerOpen ? ' on' : '');
+    b.innerHTML = `<i>${p.e}</i><span>${p.name}</span>`; b.title = p.name;
+    b.onclick = () => { if (panel === p.id && drawerOpen) drawerOpen = false; else { panel = p.id; drawerOpen = true; } sfx.ui(); buildTray(); };
+    r.appendChild(b);
+  }
 }
 function buildTray() {
-  const cg0 = $('cats'); cg0.innerHTML = '';
-  for (const c of CATS) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (c.id === selCat ? ' on' : '');
-    b.innerHTML = `<i>${c.e}</i><span>${c.name}</span>`; b.title = c.name;
-    b.onclick = () => { selCat = c.id; sfx.ui(); buildTray(); $('parts').scrollTop = 0; };
-    cg0.appendChild(b);
+  buildRail();
+  document.body.classList.toggle('drawer-closed', !drawerOpen);
+  const P = PANELS.find((x) => x.id === panel);
+  $('dTitle').innerHTML = `<i>${P.e}</i>${P.name}`;
+  const box = $('dBody'); box.innerHTML = ''; box.className = 'dbody p-' + panel;
+  const grid = (cls) => { const g = document.createElement('div'); g.className = 'tgrid ' + (cls || ''); box.appendChild(g); return g; };
+  if (panel === 'bentuk') {
+    const o = grid('two');
+    o.appendChild(tile(svgPlate(false) + '<b>Tidur</b>', upright ? '' : 'on', () => setUpright(false)));
+    o.appendChild(tile(svgPlate(true) + '<b>Berdiri</b>', upright ? 'on' : '', () => setUpright(true)));
+    for (const g of GROUPS) {
+      const gg = grid('parts');
+      for (const id of g) {
+        const def = C.PART[id];
+        const pt = gg.appendChild(tile(partIcon(def, selColor) + `<b>${def.name}</b><small>${holeCount(def)} lubang</small>`, (mode === 'papan' && id === selType) ? 'on' : '', () => {
+          selType = id; anchor = 0; if (!upright) roll = 0;
+          setMode('papan'); buildTray(); say(def.say); refreshGhost(); updateGhostBar();
+        }, def.name));
+        pt.dataset.id = id;
+      }
+    }
+  } else if (panel === 'warna') {
+    const g = grid('colors');
+    for (const c of COLORS) {
+      const b = tile('', 'swatch' + (c === selColor ? ' on' : ''), () => { selColor = c; sfx.ui(); buildTray(); refreshGhost(); if (mode !== 'cat' && mode !== 'papan') setMode('cat'); });
+      b.style.setProperty('--sw', c); g.appendChild(b);
+    }
+    const hint = document.createElement('p'); hint.className = 'dhint'; hint.textContent = '🎨 Pilih warna, lalu pasang papan baru atau pakai alat Cat'; box.appendChild(hint);
+  } else if (panel === 'alas') {
+    const g = grid('one');
+    for (const [name, size] of Object.entries(SIZES)) {
+      g.appendChild(tile(svgBase(size / 4 + 1) + `<b>${name[0].toUpperCase() + name.slice(1)}</b><small>${size}×${size}</small>`, 'wide' + (size === matSize ? ' on' : ''), () => setMatSize(size)));
+    }
+  } else if (panel === 'bangunan') {
+    const g = grid('one');
+    for (const sm of SAMPLES) g.appendChild(tile(`<img src="contoh-${sm.id}.jpg" alt=""><b>${sm.e} ${sm.name}</b>`, 'photo', () => loadSample(sm.id)));
+    g.appendChild(tile('<i class="big">✨</i><b>Mulai kosong</b>', 'wide', () => { if (state.parts.length) $('ask').hidden = false; }));
+  } else if (panel === 'musik') {
+    const g = grid('two');
+    for (const [k, m] of Object.entries(MUSIC)) g.appendChild(tile(`<i class="big">${m.e}</i><b>${m.name}</b>`, settings.music === k ? 'on' : '', () => { setMusic(k); sfx.ui(); buildTray(); }));
+  } else if (panel === 'suara') {
+    const g = grid('two');
+    g.appendChild(tile(`<i class="big">${settings.sfx ? '🔔' : '🔕'}</i><b>Efek suara</b><small>${settings.sfx ? 'Nyala' : 'Mati'}</small>`, settings.sfx ? 'on' : '', () => { settings.sfx = !settings.sfx; saveSettings(); sfx.ui(); buildTray(); }));
+    g.appendChild(tile(`<i class="big">${settings.talk ? '🗣️' : '🤐'}</i><b>Sebut nama</b><small>${settings.talk ? 'Nyala' : 'Mati'}</small>`, settings.talk ? 'on' : '', () => { settings.talk = !settings.talk; saveSettings(); if (!settings.talk && 'speechSynthesis' in window) speechSynthesis.cancel(); say('Halo'); buildTray(); }));
+  } else if (panel === 'lainnya') {
+    const g = grid('two');
+    g.appendChild(tile('<i class="big">↶</i><b>Urungkan</b>', undoStack.length ? '' : 'dim', () => undo()));
+    g.appendChild(tile('<i class="big">🗑️</i><b>Kosongkan</b>', state.parts.length ? '' : 'dim', () => { if (state.parts.length) $('ask').hidden = false; }));
+    g.appendChild(tile('<i class="big">🎯</i><b>Lihat semua</b>', '', () => { fitView(true); sfx.ui(); }));
+    g.appendChild(tile('<i class="big">⛶</i><b>Layar penuh</b>', '', () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (_) { /* */ } }));
+    g.appendChild(tile('<i class="big">🏠</i><b>Ruang Main</b>', '', () => { location.assign('https://yusufkalpika.github.io/'); }));
+  } else if (panel === 'cara') {
+    const steps = [
+      ['🧩', 'Pilih bentuk', 'Buka 🧩 dan ketuk papan.'],
+      ['👆', 'Taruh di alas', 'Ketuk alas hijau, lalu ✔ Pasang.'],
+      ['🥞', 'Tumpuk', 'Ketuk lubang papan untuk menumpuk papan lain.'],
+      ['📐', 'Berdiri', 'Pakai L supaya papan berdiri bisa menyambung.'],
+      ['🔩', 'Pasang baut', 'Pilih 🔩 Baut, ketuk lubang yang bertumpuk.'],
+      ['▶', 'Coba', 'Yang belum dibaut jatuh. Roda dengan satu baut berputar.'],
+    ];
+    const g = grid('one');
+    steps.forEach(([e, t, d], i) => { const c = document.createElement('div'); c.className = 'step'; c.innerHTML = `<i>${e}</i><div><b>${i + 1}. ${t}</b><span>${d}</span></div>`; g.appendChild(c); });
   }
-  const pg = $('parts'); pg.innerHTML = '';
-  const section = (title, ids) => {
-    const h = document.createElement('div'); h.className = 'sec'; h.textContent = title; pg.appendChild(h);
-    for (const id of ids) if (C.PART[id]) pg.appendChild(partTile(C.PART[id]));
-  };
-  if (selCat === 'semua') {
-    if (recent.length) section('Terakhir dipakai', recent);
-    for (const c of CATS.slice(1)) if (c.id !== 'roda') section(c.name, c.ids); else section(c.name, ['roda']);
-  } else {
-    const c = CATS.find((x) => x.id === selCat); section(c.name, c.ids);
-  }
-  const cg = $('colors'); cg.innerHTML = '';
-  for (const c of COLORS) {
-    const b = document.createElement('button');
-    b.className = 'col' + (c === selColor ? ' on' : ''); b.type = 'button'; b.style.setProperty('--c', c); b.title = COLOR_NAMES[c]; b.setAttribute('aria-label', COLOR_NAMES[c]);
-    b.onclick = () => { selColor = c; sfx.ui(); buildTray(); refreshGhost(); say(COLOR_NAMES[c]); if (mode !== 'cat' && mode !== 'papan') setMode('cat'); };
-    cg.appendChild(b);
-  }
-  updatePick();
-}
-// tombol di baki bawah menampilkan papan & warna yang sedang dipakai
-function updatePick() {
-  const b = $('btnPick'); if (!b) return;
-  b.innerHTML = partIcon(C.PART[selType], selColor);
-  b.title = C.PART[selType].name + ', ' + COLOR_NAMES[selColor] + '. Ketuk untuk memilih papan dan warna';
-}
-// ================= panel =================
-const isWide = () => window.innerWidth >= 1000;
-function setPanel(open) {
-  document.body.classList.toggle('panel', open);
-  resize();
+  if (typeof resize === 'function' && resize.ready) resize();
 }
 // tombol kanan selalu tampil; yang tidak bisa dipakai dibuat redup
 function updateGhostBar() {
@@ -422,8 +481,9 @@ function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes [data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   document.body.dataset.mode = m;
-  if (!isWide() && (m === 'baut' || m === 'hapus') && document.body.classList.contains('panel')) setPanel(false);
   dockSize();
+  if (m === 'cat' && drawerOpen && panel === 'bentuk') { panel = 'warna'; }
+  if (typeof buildTray === 'function' && document.getElementById('rail')) buildTray();
   if (typeof updateGhostBar === 'function') updateGhostBar();
   clearGhost(); setMarker(null);
   const tips = { papan: 'Ketuk alas atau lubang untuk memasang papan', baut: 'Ketuk lubang yang bertumpuk untuk memasang baut', cat: 'Pilih warna, lalu ketuk papan', hapus: 'Ketuk papan atau baut untuk melepasnya' };
@@ -630,7 +690,6 @@ let play = null;
 function startPlay() {
   if (!state.parts.length) { toast('Rakit dulu beberapa papan'); return; }
   playing = true; document.body.classList.add('playing'); updateGhostBar();
-  if (!isWide()) setPanel(false);
   clearGhost(); setMarker(null);
   $('btnPlay').innerHTML = '⏹<span>Selesai</span>';
   const an = C.analyse(state);
@@ -737,12 +796,12 @@ const SAMPLES = [
   { id: 'rumah', name: 'Rumah', e: '🏠' },
   { id: 'kincir', name: 'Kincir angin', e: '🌬️' },
 ];
-function buildSamples() {
-  const g = $('tpls'); g.innerHTML = '';
+function buildSamplesUnused() {
+  const g = $('sampleGrid'); g.innerHTML = '';
   for (const s of SAMPLES) {
-    const b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = `<span class="e">${s.e}</span>${s.name}`;
-    b.onclick = () => { loadSample(s.id); if (!isWide()) setPanel(false); };
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'scard';
+    b.innerHTML = `<span class="se">${s.e}</span><b>${s.name}</b>`;
+    b.onclick = () => loadSample(s.id);
     g.appendChild(b);
   }
 }
@@ -762,18 +821,8 @@ function setMatSize(size) {
   if (out) { sfx.no(); toast('Rakitanmu lebih lebar dari alas ini. Geser atau lepas dulu papan di pinggir', 3600); return; }
   buildBench(size);
   try { localStorage.setItem('rakit-baut-alas', String(size)); } catch (_) { /* */ }
-  buildAlasCards(); sfx.place(); fitView(true);
+  buildTray(); sfx.place(); fitView(true);
   toast(`Alas ${size}×${size} siap`);
-}
-function buildAlasCards() {
-  const g = $('sizes'); g.innerHTML = '';
-  for (const [name, size] of Object.entries(SIZES)) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = size === matSize ? 'on' : '';
-    const px = Math.round(size * 1.15);
-    b.innerHTML = `<span class="sq" style="width:${px}px;height:${px}px"></span><span class="t">${name[0].toUpperCase() + name.slice(1)}</span><span class="s">${size}×${size}</span>`;
-    b.onclick = () => setMatSize(size);
-    g.appendChild(b);
-  }
 }
 function clearAll() {
   if (playing) stopPlay();
@@ -789,43 +838,24 @@ $('btnPlay').onclick = () => (playing ? stopPlay() : startPlay());
 $('btnRot').onclick = () => { roll = (roll + 1) % (upright ? 8 : 4); sfx.ui(); refreshGhost(); };
 function setUpright(v, quiet) {
   upright = v; roll = 0;
-  $('oFlat').classList.toggle('on', !v); $('oUp').classList.toggle('on', v);
   $('btnFlip').innerHTML = v ? '▭<span>Tidurkan</span>' : '▯<span>Berdiri</span>';
   if (!quiet) { sfx.ui(); say(v ? 'Berdiri' : 'Tidur'); }
   if (mode !== 'papan') setMode('papan');
+  if (panel === 'bentuk') buildTray();
   refreshGhost();
 }
-$('oFlat').onclick = () => setUpright(false);
-$('oUp').onclick = () => setUpright(true);
 $('btnFlip').onclick = () => setUpright(!upright);
 $('btnHole').onclick = () => { anchor = (anchor + 1) % C.localHoles(C.PART[selType]).length; sfx.ui(); refreshGhost(); };
 $('btnOk').onclick = () => { if (!ghostCand) { toast('Ketuk alas atau lubang dulu untuk melihat bayangan papan'); return; } placeNow(); };
 $('btnUndo').onclick = undo;
-$('btnPanel').onclick = () => { sfx.ui(); setPanel(!document.body.classList.contains('panel')); };
-$('closePanel').onclick = () => setPanel(false);
-$('btnDone').onclick = () => { setPanel(false); if (mode !== 'papan' && mode !== 'cat') setMode('papan'); };
-$('btnPick').onclick = () => {
-  sfx.ui();
-  const open = document.body.classList.contains('panel');
-  if (open && !isWide()) { setPanel(false); return; }
-  if (!open) setPanel(true);
-  $('pickSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
-$('btnCam').onclick = () => { sfx.ui(); fitView(true); };
-$('btnPhoto').onclick = () => {
-  renderer.render(scene, camera);
-  const a = document.createElement('a'); a.download = 'rakit-mur-baut.png'; a.href = canvas.toDataURL('image/png'); a.click();
-  toast('Foto rakitan tersimpan 📸');
-};
-$('btnClear').onclick = () => { if (!state.parts.length) return; $('ask').hidden = false; };
+$('dClose').onclick = () => { drawerOpen = false; sfx.ui(); buildTray(); };
 $('askYes').onclick = () => { $('ask').hidden = true; clearAll(); };
 $('askNo').onclick = () => { $('ask').hidden = true; };
-$('btnMute').onclick = () => { muted = !muted; $('btnMute').querySelector('.e').textContent = muted ? '🔇' : '🔊'; $('btnMute').classList.toggle('off', muted); if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); };
 $('btnStart').onclick = () => {
   ac();
   $('start').classList.add('hide'); setTimeout(() => { $('start').hidden = true; }, 400);
   sfx.yay();
-  if (!state.parts.length) setTimeout(() => toast('Pilih papan di panel, lalu ketuk alas kerja', 3600), 500);
+  if (!state.parts.length) setTimeout(() => toast('Pilih papan di bawah, lalu ketuk alas kerja', 3600), 500);
 };
 window.addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;
@@ -836,10 +866,8 @@ window.addEventListener('keydown', (e) => {
   else if (k === 'b') $('btnFlip').click();
   else if (k === '1') setMode('papan'); else if (k === '2') setMode('baut'); else if (k === '3') setMode('cat'); else if (k === '4') setMode('hapus');
   else if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
-  else if (k === 'm') $('btnMute').click();
-  else if (k === 'g') $('btnPanel').click();
-  else if (k === 'c') $('btnCam').click();
-  else if (k === 'escape') { clearGhost(); setMarker(null); if (!isWide()) setPanel(false); }
+  else if (k === 'm') { settings.sfx = !settings.sfx; saveSettings(); buildTray(); }
+  else if (k === 'escape') { clearGhost(); setMarker(null); }
 });
 
 // ================= jalan =================
@@ -851,12 +879,13 @@ function resize() {
   camera.aspect = w / h;
   camera.fov = w < h ? 58 : 45;
   // geser pusat pandang ke kanan sebesar setengah panel kiri
-  const tw = isWide() && document.body.classList.contains('panel') ? 342 : 0;
+  const tw = ($('rail') ? $('rail').getBoundingClientRect().width : 0) + (drawerOpen && $('drawer') ? $('drawer').getBoundingClientRect().width : 0) + 14;
   if (tw > 0 && w > 0) camera.setViewOffset(w, h, -tw / 2, 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
 resize();
+resize.ready = true;
 
 let last = performance.now();
 function loop(now) {
@@ -881,11 +910,11 @@ function loop(now) {
 // mulai
 try { const s = localStorage.getItem(KEY); if (s) state = C.deserialize(s); } catch (_) { state = C.newState(); }
 if (!state.parts.length && !localStorage.getItem(KEY + '-seen')) { state = C.deserialize(PRESETS.mobil); try { localStorage.setItem(KEY + '-seen', '1'); } catch (_) { /* */ } }
-if (isWide()) document.body.classList.add('panel');
-buildTray(); buildSamples(); buildAlasCards(); buildAll(); setMode('papan'); setUpright(false, true); fitView(false);
+buildTray(); buildAll(); setMode('papan'); setUpright(false, true); fitView(false);
 $('btnUndo').classList.add('off');
 window.addEventListener('orientationchange', () => setTimeout(resize, 250));
 setTimeout(dockSize, 300);
+if (MUSIC[settings.music] && MUSIC[settings.music].notes) document.addEventListener('pointerdown', function startMusic() { document.removeEventListener('pointerdown', startMusic); setMusic(settings.music); }, { once: true });
 requestAnimationFrame(loop);
 $('loading').classList.add('hide');
 window.__rakit = { get state() { return state; }, C, camera, controls, startPlay, stopPlay, loadSample, pickTarget, renderer, scene, load(s) { state = C.deserialize(s); buildAll(); fitView(false); }, setMatSize };
