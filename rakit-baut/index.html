@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=5">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body data-mode="papan">
@@ -20,6 +20,7 @@
 <div id="topbar">
   <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
   <button id="btnUndo" class="chip" type="button" title="Urungkan (Ctrl+Z)">↶</button>
+  <button id="btnAlas" class="chip" type="button" title="Ukuran alas">📐</button>
   <button id="btnSamples" class="chip" type="button" title="Contoh rakitan">📚</button>
   <button id="btnClear" class="chip" type="button" title="Kosongkan alas">🗑️</button>
   <button id="btnMute" class="chip" type="button" title="Suara (M)">🔊</button>
@@ -33,11 +34,13 @@
   <button id="btnOk" type="button" class="go" title="Pasang">✔<span>Pasang</span></button>
 </div>
 
+<div id="tray">
+  <div id="orient" role="group" aria-label="Posisi papan"><button id="oFlat" type="button" class="on">▭<span>Tidur</span></button><button id="oUp" type="button">▯<span>Berdiri</span></button></div>
+  <div id="parts"></div>
+  <div id="colors"></div>
+</div>
+
 <div id="dock">
-  <div id="tray">
-    <div id="parts"></div>
-    <div id="opts"><div id="orient" role="group" aria-label="Posisi papan"><button id="oFlat" type="button" class="on">▭ Tidur</button><button id="oUp" type="button">▯ Berdiri</button></div><div id="colors"></div></div>
-  </div>
   <div id="modes">
     <button type="button" data-m="papan" class="on">🟥<span>Papan</span></button>
     <button type="button" data-m="baut">🔩<span>Baut</span></button>
@@ -54,6 +57,12 @@
   <div class="pbox"><div class="phead"><h2>📚 Contoh rakitan</h2><button id="samplesClose" class="px" type="button" aria-label="Tutup">✕</button></div>
   <p class="sub">Pilih satu, lalu ubah sesukamu. Rakitanmu sekarang bisa kembali dengan ↶.</p>
   <div id="sampleGrid"></div></div>
+</div>
+
+<div id="alas" hidden>
+  <div class="pbox"><div class="phead"><h2>📐 Ukuran alas</h2><button id="alasClose" class="px" type="button" aria-label="Tutup">✕</button></div>
+  <p class="sub">Pilih alas hijau bertonjolan. Tonjolannya masuk ke lubang papan, seperti di Lego.</p>
+  <div id="alasGrid"></div></div>
 </div>
 
 <div id="ask" hidden>
@@ -74,6 +83,6 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

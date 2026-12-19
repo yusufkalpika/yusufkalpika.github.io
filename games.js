@@ -78,7 +78,7 @@ window.GAMES = [
     title: 'Rakit Mur Baut',
     desc: 'Rakit papan berlubang warna-warni dengan mur dan baut: mobil, robot, rumah, atau apa saja. Tekan Coba untuk menguji. Yang belum dibaut jatuh, roda berputar, mobilnya jalan!',
     tags: ['3D', 'Kreatif', 'Belajar'],
-    img: 'rakit.jpg',
+    img: 'rakit.jpg?v=2',
     url: 'https://yusufkalpika.github.io/rakit-baut/',
     status: 'live',
     emoji: '🔩',

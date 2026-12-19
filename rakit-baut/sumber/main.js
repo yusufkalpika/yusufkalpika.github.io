@@ -16,7 +16,7 @@ renderer.toneMappingExposure = 1.05;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#bfe6ff');
-scene.fog = new THREE.Fog('#bfe6ff', 40, 90);
+scene.fog = new THREE.Fog('#bfe6ff', 50, 120);
 
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
 camera.position.set(7.5, 8.5, 11);
@@ -41,54 +41,64 @@ sun.shadow.normalBias = 0.02;
 scene.add(sun);
 
 // ================= lingkungan =================
-const MAT_R = 12;
-(function world() {
-  const grass = new THREE.Mesh(new THREE.CircleGeometry(80, 48), new THREE.MeshStandardMaterial({ color: '#8fd16a', roughness: 1 }));
+// ================= lingkungan =================
+const SIZES = { kecil: 16, sedang: 24, besar: 32 };
+let matSize = 24;
+try { const v = Number(localStorage.getItem('rakit-baut-alas')); if ([16, 24, 32].includes(v)) matSize = v; } catch (_) { /* */ }
+let HALF = matSize / 2;
+const STUD_R = 0.13, STUD_H = 0.12, MAT_TOP = -0.02;
+(function decor() {
+  const grass = new THREE.Mesh(new THREE.CircleGeometry(90, 48), new THREE.MeshStandardMaterial({ color: '#8fd16a', roughness: 1 }));
   grass.rotation.x = -Math.PI / 2; grass.position.y = -1.25; grass.receiveShadow = true; scene.add(grass);
-  // meja kayu
-  const wood = new THREE.MeshStandardMaterial({ color: '#c8935a', roughness: 0.8 });
-  const table = new THREE.Mesh(new THREE.CylinderGeometry(MAT_R + 1.4, MAT_R + 1.6, 0.6, 64), wood);
-  table.position.y = -0.35; table.receiveShadow = true; table.castShadow = true; scene.add(table);
-  for (let i = 0; i < 4; i++) {
-    const a = i * Math.PI / 2 + Math.PI / 4;
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.0, 12), wood);
-    leg.position.set(Math.cos(a) * (MAT_R - 1), -1.0, Math.sin(a) * (MAT_R - 1)); scene.add(leg);
-  }
-  // alas kerja bergaris
-  const cv = document.createElement('canvas'); cv.width = cv.height = 1024;
-  const g = cv.getContext('2d');
-  g.fillStyle = '#2f6f5e'; g.fillRect(0, 0, 1024, 1024);
-  const px = 1024 / (MAT_R * 2);
-  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 2;
-  for (let i = 0; i <= MAT_R * 2; i++) { g.beginPath(); g.moveTo(i * px, 0); g.lineTo(i * px, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i * px); g.lineTo(1024, i * px); g.stroke(); }
-  g.fillStyle = 'rgba(255,255,255,.35)';
-  for (let i = 0; i <= MAT_R * 2; i++) for (let j = 0; j <= MAT_R * 2; j++) { g.beginPath(); g.arc(i * px, j * px, 3, 0, Math.PI * 2); g.fill(); }
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const mat = new THREE.Mesh(new THREE.CircleGeometry(MAT_R, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
-  // uv lingkaran -> koordinat grid
-  const pos = mat.geometry.attributes.position, uv = mat.geometry.attributes.uv;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + MAT_R) / (MAT_R * 2), (pos.getY(i) + MAT_R) / (MAT_R * 2));
-  mat.rotation.x = -Math.PI / 2; mat.position.y = -0.04; mat.receiveShadow = true;
-  mat.userData.kind = 'mat';
-  scene.add(mat);
-  // pohon dan bunga di sekitar
   const leaf = new THREE.MeshStandardMaterial({ color: '#4caf50', roughness: 0.9 });
   const trunk = new THREE.MeshStandardMaterial({ color: '#8d5a32', roughness: 0.9 });
   for (let i = 0; i < 12; i++) {
-    const a = i / 12 * Math.PI * 2 + 0.3, r = 26 + (i % 3) * 5;
+    const a = i / 12 * Math.PI * 2 + 0.3, r = 32 + (i % 3) * 5;
     const t = new THREE.Group();
     const s = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.55, 3, 8), trunk); s.position.y = 1.5; t.add(s);
     const c = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2 + (i % 2), 0), leaf); c.position.y = 4.2; c.castShadow = true; t.add(c);
     t.position.set(Math.cos(a) * r, -1.25, Math.sin(a) * r); scene.add(t);
   }
   const fl = ['#ff6b9a', '#ffd166', '#a78bfa', '#ffffff'];
-  for (let i = 0; i < 40; i++) {
-    const a = Math.random() * Math.PI * 2, r = 16 + Math.random() * 10;
+  for (let i = 0; i < 50; i++) {
+    const a = Math.random() * Math.PI * 2, r = 26 + Math.random() * 10;
     const f = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), new THREE.MeshStandardMaterial({ color: fl[i % 4] }));
     f.position.set(Math.cos(a) * r, -1.0, Math.sin(a) * r); scene.add(f);
   }
 })();
-const MAT = scene.children.find((o) => o.userData.kind === 'mat');
+// meja dan alas hijau bertonjolan seperti baseplate
+const wood = new THREE.MeshStandardMaterial({ color: '#c8935a', roughness: 0.8 });
+const plateMat = new THREE.MeshStandardMaterial({ color: '#3aa655', roughness: 0.55 });
+const MAT = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), plateMat);
+MAT.userData.kind = 'mat'; MAT.receiveShadow = true;
+scene.add(MAT);
+const benchGroup = new THREE.Group(); scene.add(benchGroup);
+let studs = null;
+const studGeo = new THREE.CylinderGeometry(STUD_R, STUD_R, STUD_H, 14); studGeo.translate(0, STUD_H / 2, 0);
+function buildBench(size) {
+  matSize = size; HALF = size / 2;
+  const w = size + 1; // alas sedikit lebih lebar dari titik tonjolan terluar
+  MAT.scale.set(w, 1, w); MAT.position.set(0, MAT_TOP - 0.1, 0);
+  benchGroup.clear();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(w + 2.6, 0.6, w + 2.6), wood);
+  top.position.y = MAT_TOP - 0.2 - 0.3; top.receiveShadow = true; top.castShadow = true; benchGroup.add(top);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.2, 0.9), wood);
+    leg.position.set(sx * (w / 2), -1.0, sz * (w / 2)); benchGroup.add(leg);
+  }
+  if (studs) { scene.remove(studs); studs.dispose(); }
+  const n = size + 1;
+  studs = new THREE.InstancedMesh(studGeo, plateMat, n * n);
+  const m = new THREE.Matrix4(); let k = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { m.makeTranslation(i - HALF, MAT_TOP, j - HALF); studs.setMatrixAt(k++, m); }
+  studs.receiveShadow = true; studs.castShadow = false;
+  scene.add(studs);
+  const sb = HALF + 6;
+  Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb });
+  sun.shadow.camera.updateProjectionMatrix();
+  controls.maxDistance = 26 + size;
+}
+buildBench(matSize);
 
 // ================= bentuk 3D papan =================
 const EB = 0.035;
@@ -335,12 +345,12 @@ function partIcon(def, color) {
   const pts = sh.getPoints(18);
   let mnx = Infinity, mny = Infinity, mxx = -Infinity, mxy = -Infinity;
   for (const p of pts) { mnx = Math.min(mnx, p.x); mny = Math.min(mny, p.y); mxx = Math.max(mxx, p.x); mxy = Math.max(mxy, p.y); }
-  if (def.id === 'siku') mxy += 0.5;
+  if (def.bracket) mxy += 0.5;
   const w = mxx - mnx, h = mxy - mny, s = 40 / Math.max(w, h, 2.2);
   const tx = (x) => ((x - mnx) * s + (48 - w * s) / 2).toFixed(1), ty = (y) => (48 - ((y - mny) * s + (48 - h * s) / 2)).toFixed(1);
   let d = pts.map((p, i) => (i ? 'L' : 'M') + tx(p.x) + ' ' + ty(p.y)).join(' ') + 'Z';
   let extra = '';
-  if (def.id === 'siku') extra = `<rect x="${tx(-0.42)}" y="${ty(0.42 + 0.5)}" width="${(1.84 * s).toFixed(1)}" height="${(0.5 * s).toFixed(1)}" rx="3" fill="${color}" style="filter:brightness(.75)"/>`;
+  if (def.bracket) extra = `<rect x="${tx(mnx)}" y="${ty(0.42 + 0.5)}" width="${(w * s).toFixed(1)}" height="${(0.5 * s).toFixed(1)}" rx="3" fill="${color}" style="filter:brightness(.75)"/>`;
   if (def.wheel) extra = `<circle cx="${tx(0)}" cy="${ty(0)}" r="${(1.5 * s).toFixed(1)}" fill="none" stroke="#222831" stroke-width="${(0.3 * s).toFixed(1)}"/>`;
   const holes = f.holes.map(([u, v]) => `<circle cx="${tx(u)}" cy="${ty(v)}" r="${Math.max(2, C.HOLE_R * s).toFixed(1)}" fill="#0e1628"/>`).join('');
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="${color}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>${extra}${holes}</svg>`;
@@ -415,7 +425,7 @@ function pickTarget(cx, cy) {
   const ud = h.object.userData;
   if (ud.kind === 'mat') {
     const gx = Math.round(h.point.x), gz = Math.round(h.point.z);
-    if (Math.hypot(gx, gz) > MAT_R - 1.2) return null;
+    if (Math.abs(gx) > HALF || Math.abs(gz) > HALF) return null;
     return { mat: true, key: 'm' + gx + ',' + gz, F: [gx, 0, gz], n: [0, 1, 0] };
   }
   if (ud.kind === 'part') return { part: ud.uid, key: 'p' + ud.uid };
@@ -441,7 +451,14 @@ function showGhost(t) {
 }
 function refreshGhost() {
   if (!ghostTarget || mode !== 'papan') { clearGhost(); return; }
+  if (upright && !ghostTarget.mat) { if (ghost) scene.remove(ghost); ghost = null; ghostCand = null; ghostOkFlag = false; setMarker(ghostTarget, false); $('ghostBar').hidden = true; return; }
   const cand = upright ? C.placementUpright(selType, ghostTarget.F, ghostTarget.n, anchor, roll) : C.placement(selType, ghostTarget.F, ghostTarget.n, anchor, roll);
+  if (upright && ghostTarget.mat) {
+    // berdiri di antara tonjolan alas, bukan di atasnya
+    const hs = C.localHoles(C.PART[selType]);
+    const w = C.mv(cand.r, hs[((anchor % hs.length) + hs.length) % hs.length].n);
+    cand.p = C.add(cand.p, C.mul(w, 0.5 - C.T / 2)).map((v) => Math.round(v * 1e4) / 1e4);
+  }
   const col = C.collides(state, cand);
   ghostOkFlag = !col;
   ghostCand = cand;
@@ -470,7 +487,7 @@ function placeNow() {
   clearGhost(); setMarker(null); hoverKey = null;
   updateCounts(); save();
   firstHints.placed++;
-  if (upright && !ghostWasMat && !firstHints.upHint) { firstHints.upHint = 1; setTimeout(() => !playing && toast('Papan berdiri bisa dibaut lewat Siku 🟨', 3400), 700); }
+  if (upright && !firstHints.upHint) { firstHints.upHint = 1; setTimeout(() => !playing && toast('Supaya papan berdiri menyatu, pasang L lalu tempel papan di sisi tegaknya', 3800), 700); }
   if (firstHints.placed === 1) setTimeout(() => !playing && toast('Bagus! Taruh papan lain menumpuk di atas lubangnya', 3200), 600);
   if (firstHints.placed === 2 && !firstHints.bolted) setTimeout(() => !playing && toast('Sekarang pilih 🔩 Baut, lalu ketuk lubang yang bertumpuk', 3600), 600);
 }
@@ -551,6 +568,7 @@ function tap(x, y, isMouse) {
   const t = pickTarget(x, y);
   if (mode === 'papan') {
     if (!t || !t.F) { if (t && t.bolt) toast('Itu baut. Ketuk lubang yang kosong'); return; }
+    if (upright && !t.mat) { sfx.no(); setMarker(t, false); toast('Papan berdiri hanya di alas. Untuk menyambung, pakai L kecil, L sedang, atau L besar', 3600); return; }
     if (isMouse || (ghostTarget && ghostTarget.key === t.key)) { if (!ghostTarget || ghostTarget.key !== t.key) showGhost(t); placeNow(); }
     else { showGhost(t); sfx.ui(); }
   } else if (mode === 'baut') {
@@ -690,6 +708,26 @@ function loadSample(id) {
   toast(`${s.e} ${s.name} siap. Tekan ▶ Coba, atau ubah sesukamu`, 3600);
   say(s.name);
 }
+function setMatSize(size) {
+  if (size === matSize) { $('alas').hidden = true; return; }
+  const h = size / 2;
+  const out = state.parts.some((q) => C.partBoxes(q).some((b) => b.mn[0] < -h - 0.6 || b.mx[0] > h + 0.6 || b.mn[2] < -h - 0.6 || b.mx[2] > h + 0.6));
+  if (out) { sfx.no(); toast('Rakitanmu lebih lebar dari alas ini. Geser atau lepas dulu papan di pinggir', 3600); return; }
+  buildBench(size);
+  try { localStorage.setItem('rakit-baut-alas', String(size)); } catch (_) { /* */ }
+  $('alas').hidden = true; buildAlasCards(); sfx.place(); fitView(true);
+  toast(`Alas ${size}×${size} siap`);
+}
+function buildAlasCards() {
+  const g = $('alasGrid'); g.innerHTML = '';
+  for (const [name, size] of Object.entries(SIZES)) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'scard' + (size === matSize ? ' on' : '');
+    const dots = Math.round(size / 8) + 2;
+    b.innerHTML = `<span class="se" style="font-size:${18 + dots * 6}px">🟩</span><b>${name[0].toUpperCase() + name.slice(1)}</b><small>${size}×${size}</small>`;
+    b.onclick = () => setMatSize(size);
+    g.appendChild(b);
+  }
+}
 function clearAll() {
   if (playing) stopPlay();
   if (!state.parts.length) return;
@@ -716,6 +754,8 @@ $('btnFlip').onclick = () => setUpright(!upright);
 $('btnHole').onclick = () => { anchor = (anchor + 1) % C.localHoles(C.PART[selType]).length; sfx.ui(); refreshGhost(); };
 $('btnOk').onclick = () => placeNow();
 $('btnUndo').onclick = undo;
+$('btnAlas').onclick = () => { if (playing) stopPlay(); buildAlasCards(); $('alas').hidden = false; sfx.ui(); };
+$('alasClose').onclick = () => { $('alas').hidden = true; };
 $('btnSamples').onclick = () => { if (playing) stopPlay(); $('samples').hidden = false; sfx.ui(); };
 $('samplesClose').onclick = () => { $('samples').hidden = true; };
 $('btnClear').onclick = () => { if (!state.parts.length) return; $('ask').hidden = false; };
@@ -739,7 +779,7 @@ window.addEventListener('keydown', (e) => {
   else if (k === '1') setMode('papan'); else if (k === '2') setMode('baut'); else if (k === '3') setMode('cat'); else if (k === '4') setMode('hapus');
   else if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
   else if (k === 'm') $('btnMute').click();
-  else if (k === 'escape') { clearGhost(); setMarker(null); $('samples').hidden = true; }
+  else if (k === 'escape') { clearGhost(); setMarker(null); $('samples').hidden = true; $('alas').hidden = true; }
 });
 
 // ================= jalan =================
@@ -750,6 +790,9 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = w < h ? 58 : 45;
+  // geser pusat pandang ke kanan sebesar setengah panel kiri
+  const tr = $('tray'); const tw0 = tr ? tr.getBoundingClientRect().width : 0; if (tw0 > 0) resize.tw = tw0 + 10; const tw = resize.tw || 0;
+  if (tw > 0 && w > 0) camera.setViewOffset(w, h, -tw / 2, 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -768,7 +811,7 @@ function loop(now) {
   stepPlay(dt);
   // jaga titik pandang tetap di atas meja
   const tg = controls.target;
-  const r = Math.hypot(tg.x, tg.z); if (r > MAT_R) { tg.x *= MAT_R / r; tg.z *= MAT_R / r; }
+  tg.x = Math.max(-HALF, Math.min(HALF, tg.x)); tg.z = Math.max(-HALF, Math.min(HALF, tg.z));
   tg.y = Math.min(Math.max(tg.y, 0), 10);
   controls.update();
   renderer.render(scene, camera);
@@ -785,4 +828,4 @@ setTimeout(dockSize, 300);
 $('btnMusic').classList.add('off');
 requestAnimationFrame(loop);
 $('loading').classList.add('hide');
-window.__rakit = { get state() { return state; }, C, camera, controls, startPlay, stopPlay, loadSample, pickTarget, renderer, scene, load(s) { state = C.deserialize(s); buildAll(); fitView(false); } };
+window.__rakit = { get state() { return state; }, C, camera, controls, startPlay, stopPlay, loadSample, pickTarget, renderer, scene, load(s) { state = C.deserialize(s); buildAll(); fitView(false); }, setMatSize };
