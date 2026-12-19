@@ -321,7 +321,7 @@ const COLORS = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#3b82f6'
 let mode = 'papan';
 let selType = 'b5';
 let selColor = '#ef4444';
-let anchor = 0, roll = 0;
+let anchor = 0, roll = 0, upright = false;
 let playing = false;
 
 function toast(msg, ms = 2200) {
@@ -368,6 +368,7 @@ function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes [data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   document.body.dataset.mode = m;
+  dockSize();
   clearGhost(); setMarker(null);
   const tips = { papan: 'Ketuk alas atau lubang untuk memasang papan', baut: 'Ketuk lubang yang bertumpuk untuk memasang baut', cat: 'Pilih warna, lalu ketuk papan', hapus: 'Ketuk papan atau baut untuk melepasnya' };
   toast(tips[m]);
@@ -440,7 +441,7 @@ function showGhost(t) {
 }
 function refreshGhost() {
   if (!ghostTarget || mode !== 'papan') { clearGhost(); return; }
-  const cand = C.placement(selType, ghostTarget.F, ghostTarget.n, anchor, roll);
+  const cand = upright ? C.placementUpright(selType, ghostTarget.F, ghostTarget.n, anchor, roll) : C.placement(selType, ghostTarget.F, ghostTarget.n, anchor, roll);
   const col = C.collides(state, cand);
   ghostOkFlag = !col;
   ghostCand = cand;
@@ -455,10 +456,12 @@ function refreshGhost() {
 
 // ================= aksi =================
 let firstHints = { placed: 0, bolted: 0 };
+let ghostWasMat = false;
 function placeNow() {
   if (!ghostCand || !ghostTarget) return;
   if (!ghostOkFlag) { sfx.no(); toast('Tidak muat, tabrakan dengan papan atau baut. Coba putar ⟳'); return; }
   snapshot();
+  ghostWasMat = !!ghostTarget.mat;
   const q = C.addPart(state, ghostCand, selColor);
   addPartView(q, true);
   sfx.place();
@@ -467,6 +470,7 @@ function placeNow() {
   clearGhost(); setMarker(null); hoverKey = null;
   updateCounts(); save();
   firstHints.placed++;
+  if (upright && !ghostWasMat && !firstHints.upHint) { firstHints.upHint = 1; setTimeout(() => !playing && toast('Papan berdiri bisa dibaut lewat Siku 🟨', 3400), 700); }
   if (firstHints.placed === 1) setTimeout(() => !playing && toast('Bagus! Taruh papan lain menumpuk di atas lubangnya', 3200), 600);
   if (firstHints.placed === 2 && !firstHints.bolted) setTimeout(() => !playing && toast('Sekarang pilih 🔩 Baut, lalu ketuk lubang yang bertumpuk', 3600), 600);
 }
@@ -697,7 +701,18 @@ function clearAll() {
 // ================= tombol =================
 document.querySelectorAll('#modes [data-m]').forEach((b) => { b.onclick = () => { sfx.ui(); setMode(b.dataset.m); }; });
 $('btnPlay').onclick = () => (playing ? stopPlay() : startPlay());
-$('btnRot').onclick = () => { roll = (roll + 1) % 4; sfx.ui(); refreshGhost(); };
+$('btnRot').onclick = () => { roll = (roll + 1) % (upright ? 8 : 4); sfx.ui(); refreshGhost(); };
+function setUpright(v, quiet) {
+  upright = v; roll = 0;
+  $('oFlat').classList.toggle('on', !v); $('oUp').classList.toggle('on', v);
+  $('btnFlip').innerHTML = v ? '▭<span>Tidurkan</span>' : '▯<span>Berdiri</span>';
+  if (!quiet) { sfx.ui(); say(v ? 'Berdiri' : 'Tidur'); }
+  if (mode !== 'papan') setMode('papan');
+  refreshGhost();
+}
+$('oFlat').onclick = () => setUpright(false);
+$('oUp').onclick = () => setUpright(true);
+$('btnFlip').onclick = () => setUpright(!upright);
 $('btnHole').onclick = () => { anchor = (anchor + 1) % C.localHoles(C.PART[selType]).length; sfx.ui(); refreshGhost(); };
 $('btnOk').onclick = () => placeNow();
 $('btnUndo').onclick = undo;
@@ -720,6 +735,7 @@ window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); undo(); return; }
   if (k === 'r') $('btnRot').click();
   else if (k === 'l') $('btnHole').click();
+  else if (k === 'b') $('btnFlip').click();
   else if (k === '1') setMode('papan'); else if (k === '2') setMode('baut'); else if (k === '3') setMode('cat'); else if (k === '4') setMode('hapus');
   else if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
   else if (k === 'm') $('btnMute').click();
@@ -727,7 +743,9 @@ window.addEventListener('keydown', (e) => {
 });
 
 // ================= jalan =================
+function dockSize() { const d = $('dock'); if (d) document.documentElement.style.setProperty('--dock', Math.ceil(d.getBoundingClientRect().height + (parseFloat(getComputedStyle(d).bottom) || 10)) + 'px'); }
 function resize() {
+  dockSize();
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
@@ -760,8 +778,10 @@ function loop(now) {
 // mulai
 try { const s = localStorage.getItem(KEY); if (s) state = C.deserialize(s); } catch (_) { state = C.newState(); }
 if (!state.parts.length && !localStorage.getItem(KEY + '-seen')) { state = C.deserialize(PRESETS.mobil); try { localStorage.setItem(KEY + '-seen', '1'); } catch (_) { /* */ } }
-buildTray(); buildSamples(); buildAll(); setMode('papan'); fitView(false);
+buildTray(); buildSamples(); buildAll(); setMode('papan'); setUpright(false, true); fitView(false);
 $('btnUndo').classList.add('off');
+window.addEventListener('orientationchange', () => setTimeout(resize, 250));
+setTimeout(dockSize, 300);
 $('btnMusic').classList.add('off');
 requestAnimationFrame(loop);
 $('loading').classList.add('hide');
