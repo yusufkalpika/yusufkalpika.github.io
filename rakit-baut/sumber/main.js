@@ -355,23 +355,61 @@ function partIcon(def, color) {
   const holes = f.holes.map(([u, v]) => `<circle cx="${tx(u)}" cy="${ty(v)}" r="${Math.max(2, C.HOLE_R * s).toFixed(1)}" fill="#0e1628"/>`).join('');
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="${color}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>${extra}${holes}</svg>`;
 }
+const CATS = [
+  { id: 'semua', name: 'Semua', e: '🧰' },
+  { id: 'batang', name: 'Batang', e: '📏', ids: ['b3', 'b5', 'b7', 'b9'] },
+  { id: 'papan', name: 'Papan', e: '🟥', ids: ['k3', 'k53', 'L', 'seg', 'cak'] },
+  { id: 'siku', name: 'Siku L', e: '📐', ids: ['Lk', 'siku', 'Lb'] },
+  { id: 'roda', name: 'Roda', e: '🛞', ids: ['roda', 'cak'] },
+];
+let selCat = 'semua';
+const recent = [];
+function holeCount(def) { return C.localHoles(def).length; }
+function partTile(def) {
+  const b = document.createElement('button');
+  b.className = 'pbtn' + (def.id === selType ? ' on' : '');
+  b.type = 'button'; b.dataset.id = def.id; b.title = def.name;
+  b.innerHTML = partIcon(def, selColor) + `<span>${def.name}</span><small>${holeCount(def)} lubang</small>`;
+  b.onclick = () => {
+    selType = def.id; anchor = 0; roll = upright ? roll : 0;
+    const i = recent.indexOf(def.id); if (i >= 0) recent.splice(i, 1); recent.unshift(def.id); if (recent.length > 4) recent.pop();
+    setMode('papan'); buildTray(); say(def.say); refreshGhost(); updateGhostBar();
+  };
+  return b;
+}
 function buildTray() {
+  const cg0 = $('cats'); cg0.innerHTML = '';
+  for (const c of CATS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (c.id === selCat ? ' on' : '');
+    b.innerHTML = `<i>${c.e}</i><span>${c.name}</span>`; b.title = c.name;
+    b.onclick = () => { selCat = c.id; sfx.ui(); buildTray(); $('parts').scrollTop = 0; };
+    cg0.appendChild(b);
+  }
   const pg = $('parts'); pg.innerHTML = '';
-  for (const def of C.PARTS) {
-    const b = document.createElement('button');
-    b.className = 'pbtn' + (def.id === selType ? ' on' : '');
-    b.type = 'button'; b.dataset.id = def.id; b.title = def.name;
-    b.innerHTML = partIcon(def, selColor) + `<span>${def.name}</span>`;
-    b.onclick = () => { selType = def.id; anchor = 0; roll = 0; setMode('papan'); buildTray(); say(def.say); refreshGhost(); };
-    pg.appendChild(b);
+  const section = (title, ids) => {
+    const h = document.createElement('div'); h.className = 'sec'; h.textContent = title; pg.appendChild(h);
+    for (const id of ids) if (C.PART[id]) pg.appendChild(partTile(C.PART[id]));
+  };
+  if (selCat === 'semua') {
+    if (recent.length) section('Terakhir dipakai', recent);
+    for (const c of CATS.slice(1)) if (c.id !== 'roda') section(c.name, c.ids); else section(c.name, ['roda']);
+  } else {
+    const c = CATS.find((x) => x.id === selCat); section(c.name, c.ids);
   }
   const cg = $('colors'); cg.innerHTML = '';
   for (const c of COLORS) {
     const b = document.createElement('button');
     b.className = 'cbtn' + (c === selColor ? ' on' : ''); b.type = 'button'; b.style.background = c; b.title = 'Warna';
-    b.onclick = () => { selColor = c; sfx.ui(); buildTray(); if (mode !== 'cat' && mode !== 'papan') setMode('cat'); };
+    b.onclick = () => { selColor = c; sfx.ui(); buildTray(); refreshGhost(); if (mode !== 'cat' && mode !== 'papan') setMode('cat'); };
     cg.appendChild(b);
   }
+}
+// tombol kanan selalu tampil; yang tidak bisa dipakai dibuat redup
+function updateGhostBar() {
+  const editing = mode === 'papan' && !playing;
+  for (const id of ['btnFlip', 'btnRot', 'btnHole']) $(id).disabled = !editing;
+  $('btnOk').disabled = !(editing && ghostCand && ghostOkFlag);
+  $('ghostBar').classList.toggle('idle', !editing);
 }
 function setMode(m) {
   if (playing) return;
@@ -379,6 +417,7 @@ function setMode(m) {
   document.querySelectorAll('#modes [data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   document.body.dataset.mode = m;
   dockSize();
+  if (typeof updateGhostBar === 'function') updateGhostBar();
   clearGhost(); setMarker(null);
   const tips = { papan: 'Ketuk alas atau lubang untuk memasang papan', baut: 'Ketuk lubang yang bertumpuk untuk memasang baut', cat: 'Pilih warna, lalu ketuk papan', hapus: 'Ketuk papan atau baut untuk melepasnya' };
   toast(tips[m]);
@@ -442,7 +481,7 @@ function setMarker(t, ok = true) {
 function clearGhost() {
   if (ghost) scene.remove(ghost);
   ghost = null; ghostTarget = null; ghostCand = null;
-  $('ghostBar').hidden = true;
+  updateGhostBar();
 }
 function showGhost(t) {
   if (!t || !t.F) { clearGhost(); setMarker(null); return; }
@@ -451,7 +490,7 @@ function showGhost(t) {
 }
 function refreshGhost() {
   if (!ghostTarget || mode !== 'papan') { clearGhost(); return; }
-  if (upright && !ghostTarget.mat) { if (ghost) scene.remove(ghost); ghost = null; ghostCand = null; ghostOkFlag = false; setMarker(ghostTarget, false); $('ghostBar').hidden = true; return; }
+  if (upright && !ghostTarget.mat) { if (ghost) scene.remove(ghost); ghost = null; ghostCand = null; ghostOkFlag = false; setMarker(ghostTarget, false); updateGhostBar(); return; }
   const cand = upright ? C.placementUpright(selType, ghostTarget.F, ghostTarget.n, anchor, roll) : C.placement(selType, ghostTarget.F, ghostTarget.n, anchor, roll);
   if (upright && ghostTarget.mat) {
     // berdiri di antara tonjolan alas, bukan di atasnya
@@ -468,7 +507,7 @@ function refreshGhost() {
   ghost.traverse((m) => { if (m.isMesh) { m.renderOrder = 5; m.raycast = () => {}; } });
   scene.add(ghost);
   setMarker(ghostTarget, ghostOkFlag);
-  $('ghostBar').hidden = false;
+  updateGhostBar();
 }
 
 // ================= aksi =================
@@ -583,7 +622,7 @@ function tap(x, y, isMouse) {
 let play = null;
 function startPlay() {
   if (!state.parts.length) { toast('Rakit dulu beberapa papan'); return; }
-  playing = true; document.body.classList.add('playing');
+  playing = true; document.body.classList.add('playing'); updateGhostBar();
   clearGhost(); setMarker(null);
   $('btnPlay').innerHTML = '⏹<span>Selesai</span>';
   const an = C.analyse(state);
@@ -641,7 +680,7 @@ function startPlay() {
   if (play.spins.length && !an.loose.length) setTimeout(() => toast('Papan dengan satu baut bisa berputar. Dua baut membuatnya diam', 4200), 4000);
 }
 function stopPlay() {
-  playing = false; document.body.classList.remove('playing');
+  playing = false; document.body.classList.remove('playing'); setTimeout(updateGhostBar, 0);
   controls.autoRotate = false;
   $('btnPlay').innerHTML = '▶<span>Coba</span>';
   play = null;
@@ -752,7 +791,7 @@ $('oFlat').onclick = () => setUpright(false);
 $('oUp').onclick = () => setUpright(true);
 $('btnFlip').onclick = () => setUpright(!upright);
 $('btnHole').onclick = () => { anchor = (anchor + 1) % C.localHoles(C.PART[selType]).length; sfx.ui(); refreshGhost(); };
-$('btnOk').onclick = () => placeNow();
+$('btnOk').onclick = () => { if (!ghostCand) { toast('Ketuk alas atau lubang dulu untuk melihat bayangan papan'); return; } placeNow(); };
 $('btnUndo').onclick = undo;
 $('btnAlas').onclick = () => { if (playing) stopPlay(); buildAlasCards(); $('alas').hidden = false; sfx.ui(); };
 $('alasClose').onclick = () => { $('alas').hidden = true; };
