@@ -64,12 +64,12 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
 .cat i{font-style:normal;font-size:22px;line-height:1.1}
 .cat span{font-size:11px;font-weight:800;white-space:nowrap}
 .cat.on{background:rgba(255,209,102,.22);border-color:#ffd166}
-#parts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .sec{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--accent);margin:4px 2px -2px;text-transform:uppercase;letter-spacing:.04em}
-.pbtn{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px 6px;border-radius:16px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.14);min-width:0}
-.pbtn svg{width:56px;height:56px;pointer-events:none}
-.pbtn span{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pbtn small{font-size:10.5px;color:var(--muted);font-weight:700}
+.pbtn{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 1px 5px;border-radius:16px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.14);min-width:0}
+.pbtn svg{width:46px;height:46px;pointer-events:none}
+.pbtn span{font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pbtn small{font-size:10px;color:var(--muted);font-weight:700}
 .pbtn.on{background:rgba(255,255,255,.32);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
 .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:center}
 .col{flex:none;width:42px;height:42px;padding:0;border-radius:50%;background:var(--c);border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
@@ -157,7 +157,7 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
   .keys{display:none}
 }
 @media (max-width:420px){.chip.menu .lbl{display:none}#modes .sep{display:none}}
-@media (max-width:380px){.col{width:36px;height:36px}.cols{gap:6px}#parts{gap:5px}.pbtn svg{width:48px;height:48px}}
+@media (max-width:380px){.col{width:36px;height:36px}.cols{gap:6px}#parts{gap:4px}.pbtn svg{width:40px;height:40px}}
 @media (max-height:520px){
   #modes button{min-width:58px;font-size:20px;padding:3px 6px}
   #modes .pick svg{width:38px;height:38px}
