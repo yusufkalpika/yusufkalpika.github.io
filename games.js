@@ -93,4 +93,14 @@ window.GAMES = [
     status: 'live',
     emoji: '🫧',
   },
+  {
+    id: 'memasak',
+    title: 'Ayo Memasak!',
+    desc: 'Jadi koki cilik! Potong wortel, masukkan bahan, aduk, tuang, nyalakan kompor, lalu sajikan. Ada pizza, jus buah, sup sayur, telur dadar, panekuk, dan nasi goreng.',
+    tags: ['Belajar', 'Memasak', 'Santai'],
+    img: 'memasak.webp?v=1',
+    url: '/memasak/',
+    status: 'live',
+    emoji: '🍳',
+  },
 ];
