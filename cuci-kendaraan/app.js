@@ -419,7 +419,7 @@ function renderBg() {
   });
   // papan nama di atas kanopi (hanya kalau ada ruang)
   const bw = Math.min(W * .5, 300), bh = 36, by = wallTop - 12 - bh - 8, bx = W / 2 - bw / 2;
-  if (by > 128) {
+  if (by > 128 && by + bh < L.VY - 6) { // tidak tertutup kendaraan
     VEH.rr(g, bx, by, bw, bh, 14); g.fillStyle = '#1565c0'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke();
     g.fillStyle = '#fff'; g.font = '800 19px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('🫧 CUCI KENDARAAN 🫧', W / 2, by + bh / 2 + 1);
