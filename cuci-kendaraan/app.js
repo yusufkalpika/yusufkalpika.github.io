@@ -350,7 +350,7 @@ const STEPS = [
   { id: 'kering', icon: '🌬️', name: 'Keringkan', layer: 'drops', mode: 'remove', tool: 'blower', say: 'Tiup tetes airnya biar kering!', tip: 'Gosok untuk meniup tetes air' },
   { id: 'kilap', icon: '✨', name: 'Kilapkan', mode: 'tap', say: 'Ketuk bintangnya, biar mengkilap!', tip: 'Ketuk semua bintang yang berkelip' },
 ];
-const DONE_AT = .8;   // bagian yang harus bersih sebelum langkah dianggap selesai
+const DONE_AT = .995; // langkah selesai hanya saat (hampir) 100% bersih; sisa terakhir ditandai lingkaran
 const CU = 10;        // ukuran sel kisi (unit)
 const PAD = 24;       // tepi lapisan di sekitar kendaraan (unit)
 const PRAISE = ['Pintar!', 'Hebat!', 'Bagus!', 'Keren!', 'Kinclong!'];
@@ -461,11 +461,11 @@ function prepare(def) {
   const inMask = new Uint8Array(gx * gy), cells = [];
   for (let j = 0; j < gy; j++) for (let i = 0; i < gx; i++) {
     let hit = 0;
-    for (const [ox, oy] of [[.5, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]]) {
+    for (const [ox, oy] of [[.5, .5], [.15, .15], [.5, .15], [.85, .15], [.15, .5], [.85, .5], [.15, .85], [.5, .85], [.85, .85]]) {
       const px = Math.min(art.lw - 1, Math.floor((i + ox) * CU * Q)), py = Math.min(art.lh - 1, Math.floor((j + oy) * CU * Q));
       if (md[(py * art.lw + px) * 4 + 3] > 120) hit++;
     }
-    if (hit >= 3) { inMask[j * gx + i] = 1; cells.push(j * gx + i); }
+    if (hit >= 1) { inMask[j * gx + i] = 1; cells.push(j * gx + i); }
   }
   veh = {
     def, Q, ...art, gx, gy, inMask, cells,
@@ -514,7 +514,7 @@ function makeDirt() {
 function resetGrid(v) {
   veh.grid.fill(0); veh.cells.forEach(i => { veh.grid[i] = v; }); veh.doneCount = 0;
 }
-function cellDone(val) { const st = STEPS[veh.step]; return st.mode === 'add' ? val >= .75 : val <= .2; }
+function cellDone(val) { const st = STEPS[veh.step]; return st.mode === 'add' ? val >= .9 : val <= .08; }
 function progress() { return veh.cells.length ? veh.doneCount / veh.cells.length : 1; }
 
 function bubble(g, x, y, r) {
@@ -549,7 +549,7 @@ function makeDrops() {
 }
 function fillFoamRest() {
   const g = veh.layers.foam.getContext('2d'), Q = veh.Q;
-  veh.cells.forEach(i => { if (veh.grid[i] < .75) { const x = (i % veh.gx + .5) * CU, y = (Math.floor(i / veh.gx) + .5) * CU; for (let k = 0; k < 2; k++) stamp(g, 'bub', (x + rnd(-6, 6)) * Q, (y + rnd(-6, 6)) * Q, rnd(6, 11) * Q); } });
+  veh.cells.forEach(i => { if (veh.grid[i] < .9) { const x = (i % veh.gx + .5) * CU, y = (Math.floor(i / veh.gx) + .5) * CU; for (let k = 0; k < 2; k++) stamp(g, 'bub', (x + rnd(-6, 6)) * Q, (y + rnd(-6, 6)) * Q, rnd(6, 11) * Q); } });
   clipToMask(g);
 }
 function makeStars() {
@@ -575,10 +575,6 @@ function applyBrush(ux, uy, str) {
     g.fillStyle = gr; g.beginPath(); g.arc(lx, ly, R, 0, TAU); g.fill(); g.restore();
   } else {
     for (let k = 0; k < 3; k++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * BR * .8; stamp(g, 'bub', lx + Math.cos(a) * d * Q, ly + Math.sin(a) * d * Q, rnd(6, 13) * Q); }
-    g.save(); g.globalCompositeOperation = 'destination-in';
-    const x0 = Math.max(0, lx - R - 16 * Q) | 0, y0 = Math.max(0, ly - R - 16 * Q) | 0, w = Math.min(veh.lw - x0, R * 2 + 32 * Q) | 0, h = Math.min(veh.lh - y0, R * 2 + 32 * Q) | 0;
-    if (w > 0 && h > 0) { g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.drawImage(veh.mask, 0, 0); }
-    g.restore();
   }
   // kisi
   const i0 = Math.max(0, Math.floor((ux - BR) / CU)), i1 = Math.min(veh.gx - 1, Math.floor((ux + BR) / CU));
@@ -590,9 +586,45 @@ function applyBrush(ux, uy, str) {
     const f = 1 - d * d, before = cellDone(veh.grid[k]);
     veh.grid[k] = st.mode === 'add' ? Math.min(1, veh.grid[k] + str * 1.1 * f) : Math.max(0, veh.grid[k] - str * 1.1 * f);
     const after = cellDone(veh.grid[k]);
-    if (after !== before) { veh.doneCount += after ? 1 : -1; changed = true; }
+    if (after !== before) { veh.doneCount += after ? 1 : -1; changed = true; if (after) settle(g, st, i, j); }
+  }
+  if (st.mode === 'add') { // busa tidak keluar dari badan kendaraan
+    g.save(); g.globalCompositeOperation = 'destination-in';
+    const x0 = Math.max(0, lx - R - 20 * Q) | 0, y0 = Math.max(0, ly - R - 20 * Q) | 0, w = Math.min(veh.lw - x0, R * 2 + 40 * Q) | 0, h = Math.min(veh.lh - y0, R * 2 + 40 * Q) | 0;
+    if (w > 0 && h > 0) { g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.drawImage(veh.mask, 0, 0); }
+    g.restore();
   }
   if (changed) { lastProgress = performance.now(); updateRing(); if (progress() >= DONE_AT) finishStep(); }
+}
+// sel yang sudah dihitung bersih/berbusa juga benar-benar bersih/berbusa di layar
+function settle(g, st, i, j) {
+  const Q = veh.Q, x = (i + .5) * CU * Q, y = (j + .5) * CU * Q;
+  if (st.mode === 'remove') {
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+    g.beginPath(); g.arc(x, y, CU * .8 * Q, 0, TAU); g.fill(); g.restore();
+  } else stamp(g, 'bub', x + rnd(-2, 2) * Q, y + rnd(-2, 2) * Q, CU * .85 * Q);
+}
+// sisa terakhir: kumpulan sel yang belum selesai, untuk ditandai lingkaran berkedip
+let leftT = 0, leftSpots = [];
+function remainingSpots() {
+  const now = performance.now(); if (now - leftT < 250) return leftSpots; leftT = now;
+  const out = [];
+  for (const c of veh.cells) {
+    if (cellDone(veh.grid[c])) continue;
+    const x = (c % veh.gx + .5) * CU, y = (Math.floor(c / veh.gx) + .5) * CU;
+    const near = out.find(p => Math.hypot(p.x - x, p.y - y) < 34);
+    if (near) { near.n++; near.sx += x; near.sy += y; } else if (out.length < 12) out.push({ x, y, n: 1, sx: x, sy: y });
+  }
+  return (leftSpots = out.map(p => ({ x: p.sx / p.n, y: p.sy / p.n, n: p.n })));
+}
+function drawSpots(t, x0, y0) {
+  const st = STEPS[veh.step]; if (!st.layer || stepBusy || phase !== 'wash' || progress() < .9) return;
+  const k = .5 + .5 * Math.sin(t * 6);
+  for (const p of remainingSpots()) {
+    const q = { x: x0 + p.x * L.S, y: y0 + p.y * L.S }, r = Math.max(18, (14 + Math.min(4, p.n) * 4) * L.S) * (1 + k * .12);
+    ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,225,77,${.55 + k * .4})`; ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  }
 }
 function overVehicle(ux, uy) {
   const i = Math.floor(ux / CU), j = Math.floor(uy / CU);
@@ -815,7 +847,7 @@ function drawStars(t, x, y) {
 function drawHint(t) {
   if (phase !== 'wash' || stepBusy || ptr.down || anyOv()) return;
   const now = performance.now();
-  if (now - lastProgress < 7000) { hintAt = 0; return; }
+  if (now - lastProgress < (progress() >= .9 ? 3500 : 7000)) { hintAt = 0; return; }
   if (!hintAt) {
     hintAt = now; S.hint();
     const st = STEPS[veh.step];
@@ -834,7 +866,7 @@ const hint = { u: null };
 let last = performance.now(), dirty = 2;
 function busy() {
   if (!veh) return false;
-  return dirty > 0 || ptr.down || parts.length || phase !== 'wash' || veh.step === 4 || veh.gloss >= 0 || Math.abs(veh.bounce) > .05 ||
+  return dirty > 0 || ptr.down || parts.length || phase !== 'wash' || veh.step === 4 || (veh.step < 4 && progress() >= .9) || veh.gloss >= 0 || Math.abs(veh.bounce) > .05 ||
     veh.fade.dirt % 1 || veh.fade.foam % 1 || veh.fade.drops % 1 || (ptr.inside && ptr.type === 'mouse') || hintAt || performance.now() - lastProgress > 6500;
 }
 function frame(t) {
@@ -858,6 +890,7 @@ function frame(t) {
     drawLayer(veh.layers.foam, st === 1 || st === 2 ? (st === 2 ? veh.fade.foam : 1) : 0, x, y);
     drawLayer(veh.layers.drops, st === 3 ? veh.fade.drops : 0, x, y);
     if (st === 4 && phase === 'wash') drawStars(t / 1000, x, y);
+    drawSpots(t / 1000, x, y);
     drawGloss(x, y);
     if (phase === 'wash') drawTool(t / 1000);
     drawHint(t / 1000);
