@@ -96,9 +96,9 @@ window.GAMES = [
   {
     id: 'memasak',
     title: 'Ayo Memasak!',
-    desc: 'Jadi koki cilik! Potong wortel, masukkan bahan, aduk, tuang, nyalakan kompor, lalu sajikan. Ada pizza, jus buah, sup sayur, telur dadar, panekuk, dan nasi goreng.',
-    tags: ['Belajar', 'Memasak', 'Santai'],
-    img: 'memasak.webp?v=1',
+    desc: 'Dapur 3D sungguhan: potong wortel di talenan, nyalakan kompor gas, blender jus, panggang pizza di oven, lalu sajikan. Bahan dan resepnya berganti acak setiap kali memasak.',
+    tags: ['3D', 'Memasak', 'Acak'],
+    img: 'memasak.webp?v=2',
     url: '/memasak/',
     status: 'live',
     emoji: '🍳',
