@@ -147,3 +147,30 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
   body.panel #toast{left:calc(50% + 171px)}
   body.panel #done{left:342px}
 }
+
+/* versi 3D */
+#c{cursor:default}
+#hand{position:fixed;left:0;top:0;z-index:14;font-size:46px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));will-change:transform}
+#hand[hidden]{display:none}
+#hand.hold::after{content:"";position:absolute;left:-6px;top:-14px;width:40px;height:40px;border-radius:50%;border:3px dashed #ffc400;animation:pulse 1s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.4);opacity:0}}
+#confetti{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;top:-20px;width:10px;height:6px;border-radius:2px;animation:fall 3s linear forwards}
+@keyframes fall{to{top:110%;transform:rotate(720deg) translateX(40px)}}
+.vc.rand{background:rgba(255,209,102,.16)}
+.vc.rand .vt{background:#fff3c4}
+/* HP sangat kecil (lebar <= 340 px): 6 langkah tetap muat */
+@media (max-width:340px){
+  #steps{gap:2px;padding:5px}
+  .step{width:50px} .step .ring{width:40px;height:40px} .step .ring i{width:33px;height:33px;font-size:18px} .step b{font-size:9.5px}
+  #steps.n6 .step{width:44px} #steps.n6 .step .ring{width:37px;height:37px} #steps.n6 .step .ring i{width:30px;height:30px;font-size:16px}
+  .go{font-size:19px;padding:12px 26px} #start h1,#done h2{font-size:25px}
+}
+/* HP mendatar yang pendek (tinggi <= 340 px) */
+@media (max-height:340px){
+  #tray{padding-top:50px;padding-bottom:4px}
+  #steps{gap:1px;padding:4px}
+  #steps .step .ring,#steps.n6 .step .ring{width:34px;height:34px} #steps .step .ring i,#steps.n6 .step .ring i{width:28px;height:28px;font-size:15px}
+  #start,#done{padding:8px} #start .box,#done .box{padding:12px;max-height:calc(100dvh - 16px)}
+  .big{font-size:30px} #start p,#done p{font-size:13px;margin-bottom:8px} .go{font-size:17px;padding:8px 24px} .alt{font-size:15px;padding:7px 18px}
+}

@@ -5,17 +5,19 @@
 <script src="/rm/rm-save.js?v=3" data-game="memasak"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Ayo Memasak! — Game Anak</title>
-<meta name="description" content="Game memasak untuk anak: potong, aduk, tuang, masak, dan sajikan pizza, jus buah, sup sayur, telur dadar, panekuk, dan nasi goreng.">
+<meta name="description" content="Game memasak 3D untuk anak: dapur sungguhan dengan kompor, oven, dan blender. Masak pizza, jus buah, sup sayur, telur dadar, panekuk, dan nasi goreng dengan bahan acak.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff8a65'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="loading">🍳 Memuat dapur…</div>
+<div id="loading">🍳 Memuat dapur 3D…</div>
+<div id="hand" hidden>👆</div>
+<div id="confetti"></div>
 
 <div id="topbar">
   <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
@@ -34,7 +36,7 @@
     <section id="pickSec">
       <h2><i>📖</i> Pilih resep <span id="pickDone" class="cnt"></span></h2>
       <div id="pickGrid"></div>
-      <p class="note">Memilih resep lain akan memulai masakan baru dari langkah pertama.</p>
+      <p class="note">Bahan, topping, dan buahnya berganti acak setiap kali memasak. Memilih resep lain memulai masakan baru dari langkah pertama.</p>
     </section>
     <section>
       <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
@@ -49,6 +51,7 @@
     </section>
     <section>
       <h2><i>🧰</i> Lainnya</h2>
+      <button id="btnRandom" class="wide" type="button">🎲 Masak acak</button>
       <button id="btnAgain" class="wide" type="button">🔁 Masak lagi dari awal</button>
       <button id="btnPhoto" class="wide" type="button">📸 Simpan foto masakan</button>
     </section>
@@ -56,7 +59,8 @@
       <h2><i>❓</i> Cara main</h2>
       <ul>
         <li>Ikuti langkah di bawah. Lingkaran yang menyala menunjukkan langkah sekarang.</li>
-        <li><b>Ketuk atau seret</b> bahan ke wadah, <b>geser</b> garis untuk memotong, <b>putar jari</b> untuk mengaduk, dan <b>tekan terus</b> untuk menuang atau memblender.</li>
+        <li><b>Ketuk atau seret</b> bahan ke wadah, <b>geser pisau</b> melewati garis kuning untuk memotong, <b>putar jari</b> untuk mengaduk, <b>ketuk tombol</b> kompor atau oven, dan <b>tekan terus</b> untuk menuang atau memblender.</li>
+        <li>Tiap kali memasak, bahannya acak. Tekan 🎲 untuk resep kejutan.</li>
         <li>Langkah baru lanjut kalau sudah tuntas. Sisa yang belum ditandai lingkaran kuning, dan jari 👆 muncul kalau diam lama.</li>
         <li class="kb">Keyboard: G menu, B bel, M suara.</li>
       </ul>
@@ -78,15 +82,15 @@
   <div class="box">
     <div class="big">🍕🥕🍳✨</div>
     <h1>Ayo Memasak!</h1>
-    <p>Jadi koki cilik! Potong sayur, masukkan bahan, aduk, tuang, masak di kompor, lalu sajikan. Ada pizza, jus buah, sup, telur dadar, panekuk, dan nasi goreng.</p>
+    <p>Jadi koki cilik di dapur sungguhan! Potong wortel, nyalakan kompor, aduk sup, blender jus, panggang pizza di oven, lalu sajikan. Bahannya berganti acak setiap kali memasak.</p>
     <button id="btnStart" class="go" type="button">▶ Mulai</button>
-    <p class="keys">Semua pilihan ada di 🎛️ Menu: resep, musik, suara.</p>
+    <p class="keys">Semua pilihan ada di 🎛️ Menu: resep, 🎲 masak acak, musik, suara.</p>
   </div>
 </div>
 <script>
-window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 <script src="music.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
