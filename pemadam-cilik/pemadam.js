@@ -610,6 +610,7 @@
   $('pdTipBtn').addEventListener('click', () => { if (!M || !active) return; const st = steps[si]; if (st) setStep(si); });
 
   // ---------- awal ----------
+  { const ld = $('loading'); if (ld) setTimeout(() => { if (ld.classList.contains('hide')) ld.style.pointerEvents = 'none'; }, 4000); }
   g.veh.setType('pemadam'); g.refreshUI();
   g.place(POS.x, POS.z, POS.a + Math.PI);
   M = null; renderMisi();
