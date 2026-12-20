@@ -338,34 +338,9 @@ let toastT = 0;
 function toast(t, ms = 1600) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 function tip(emoji, text) { $('tipEmoji').textContent = emoji; $('tipText').textContent = text; $('tip').classList.add('show'); }
 
-// ---------- musik latar (YouTube, sama dengan game lain) ----------
-const VIDEO = 'N3jCIKXM1Fs';
+// musik latar: music.js (sama dengan Balok Ceria & Rakit Mur Baut)
 let started = false;
-const music = (() => {
-  let player = null, ready = false, want = D.music !== false, vol = 40, ducked = false;
-  const btn = $('btnMusic');
-  const ui = () => { btn.classList.toggle('off', !want); btn.title = want ? 'Matikan musik' : 'Putar musik'; };
-  function load() {
-    if (load.d || location.protocol === 'file:') return; load.d = 1;
-    window.onYouTubeIframeAPIReady = () => {
-      player = new YT.Player('ytplayer', {
-        videoId: VIDEO, width: 200, height: 120,
-        playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: VIDEO, playsinline: 1, rel: 0 },
-        events: { onReady: () => { ready = true; player.setVolume(vol); if (want && started) player.playVideo(); }, onError: () => { } },
-      });
-    };
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { }; document.head.appendChild(s);
-  }
-  ui();
-  return {
-    load,
-    start() { load(); if (ready && want) { player.unMute(); player.playVideo(); } },
-    toggle() { want = !want; D.music = want; store.save(); ui(); load(); if (ready) { if (want) { player.unMute(); player.playVideo(); } else player.pauseVideo(); } toast(want ? '🎵 Musik nyala' : '🎵 Musik mati', 1200); },
-    kick() { if (!ready || !want || !started) return; try { const st = player.getPlayerState(); if (st !== 1 && st !== 3) { player.unMute(); player.playVideo(); } } catch (e) { } },
-    duck(on) { if (!ready || ducked === on) return; ducked = on; try { player.setVolume(on ? 10 : vol); } catch (e) { } },
-  };
-})();
-const say = (t) => S.speak(t, () => music.duck(true), () => music.duck(false));
+const say = (t) => { if (D.speak !== false) S.speak(t); };
 
 // ---------- langkah mencuci ----------
 const STEPS = [
@@ -384,6 +359,8 @@ const PRAISE = ['Pintar!', 'Hebat!', 'Bagus!', 'Keren!', 'Kinclong!'];
 const cv = $('c'), ctx = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, bg = null;
 const L = { S: 1, VX: 0, VY: 0, ground: 0 };
+const isWide = () => innerWidth >= 1000;
+function panelPush() { return isWide() && document.body.classList.contains('panel') ? 342 : 0; }
 function layout(def) {
   const v = def || (veh && veh.def); if (!v) return;
   const top = H < 500 ? 58 : 84;
@@ -391,7 +368,8 @@ function layout(def) {
   const side = r.height > H * .5; // HP mendatar: panel langkah di kanan
   L.ground = side ? H - 14 : (r.height ? r.top : H) - (H < 500 ? 10 : 22);
   L.ground = Math.max(L.ground, Math.min(H - 10, top + 100));
-  const aw = side ? r.left - 16 : W, cx = side ? aw / 2 + 8 : W / 2;
+  const offL = panelPush();
+  const aw = (side ? r.left - 16 : W) - offL, cx = offL + (side ? aw / 2 + 8 : aw / 2);
   const avail = Math.max(80, L.ground - top);
   L.S = Math.min((aw * (H > W * 1.2 ? .95 : .88)) / v.w, (avail * .9) / v.h, 2.6);
   // layar tegak: kendaraan di tengah, lantai lebih luas
@@ -647,7 +625,7 @@ function finishStep() {
 function finishVehicle() {
   phase = 'celebrate'; veh.finished = true; veh.gloss = 0; stopTool();
   const id = veh.def.id; D.washed[id] = (D.washed[id] || 0) + 1; D.total = (D.total || 0) + 1; store.save();
-  renderTray(); updatePickBtn();
+  renderTray(); updatePickBtn(); renderPick();
   S.fanfare(); setTimeout(() => (id === 'pemadam' || id === 'polisi' || id === 'ambulans') ? S.siren() : S.honk(), 700);
   confetti(); $('tip').classList.remove('show');
   say(`Hore! ${veh.def.say} sudah bersih dan mengkilap!`);
@@ -662,7 +640,7 @@ function finishVehicle() {
   }, 2600);
 }
 function startVehicle(def) {
-  prepare(def); D.cur = def.id; store.save(); updatePickBtn();
+  prepare(def); D.cur = def.id; store.save(); updatePickBtn(); renderPick();
   phase = 'enter'; driveT = 0; veh.x = -(W / 2 + def.w * L.S); S.loop('engine', true);
   renderTray(); updateRing();
   $('tip').classList.remove('show');
@@ -675,7 +653,7 @@ function arrive() {
   veh.step = 0; renderTray();
 }
 function leaveTo(def) {
-  hideOv('done'); hideOv('pick');
+  hideOv('done'); if (!isWide()) setPanel(false);
   if (!veh || phase === 'idle') { startVehicle(def); return; }
   nextDef = def; phase = 'exit'; driveT = 0; stopTool(); S.loop('engine', true); $('tip').classList.remove('show');
 }
@@ -947,50 +925,51 @@ function thumb(def) {
   return (thumbs[def.id] = c.toDataURL());
 }
 function updatePickBtn() {
-  if (!veh) return;
-  $('pbThumb').style.backgroundImage = `url(${thumb(veh.def)})`;
-  $('pbName').textContent = veh.def.name;
   const n = LIST.filter(v => D.washed[v.id]).length;
-  $('pbCount').textContent = `${n}/${LIST.length}`;
+  $('cntWashed').textContent = n; $('cntAll').textContent = LIST.length;
 }
-function openPick() {
+function renderPick() {
   const grid = $('pickGrid'); grid.innerHTML = '';
   LIST.forEach(def => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'vc' + (veh && veh.def === def ? ' on' : '');
     const n = D.washed[def.id] || 0;
     b.innerHTML = `<span class="vt" style="background-image:url(${thumb(def)})"></span><b>${def.name}</b><small>${n ? '⭐ dicuci ' + n + 'x' : 'Belum dicuci'}</small>`;
-    b.addEventListener('click', () => { S.initAudio(); S.click(); say(def.say); if (veh && veh.def === def && phase !== 'celebrate') { hideOv('pick'); return; } leaveTo(def); });
+    b.addEventListener('click', () => { S.initAudio(); S.click(); say(def.say); if (veh && veh.def === def && phase !== 'celebrate') { if (!isWide()) setPanel(false); return; } leaveTo(def); });
     grid.appendChild(b);
   });
-  $('pickDone').textContent = `${LIST.filter(v => D.washed[v.id]).length}/${LIST.length} sudah dicuci`;
-  showOv('pick');
+  $('pickDone').textContent = `${LIST.filter(v => D.washed[v.id]).length}/${LIST.length}`;
 }
+function setPanel(open) { document.body.classList.toggle('panel', open); if (open) stopTool(); resize(); }
+function openPick() { renderPick(); setPanel(true); $('pickSec').scrollIntoView({ block: 'start' }); }
 function showOv(id) { $(id).hidden = false; dirty = 2; stopTool(); ptr.down = false; }
 function hideOv(id) { $(id).hidden = true; dirty = 2; }
-function anyOv() { return !$('pick').hidden || !$('done').hidden || !started; }
-$('btnPick').addEventListener('click', () => { S.initAudio(); S.click(); openPick(); });
-$('pickClose').addEventListener('click', () => { hideOv('pick'); });
-$('pick').addEventListener('click', (e) => { if (e.target.id === 'pick') hideOv('pick'); });
+function anyOv() { return !$('done').hidden || !started; }
+function washAgain() { hideOv('done'); const d = veh.def; prepare(d); phase = 'wash'; veh.x = 0; setStep(0); renderTray(); if (!isWide()) setPanel(false); }
+$('btnPanel').addEventListener('click', () => { S.initAudio(); S.click(); setPanel(!document.body.classList.contains('panel')); });
+$('closePanel').addEventListener('click', () => setPanel(false));
+$('btnAgain').addEventListener('click', () => { S.click(); if (phase === 'wash' || phase === 'celebrate') washAgain(); });
+$('btnPhoto').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'cuci-kendaraan.png'; a.href = cv.toDataURL('image/png'); a.click(); toast('Foto tersimpan 📸'); });
+$('optSpeak').checked = D.speak !== false;
+$('optSpeak').addEventListener('change', (e) => { D.speak = e.target.checked; store.save(); if (!D.speak && window.speechSynthesis) speechSynthesis.cancel(); });
 $('doneNext').addEventListener('click', () => { S.click(); leaveTo(nextVehicle()); });
-$('doneAgain').addEventListener('click', () => { S.click(); hideOv('done'); const d = veh.def; prepare(d); phase = 'wash'; veh.x = 0; setStep(0); renderTray(); });
+$('doneAgain').addEventListener('click', () => { S.click(); washAgain(); });
 $('donePick').addEventListener('click', () => { hideOv('done'); openPick(); });
 $('btnHorn').addEventListener('click', () => { S.initAudio(); if (!veh) return; const id = veh.def.id; (id === 'pemadam' || id === 'polisi' || id === 'ambulans') ? S.siren() : S.honk(); veh.bounce = -8; });
 
 // ---------- tombol atas ----------
-const muteUi = () => { $('btnMute').textContent = S.audio.muted ? '🔇' : '🔊'; $('btnMute').classList.toggle('off', S.audio.muted); };
+const muteUi = () => { $('btnMute').querySelector('.e').textContent = S.audio.muted ? '🔇' : '🔊'; $('btnMute').classList.toggle('off', S.audio.muted); };
 S.setMuted(!!D.muted); muteUi();
 $('btnMute').addEventListener('click', () => { S.initAudio(); S.setMuted(!S.audio.muted); D.muted = S.audio.muted; store.save(); muteUi(); if (S.audio.muted) S.stopLoops(); toast(S.audio.muted ? '🔇 Suara mati' : '🔊 Suara nyala', 1200); });
-$('btnMusic').addEventListener('click', () => { S.initAudio(); music.toggle(); });
 
 // ---------- mulai ----------
 $('btnStart').addEventListener('click', () => {
-  S.initAudio(); started = true; $('start').classList.add('hide'); music.start();
+  S.initAudio(); started = true; $('start').classList.add('hide');
   const def = veh ? veh.def : LIST[0];
   phase = 'idle'; startVehicle(def);
 });
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { if (!$('pick').hidden) hideOv('pick'); }
-  else if (e.key === 'p' || e.key === 'P') { if (started) ($('pick').hidden ? openPick() : hideOv('pick')); }
+  if (e.key === 'Escape') { if (document.body.classList.contains('panel')) setPanel(false); }
+  else if ('pPgG'.includes(e.key) && e.key.length === 1) { if (started) $('btnPanel').click(); }
   else if (e.key === 'm' || e.key === 'M') $('btnMute').click();
   else if (e.key === 'h' || e.key === 'H') $('btnHorn').click();
   else if ((e.key === 'Enter' || e.key === ' ') && !started) $('btnStart').click();
@@ -1002,12 +981,10 @@ addEventListener('resize', resize);
 addEventListener('orientationchange', () => setTimeout(resize, 200));
 const first = VMAP[D.cur] || LIST[0];
 W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2);
-prepare(first); renderTray(); resize(); updatePickBtn();
+if (isWide()) document.body.classList.add('panel');
+prepare(first); renderTray(); resize(); updatePickBtn(); renderPick();
 $('loading').classList.add('hide');
 requestAnimationFrame((t) => { last = t; frame(t); });
-music.load();
-let kickT = 0;
-addEventListener('pointerdown', () => { const t = performance.now(); if (t - kickT > 2500) { kickT = t; music.kick(); } }, true);
 
 window.__game = { VEH, get veh() { return veh; }, get phase() { return phase; }, STEPS, LIST, applyBrush, setStep, finishStep, startVehicle, leaveTo, openPick, D, L, progress, toScreen };
 })();
