@@ -103,4 +103,14 @@ window.GAMES = [
     status: 'live',
     emoji: '🍳',
   },
+  {
+    id: 'pasar-pagi',
+    title: 'Pasar Pagi',
+    desc: 'Belanja ke pasar! Cari sayur, buah, ikan, kue, dan bunga sesuai daftar, hitung barangnya ke keranjang, lalu bayar penjual dengan koin. Nama barang dan warnanya dibacakan.',
+    tags: ['Belajar', 'Berhitung', 'Santai'],
+    img: 'pasar.webp?v=1',
+    url: '/pasar-pagi/',
+    status: 'live',
+    emoji: '🧺',
+  },
 ];
