@@ -5,16 +5,18 @@
 <script src="/rm/rm-save.js?v=3" data-game="cuci-kendaraan"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Cuci Kendaraan — Game Anak</title>
-<meta name="description" content="Game cuci kendaraan untuk anak: semprot lumpur, gosok sabun, bilas, keringkan, lalu kilapkan mobil, motor, bus, truk, mobil pemadam, dan lainnya.">
+<meta name="description" content="Game cuci kendaraan untuk anak: semprot lumpur, gosok sabun, bilas, keringkan, lalu kilapkan mobil, motor, bus, truk, mobil pemadam, dan lainnya, dalam 3D yang bisa diputar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2329b6f6'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
 <canvas id="c"></canvas>
+<canvas id="fx"></canvas>
+<div id="rot"><button id="rotL" class="chip" type="button" title="Putar ke kiri (←)" aria-label="Putar ke kiri">↺</button><button id="rotR" class="chip" type="button" title="Putar ke kanan (→)" aria-label="Putar ke kanan">↻</button></div>
 <div id="loading">🫧 Memuat tempat cuci…</div>
 
 <div id="topbar">
@@ -34,7 +36,8 @@
     <section id="pickSec">
       <h2><i>🚗</i> Pilih kendaraan <span id="pickDone" class="cnt"></span></h2>
       <div id="pickGrid"></div>
-      <p class="note">Kendaraan yang sedang dicuci akan pergi, lalu kendaraan pilihanmu datang dengan kotor.</p>
+      <button id="btnRandom" class="wide" type="button">🎲 Kendaraan acak</button>
+      <p class="note">Warna kendaraan dan jenis kotorannya selalu acak. Kendaraan yang sedang dicuci akan pergi, lalu pilihanmu datang dengan kotor.</p>
     </section>
     <section>
       <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
@@ -56,9 +59,11 @@
       <h2><i>❓</i> Cara main</h2>
       <ul>
         <li><b>Gosok</b> kendaraan dengan jari. Ikuti langkah di bawah: 🚿 semprot lumpur, 🧽 sabun, 💦 bilas, 🌬️ keringkan.</li>
+        <li><b>Geser di luar kendaraan</b> (atau tombol ↺ ↻) untuk memutar dan melihat semua sisi. Cubit dua jari untuk dekat atau jauh.</li>
+        <li>Mau <b>sabun lagi</b>? Ketuk 🧽 kapan saja, lalu bilas dan keringkan lagi.</li>
         <li>Terakhir <b>ketuk bintang</b> ✨ yang berkelip supaya kendaraannya kinclong.</li>
         <li>Ketuk 📯 untuk klakson. Kalau diam lama, jari 👆 menunjukkan bagian yang masih kotor.</li>
-        <li class="kb">Keyboard: G menu, H klakson, M suara.</li>
+        <li class="kb">Keyboard: G menu, H klakson, M suara, ← → putar. Roda mouse untuk dekat/jauh.</li>
       </ul>
       <p class="note">Kendaraan yang sudah dicuci tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
     </section>
@@ -70,7 +75,7 @@
 
 <div id="done" class="ov" hidden>
   <div class="box"><div class="big" id="doneBig">✨</div><h2 id="doneTitle">Bersih!</h2><p id="doneText"></p>
-    <div class="btns"><button id="doneNext" class="go" type="button">▶ Kendaraan berikutnya</button><button id="doneAgain" class="alt" type="button">🔁 Cuci lagi</button><button id="donePick" class="alt" type="button">🚗 Pilih kendaraan</button></div>
+    <div class="btns"><button id="doneNext" class="go" type="button">▶ Kendaraan berikutnya</button><button id="doneRandom" class="alt" type="button">🎲 Acak</button><button id="doneSoap" class="alt" type="button">🧽 Main sabun lagi</button><button id="doneAgain" class="alt" type="button">🔁 Cuci lagi</button><button id="donePick" class="alt" type="button">🚗 Pilih</button></div>
   </div>
 </div>
 
@@ -78,7 +83,7 @@
   <div class="box">
     <div class="big">🚗🧽💦✨</div>
     <h1>Cuci Kendaraan</h1>
-    <p>Kendaraannya kotor penuh lumpur! Semprot air, gosok sabun, bilas, keringkan, lalu ketuk bintang biar mengkilap. Cukup gosok layar dengan jari.</p>
+    <p>Kendaraannya kotor penuh lumpur! Semprot air, gosok sabun, bilas, keringkan, lalu ketuk bintang biar mengkilap. Gosok kendaraan dengan jari, dan geser di luarnya untuk memutar ke semua sisi.</p>
     <button id="btnStart" class="go" type="button">▶ Mulai</button>
     <p class="keys">Semua pilihan ada di 🎛️ Menu: kendaraan, musik, suara.</p>
   </div>
@@ -86,7 +91,7 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
 </script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="music.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
