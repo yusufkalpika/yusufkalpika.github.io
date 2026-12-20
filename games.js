@@ -113,4 +113,14 @@ window.GAMES = [
     status: 'live',
     emoji: '🧺',
   },
+  {
+    id: 'pemadam-cilik',
+    title: 'Pemadam Cilik',
+    desc: 'Jadi pemadam kebakaran cilik! Nyalakan sirene, semprot api kecil yang lucu, usir asap, naikkan tangga, lalu tolong kucing dan anak ayam. Ada pesan aman tentang api di akhir misi.',
+    tags: ['Belajar', 'Kendaraan', 'Santai'],
+    img: 'pemadam.webp?v=1',
+    url: '/pemadam-cilik/',
+    status: 'live',
+    emoji: '🚒',
+  },
 ];
