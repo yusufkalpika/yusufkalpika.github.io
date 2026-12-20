@@ -106,9 +106,9 @@ window.GAMES = [
   {
     id: 'pasar-pagi',
     title: 'Pasar Pagi',
-    desc: 'Belanja ke pasar! Cari sayur, buah, ikan, kue, dan bunga sesuai daftar, hitung barangnya ke keranjang, lalu bayar penjual dengan koin. Nama barang dan warnanya dibacakan.',
-    tags: ['Belajar', 'Berhitung', 'Santai'],
-    img: 'pasar.webp?v=1',
+    desc: 'Jalan-jalan 3D di pasar desa: ikuti panah, ambil sayur, buah, ikan, kue, dan bunga sesuai daftar acak, lalu bayar penjual dengan koin. Makin sering belanja, wadahnya naik dari tas ke keranjang, troli, sampai gerobak.',
+    tags: ['3D', 'Belajar', 'Berhitung'],
+    img: 'pasar.webp?v=2',
     url: '/pasar-pagi/',
     status: 'live',
     emoji: '🧺',
