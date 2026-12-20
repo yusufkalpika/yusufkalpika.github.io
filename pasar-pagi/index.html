@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script src="/rm/rm-save.js?v=3" data-game="pasar-pagi"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Pasar Pagi — Game Anak</title>
+<meta name="description" content="Game belanja di pasar pagi untuk anak: cari sayur, buah, ikan, kue, dan bunga sesuai daftar, hitung barangnya, lalu bayar dengan koin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2343a047'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%A7%BA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🧺 Memuat pasar…</div>
+
+<div id="topbar">
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
+  <button id="btnBell" class="chip" type="button" title="Bel becak (B)" aria-label="Bel becak">🔔</button>
+  <button id="btnMute" class="chip" type="button" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
+</div>
+<div id="counter" title="Daftar belanja yang sudah selesai">⭐ <b id="cntDone">0</b>/<span id="cntAll">6</span> <small>belanja</small></div>
+
+<aside id="side">
+  <header class="phead">
+    <h1><span class="logo">🧺</span> Pasar Pagi</h1>
+    <button id="closePanel" class="x" type="button" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section id="pickSec">
+      <h2><i>📝</i> Pilih daftar belanja <span id="pickDone" class="cnt"></span></h2>
+      <div id="pickGrid"></div>
+      <p class="note">Memilih daftar lain akan memulai belanja baru dari barang pertama, dengan keranjang kosong.</p>
+    </section>
+    <section>
+      <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
+      <button id="btnMusic" class="wide" type="button" disabled>🎵 Putar musik</button>
+      <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
+      <div id="musicBox"><div id="ytplayer"></div></div>
+      <p id="musicNote">Lagu yang sama dengan game Ruang Main lain, diputar dari YouTube.</p>
+    </section>
+    <section>
+      <h2><i>🗣️</i> Suara petunjuk</h2>
+      <label class="tog"><input type="checkbox" id="optSpeak" checked> Bacakan petunjuk, nama barang, dan hitungan</label>
+    </section>
+    <section>
+      <h2><i>🧰</i> Lainnya</h2>
+      <button id="btnAgain" class="wide" type="button">🔁 Belanja lagi dari awal</button>
+      <button id="btnPhoto" class="wide" type="button">📸 Simpan foto belanjaan</button>
+    </section>
+    <section class="help">
+      <h2><i>❓</i> Cara main</h2>
+      <ul>
+        <li>Daftar belanja ada di bawah. Lingkaran yang menyala adalah barang yang sedang dicari, angkanya jumlah yang perlu diambil.</li>
+        <li><b>Ketuk</b> barang yang benar di tampah, atau <b>seret</b> ke keranjang. Nama dan hitungannya dibacakan.</li>
+        <li>Sesudah cukup, <b>ketuk koin</b> di dompet untuk membayar penjual. Satu barang, satu koin.</li>
+        <li>Barang berikutnya baru muncul kalau semua barang sudah diambil dan semua koin sudah dibayar. Sisanya terlihat di tulisan "tinggal", dan jari 👆 muncul kalau diam lama.</li>
+        <li class="kb">Keyboard: G menu, B bel becak, M suara.</li>
+      </ul>
+      <p class="note">Daftar yang sudah selesai tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
+    </section>
+  </div>
+</aside>
+<div id="tip" role="status" aria-live="polite"><span class="te" id="tipEmoji">🧺</span><span id="tipText"></span><span id="tipLeft" class="left" hidden></span></div>
+<div id="toast"></div>
+<div id="tray"><div id="steps"></div></div>
+
+<div id="done" class="ov" hidden>
+  <div class="box"><div class="big" id="doneBig">🧺</div><h2 id="doneTitle">Belanjaan lengkap!</h2><p id="doneBag"></p><p id="doneText"></p>
+    <div class="btns"><button id="doneNext" class="go" type="button">▶ Belanja berikutnya</button><button id="doneAgain" class="alt" type="button">🔁 Belanja lagi</button><button id="donePick" class="alt" type="button">📝 Pilih daftar</button></div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="big">🥕🍌🐟🍩🌻</div>
+    <h1>Pasar Pagi</h1>
+    <p>Ayo belanja ke pasar! Cari barang sesuai daftar di lapak sayur, buah, ikan, kue, dan bunga. Hitung barangnya, masukkan ke keranjang, lalu bayar dengan koin.</p>
+    <button id="btnStart" class="go" type="button">▶ Mulai</button>
+    <p class="keys">Semua pilihan ada di 🎛️ Menu: daftar belanja, musik, suara.</p>
+  </div>
+</div>
+<script>
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
+</script>
+<script src="app.js?v=1"></script>
+<script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
+</body>
+</html>
