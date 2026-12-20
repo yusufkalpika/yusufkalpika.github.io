@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=5">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
@@ -63,11 +63,11 @@
       <h2><i>❓</i> Cara main</h2>
       <ul>
         <li>Daftar belanja ada di bawah. Ikuti <b>panah kuning</b> ke lapak yang dituju.</li>
-        <li><b>Jalan:</b> ketuk tanah atau lapak, pakai joystick, atau tombol panah/WASD. Geser layar untuk memutar kamera.</li>
+        <li><b>Jalan:</b> ketuk tanah atau lapak, pakai joystick, atau W/S/A/D. <b>Geser layar</b> untuk melihat sekeliling (panah kiri/kanan juga bisa).</li>
         <li>Di depan lapak, <b>ketuk tampah</b> berisi barang yang dicari. Nama, warna, dan hitungannya dibacakan.</li>
         <li><b>Bayar</b> dengan mengetuk koin, satu barang satu koin. Belum bayar, belum boleh pergi dari lapak.</li>
         <li>Kalau semua sudah dibeli dan dibayar, pulang lewat gerbang. Lingkaran kuning dan jari 👆 muncul kalau perlu bantuan.</li>
-        <li class="kb">Keyboard: panah/WASD jalan, P bayar, G menu, B bel, M suara.</li>
+        <li class="kb">Keyboard: W/S/A/D jalan, panah menoleh, P bayar, G menu, B bel, M suara.</li>
       </ul>
       <p class="note">Jumlah belanja dan wadah yang terbuka tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
     </section>
@@ -78,6 +78,7 @@
 <div id="tray"><div id="steps"></div></div>
 <div id="pay" hidden><span id="payWho">Bayar</span><div id="payCoins"></div></div>
 <div id="finger" hidden>👆</div>
+<div id="guide" hidden aria-hidden="true">⬆</div>
 <div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div>
 
 <div id="done" class="ov" hidden>
@@ -92,13 +93,13 @@
     <h1>Pasar Pagi</h1>
     <p>Jalan-jalan ke pasar desa! Ikuti panah kuning, ambil barang sesuai daftar di lapak sayur, buah, ikan, kue, dan bunga, lalu bayar penjual dengan koin. Makin sering belanja, makin besar wadahmu: keranjang, troli, sampai gerobak.</p>
     <button id="btnStart" class="go" type="button">▶ Mulai</button>
-    <p class="keys">Ketuk tanah untuk berjalan. Semua pilihan ada di 🎛️ Menu: tema belanja, wadah, musik, suara.</p>
+    <p class="keys">Ketuk tanah untuk berjalan, geser layar untuk melihat. Semua pilihan ada di 🎛️ Menu: tema belanja, wadah, musik, suara.</p>
   </div>
 </div>
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
 </script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=5"></script>
 <script src="music.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>

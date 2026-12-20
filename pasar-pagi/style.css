@@ -185,3 +185,44 @@ body.touch #joy{display:block}
 @media (max-width:520px){ #pay{bottom:calc(104px + env(safe-area-inset-bottom))} .coin{width:48px;height:48px} #joyBase{width:104px;height:104px} #joy{bottom:calc(176px + env(safe-area-inset-bottom))} #bag{top:60px;font-size:15px;padding:5px 11px} }
 @media (max-height:500px){ #pay{bottom:8px;right:auto;left:calc(50% - 60px)} #joy{right:auto;left:max(14px,env(safe-area-inset-left));bottom:10px} #joyBase{width:96px;height:96px} #bag{top:54px} }
 @media (min-width:1000px){ body.panel #pay{left:342px} body.panel #bag{right:14px} }
+
+/* ---- tata letak HP (perbaikan: tidak terpotong / bertumpuk) ---- */
+body.paying #joy{display:none}
+#steps{display:flex;width:auto}
+#steps .step{flex:0 1 74px;min-width:0}
+#steps .step b{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:520px) and (min-height:501px){
+  #tray{padding-left:6px;padding-right:6px}
+  #steps{max-width:100%;gap:2px;padding:6px;overflow:visible}
+  #steps .step{flex:1 1 0;width:auto;padding:4px 0}
+  #steps.n6 .step .ring,#steps.n8 .step .ring{width:40px;height:40px}
+  #steps.n6 .step .ring i,#steps.n8 .step .ring i{width:33px;height:33px;font-size:18px}
+  #steps.n8 .step b{display:none}
+  #steps.n8 .step.cur b{display:block;font-size:9.5px;white-space:nowrap;overflow:visible}
+  #steps .step .ring em{right:-6px;top:-5px;min-width:18px;height:18px;font-size:11px;line-height:18px}
+  #tip{top:110px;max-width:calc(100vw - 20px);font-size:14px}
+  #bag{top:62px}
+  .big{font-size:40px}
+  #start .box{padding:16px}
+  #pay{left:8px;right:8px;width:auto;max-width:none}
+  .coin{width:44px;height:44px}
+}
+@media (max-width:360px) and (min-height:501px){ #steps.n6 .step b{display:none} #steps.n6 .step.cur b{display:block;font-size:9.5px;white-space:nowrap} }
+@media (max-height:500px){
+  #tray{padding-top:100px;padding-bottom:8px}
+  #steps{max-height:calc(100dvh - 108px);overflow-y:auto}
+  #steps.n6{display:grid;grid-template-columns:repeat(2,auto);gap:3px}
+  #steps.n6 .step{padding:2px}
+  #steps.n6 .step b,#steps.n6 .step.cur b{display:none}
+  #steps .step .ring em{right:-5px;top:-5px;min-width:17px;height:17px;font-size:10.5px;line-height:17px}
+  #pay{left:0;right:120px;margin:0 auto;width:max-content;max-width:calc(100vw - 140px);bottom:8px}
+  #tip{max-width:calc(100vw - 260px)}
+  #counter{right:10px}
+  #bag{right:10px;top:52px}
+  .coin{width:42px;height:42px}
+}
+
+#guide{position:fixed;left:50%;top:150px;z-index:11;width:54px;height:54px;margin-left:-27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,193,7,.92);color:#5a3b00;font:900 30px/1 var(--font);box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none;transition:transform .15s}
+#guide[hidden]{display:none}
+@media (max-width:520px) and (min-height:501px){ #guide{top:160px} }
+@media (max-height:500px){ #guide{top:104px;width:44px;height:44px;margin-left:-22px;font-size:24px} }
