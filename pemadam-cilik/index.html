@@ -4,92 +4,137 @@
 <meta charset="utf-8">
 <script src="/rm/rm-save.js?v=3" data-game="pemadam-cilik"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Pemadam Cilik — Game Anak</title>
-<meta name="description" content="Game pemadam kebakaran untuk anak: nyalakan sirene, semprot api kecil yang lucu, usir asap, naikkan tangga, dan tolong kucing serta anak ayam.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e53935'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%9A%92%3C/text%3E%3C/svg%3E">
+<title>Pemadam Cilik — Truk Pemadam 3D</title>
+<meta name="description" content="Jadi pemadam kebakaran cilik! Kemudikan truk pemadam 3D ke desa, kota, dan ladang, nyalakan sirene, semprot api, naikkan tangga, dan tolong kucing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='20' cy='44' r='8' fill='%23222'/%3E%3Ccircle cx='46' cy='44' r='8' fill='%23222'/%3E%3Cpath d='M8 42V30l8-4 8-10h18l8 12h6v14z' fill='%23ffd166'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=1">
-<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="pemadam.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip,#btnHome'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="loading">🚒 Menyiapkan truk pemadam…</div>
 
+<div id="hud">
+  <div class="spd"><b id="speed">0</b><small>km/j</small></div>
+  <div id="status"></div>
+</div>
 <div id="topbar">
   <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
-  <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
-  <button id="btnSiren" class="chip" type="button" title="Sirene (S)" aria-label="Sirene">🚨</button>
-  <button id="btnMute" class="chip" type="button" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
+  <button id="btnSiren" class="chip" title="Sirene (L)" hidden>🚨</button>
+  <button id="btnCam" class="chip" title="Ganti kamera (C)">📷</button>
+  <button id="btnReset" class="chip" title="Kembali ke jalan (R)">↩️</button>
+  <button id="btnMute" class="chip" title="Suara (M)">🔊</button>
 </div>
-<div id="counter" title="Misi yang sudah berhasil">⭐ <b id="cntDone">0</b>/<span id="cntAll">6</span> <small>misi</small></div>
+<button id="btnGarage" title="Buka menu garasi (G)" aria-label="Buka menu garasi">🎛️</button>
+<div id="featBar" hidden></div>
+<div id="toast"></div>
+<div id="pdHud" hidden>
+  <div id="pdTop"><span id="pdMission"></span><span id="pdSteps"></span></div>
+  <div id="pdNav"><span id="pdArrow">⬆</span><span id="pdDist"></span></div>
+</div>
+<button id="pdTipBtn" type="button"><span id="pdTip"><span id="pdTipE">🚒</span><span id="pdTipT"></span><span id="pdLeft" hidden></span></span></button>
+<div id="pdDone" class="pdov" hidden>
+  <div class="pdbox"><div class="pdbig" id="pdDoneBig">🚒</div><h2>Misi berhasil!</h2><p id="pdDoneText"></p><p id="pdDoneSafe"></p>
+    <div class="pdbtns"><button id="pdNext" class="pdgo" type="button">▶ Misi berikutnya</button><button id="pdAgain" class="pdalt" type="button">🔁 Ulangi misi</button><button id="pdPick" class="pdalt" type="button">📟 Pilih misi</button></div>
+  </div>
+</div>
 
-<aside id="side">
+
+<div id="touchUI">
+  <div class="tl"><div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div></div>
+  <div class="tr"><button id="tBoost">🚀</button><button id="tHb">🛑</button><button id="tHorn">📯</button><button id="tSiren">🚨</button></div>
+</div>
+
+
+<aside id="panel">
   <header class="phead">
-    <h1><span class="logo">🚒</span> Pemadam Cilik</h1>
-    <button id="closePanel" class="x" type="button" title="Tutup" aria-label="Tutup">✕</button>
+    <h1><span class="logo">🚒</span> Pemadam Cilik <small id="vehName" hidden></small></h1>
+    <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
   </header>
   <div class="panes">
-    <section id="pickSec">
-      <h2><i>📟</i> Pilih misi <span id="pickDone" class="cnt"></span></h2>
-      <div id="pickGrid"></div>
-      <p class="note">Memilih misi lain akan memulai misi baru dari sirene, dengan semua api dan asap kembali seperti awal.</p>
+    <button id="btnStart" class="hero"><span class="ic">🚒</span><span class="tx"><b>Mulai bertugas</b><small>Ada panggilan kebakaran menunggu</small></span><span class="go">Berangkat ▸</span></button>
+
+    <section id="misiSec"><h2><i>📟</i> Pilih misi <span id="misiDone" class="cnt"></span></h2><div class="modes" id="misiGrid"></div>
+      <p class="note">Memilih misi akan membawa truk kembali ke Pos Damkar dan memulai misi dari awal.</p></section>
+
+    <div hidden><section><h2><i>🚗</i> Kendaraan</h2><div class="modes" id="vehicles"></div></section></div>
+
+    <section><h2><i>🎨</i> Warna truk</h2>
+      <div class="swatchline"><div class="swatches" id="swPaint"></div><input type="color" id="colPaint" value="#e53935" title="Pilih warna sendiri"></div>
     </section>
+
+    <div hidden><section><h2><i>🛞</i> Roda</h2>
+      <div class="modes four" id="wheelStyles"></div>
+      <div class="cap">Warna velg</div>
+      <div class="swatchline"><div class="swatches" id="swRim"></div></div>
+    </section>
+
+    <section><h2><i>🚨</i> Sirene atap</h2>
+      <div class="modes five" id="sirens"></div>
+      <p class="note">Tekan <kbd>L</kbd> atau tombol 🚨 untuk menyalakan. Kalau belum dipasang, sirene akan terpasang otomatis.</p>
+    </section>
+
+    <section><h2><i>🧰</i> Aksesoris</h2>
+      <label class="switch"><span class="ic">🧳</span><span class="tx">Rak atap &amp; koper</span><input type="checkbox" id="chk_rack"></label>
+      <label class="switch"><span class="ic">🛡️</span><span class="tx">Bumper pelindung depan</span><input type="checkbox" id="chk_bull"></label>
+      <label class="switch"><span class="ic">🏁</span><span class="tx">Spoiler belakang</span><input type="checkbox" id="chk_spoiler"></label>
+      <label class="switch"><span class="ic">💡</span><span class="tx">Lampu tembak atap</span><input type="checkbox" id="chk_lamps"></label>
+      <label class="switch"><span class="ic">🇮🇩</span><span class="tx">Bendera merah putih</span><input type="checkbox" id="chk_flag"></label>
+      <div class="cap">Kaca film</div>
+      <div class="modes" id="tints"></div>
+    </section>
+
+    </div>
+
+    <section><h2><i>🌤️</i> Suasana <span id="timeName"></span></h2>
+      <div class="times" id="times"></div>
+      <label class="switch"><span class="ic">🔊</span><span class="tx">Suara mesin &amp; klakson</span><input type="checkbox" id="chkSound" checked></label>
+      <label class="switch"><span class="ic">🔄</span><span class="tx">Putar kendaraan otomatis</span><input type="checkbox" id="chkSpin"></label>
+      <button id="btnShow" class="wide">🚒 Lihat truk di garasi</button>
+    </section>
+
     <section>
       <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
-      <button id="btnMusic" class="wide" type="button" disabled>🎵 Putar musik</button>
+      <button id="btnMusic" class="wide" disabled>🎵 Putar musik</button>
       <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
       <div id="musicBox"><div id="ytplayer"></div></div>
-      <p id="musicNote">Lagu yang sama dengan game Ruang Main lain, diputar dari YouTube.</p>
+      <p class="note" id="musicNote">Lagu yang sama dengan game Ruang Main lain, diputar dari YouTube.</p>
     </section>
+
     <section>
       <h2><i>🗣️</i> Suara petunjuk</h2>
-      <label class="tog"><input type="checkbox" id="optSpeak" checked> Bacakan petunjuk dan hitungan api</label>
+      <label class="switch"><span class="ic">🗣️</span><span class="tx">Bacakan petunjuk misi dan hitungan api</span><input type="checkbox" id="optSpeak" checked></label>
     </section>
+
     <section>
       <h2><i>🧰</i> Lainnya</h2>
-      <button id="btnAgain" class="wide" type="button">🔁 Ulangi misi dari awal</button>
-      <button id="btnPhoto" class="wide" type="button">📸 Simpan foto</button>
+      <button id="btnUlang" class="wide">🔁 Ulangi misi dari awal</button>
+      <button id="btnPos" class="wide">🏠 Kembali ke Pos Damkar</button>
     </section>
-    <section class="help">
-      <h2><i>❓</i> Cara main</h2>
-      <ul>
-        <li>Langkah misi ada di bawah. Lingkaran yang menyala adalah langkah sekarang.</li>
-        <li><b>Ketuk</b> tombol sirene supaya truk berangkat.</li>
-        <li><b>Tekan atau tahan</b> api kecil untuk menyemprot air. Apinya dihitung satu per satu.</li>
-        <li><b>Usap</b> asap abu-abu sampai hilang, dan <b>tekan terus</b> truk untuk menaikkan tangga. Lalu ketuk hewan yang perlu ditolong.</li>
-        <li>Langkah berikutnya baru mulai kalau semua api padam dan semua asap hilang. Sisanya terlihat di tulisan "tinggal", lingkaran kuning, dan jari 👆 yang muncul kalau diam lama.</li>
-        <li class="kb">Keyboard: G menu, S sirene, M suara.</li>
+
+    <section><h2><i>❓</i> Cara main</h2>
+      <ul class="howto">
+        <li>Pilih misi, lalu tekan <b>🚨</b> untuk menyalakan sirene.</li>
+        <li>Kemudikan truk mengikuti <b>panah kuning</b> ke lokasi kebakaran: Desa Sukamaju, kota, atau ladang jagung.</li>
+        <li>Dekati api, tekan <b>💦</b> untuk menyemprot, dan hadapkan truk ke api. Air ikut mengarah ke api terdekat di depan truk.</li>
+        <li>Untuk kucing di pohon, dekati pohon mangga lalu tekan <b>🪜</b> supaya tangganya naik.</li>
+        <li>Langkah berikutnya baru mulai kalau semua api benar-benar padam. Sisanya terlihat di tulisan "tinggal" dan lingkaran kuning.</li>
+        <li>Selesai memadamkan, kembali ke Pos Damkar.</li>
       </ul>
-      <p class="note">Misi yang berhasil tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk. Apinya dibuat lucu dan kecil supaya tidak menakutkan, dan tiap misi ditutup dengan pesan aman tentang api.</p>
+      <p class="note"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah: mengemudi · <kbd>L</kbd> sirene · <kbd>1</kbd> tangga · <kbd>2</kbd> tangga panjang · <kbd>3</kbd> semprot air · <kbd>Q</kbd>/<kbd>E</kbd> memutar tangga · <kbd>C</kbd> kamera · <kbd>G</kbd> menu. Di HP, pakai joystick dan tombol di layar. Misi yang berhasil tersimpan di perangkat ini, dan di akun kalau orang tua masuk.</p>
     </section>
   </div>
 </aside>
-<div id="tip" role="status" aria-live="polite"><span class="te" id="tipEmoji">🚒</span><span id="tipText"></span><span id="tipLeft" class="left" hidden></span></div>
-<div id="toast"></div>
-<div id="tray"><div id="steps"></div></div>
 
-<div id="done" class="ov" hidden>
-  <div class="box"><div class="big" id="doneBig">🚒</div><h2 id="doneTitle">Misi berhasil!</h2><p id="doneText"></p><p id="doneSafety"></p>
-    <div class="btns"><button id="doneNext" class="go" type="button">▶ Misi berikutnya</button><button id="doneAgain" class="alt" type="button">🔁 Ulangi misi</button><button id="donePick" class="alt" type="button">📟 Pilih misi</button></div>
-  </div>
-</div>
-
-<div id="start">
-  <div class="box">
-    <div class="big">🚒🧯💧🐱</div>
-    <h1>Pemadam Cilik</h1>
-    <p>Jadi pemadam kebakaran cilik! Nyalakan sirene, semprot api kecil dengan air, usir asap, naikkan tangga, dan tolong kucing serta anak ayam.</p>
-    <button id="btnStart" class="go" type="button">▶ Mulai</button>
-    <p class="keys">Semua pilihan ada di 🎛️ Menu: misi, musik, suara.</p>
-  </div>
-</div>
 <script>
-window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
+window.addEventListener('error',function(e){var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=1"></script>
-<script src="music.js?v=1"></script>
+<script src="app.js?v=2"></script>
+<script src="pemadam.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
