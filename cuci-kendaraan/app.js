@@ -473,6 +473,8 @@ function prepare(def) {
     grid: new Float32Array(gx * gy), doneCount: 0, step: 0, fade: { dirt: 1, foam: 1, drops: 1 },
     stars: [], starHit: 0, gloss: -1, rot: 0, x: 0, bounce: 0, finished: false,
   };
+  // kendaraan baru: buang sisa status kendaraan sebelumnya (bug: tidak bisa menyemprot setelah ganti kendaraan)
+  stepBusy = false; hintAt = 0; ptr.down = false; ptr.id = null;
   makeDirt(); resetGrid(1); layout(); dirty = 2;
 }
 // ubah resolusi lapisan tanpa menghapus kemajuan (misal saat HP diputar)
@@ -620,7 +622,8 @@ function finishStep() {
   const sx = L.VX + veh.def.w * L.S / 2, sy = L.VY + veh.def.h * L.S * .4;
   burst(sx, sy, 22);
   toast(PRAISE[(Math.random() * PRAISE.length) | 0] + ' ' + st.icon, 1100);
-  setTimeout(() => { if (phase !== 'wash') return; if (veh.step < STEPS.length - 1) setStep(veh.step + 1); }, 900);
+  const v = veh;
+  setTimeout(() => { if (phase !== 'wash' || veh !== v) return; if (veh.step < STEPS.length - 1) setStep(veh.step + 1); }, 900);
 }
 function finishVehicle() {
   phase = 'celebrate'; veh.finished = true; veh.gloss = 0; stopTool();
@@ -630,8 +633,9 @@ function finishVehicle() {
   confetti(); $('tip').classList.remove('show');
   say(`Hore! ${veh.def.say} sudah bersih dan mengkilap!`);
   const all = LIST.every(v => D.washed[v.id]);
+  const vv = veh;
   setTimeout(() => {
-    if (phase !== 'celebrate') return;
+    if (phase !== 'celebrate' || veh !== vv) return;
     $('doneTitle').textContent = 'Bersih! Kinclong!';
     $('doneBig').textContent = veh.def.emoji + '✨';
     $('doneText').textContent = all && !D.allShown ? `${veh.def.name} sudah bersih. Semua ${LIST.length} kendaraan sudah pernah kamu cuci, hebat!` : `${veh.def.name} sudah bersih. Sudah dicuci ${D.washed[id]} kali.`;
@@ -649,8 +653,9 @@ function arrive() {
   phase = 'wash'; S.loop('engine', false); veh.x = 0;
   S.honk();
   say(`Wah, ${veh.def.say} kotor sekali! Ayo kita cuci!`);
-  setTimeout(() => { if (phase === 'wash' && veh.step === 0 && !stepBusy) setStep(0); }, 300);
-  veh.step = 0; renderTray();
+  veh.step = 0; stepBusy = false; renderTray();
+  const v = veh;
+  setTimeout(() => { if (phase === 'wash' && veh === v) setStep(0); }, 300);
 }
 function leaveTo(def) {
   hideOv('done'); if (!isWide()) setPanel(false);
@@ -712,7 +717,7 @@ function tapStar(sx, sy) {
     best.hit = true; best.pop = 1; S.star(veh.starHit++);
     const q = toScreen(best.x, best.y); burst(q.x, q.y, 16, true);
     veh.doneCount = veh.starHit; updateRing(); lastProgress = performance.now();
-    if (veh.starHit >= veh.stars.length) { stepBusy = true; S.stepDone(); setTimeout(() => finishVehicle(), 500); }
+    if (veh.starHit >= veh.stars.length) { stepBusy = true; S.stepDone(); const v = veh; setTimeout(() => { if (veh === v && phase === 'wash') finishVehicle(); }, 500); }
   } else { const q = toScreen(p.ux, p.uy); spawnSparkle(q.x, q.y); }
 }
 function toScreen(ux, uy) { return { x: L.VX + veh.x + (ux - PAD) * L.S, y: L.VY + veh.bounce + (uy - PAD) * L.S }; }
