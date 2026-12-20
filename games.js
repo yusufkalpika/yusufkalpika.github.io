@@ -86,9 +86,9 @@ window.GAMES = [
   {
     id: 'cuci-kendaraan',
     title: 'Cuci Kendaraan',
-    desc: 'Mobil, motor, bus, truk, sampai mobil pemadam penuh lumpur! Semprot air, gosok sabun, bilas, keringkan, lalu ketuk bintang biar kinclong. Cukup gosok layar dengan jari.',
-    tags: ['Belajar', 'Kendaraan', 'Santai'],
-    img: 'cuci.webp?v=1',
+    desc: 'Cuci kendaraan 3D yang bisa diputar keliling! Mobil, motor, bus, truk, sampai mobil pemadam datang kotor secara acak. Semprot, gosok sabun, bilas, keringkan, lalu ketuk bintang biar kinclong.',
+    tags: ['3D', 'Kendaraan', 'Santai'],
+    img: 'cuci.webp?v=2',
     url: '/cuci-kendaraan/',
     status: 'live',
     emoji: '🫧',
