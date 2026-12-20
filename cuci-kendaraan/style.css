@@ -149,3 +149,23 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
 @media (min-width:1000px){ body.panel #rot{left:342px} }
 #done .btns{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
 #done .btns .go{flex-basis:100%;max-width:340px;white-space:nowrap}
+/* rapikan tata letak HP (v4) */
+#done .btns .go{max-width:100%;white-space:normal;box-sizing:border-box;padding-left:20px;padding-right:20px}
+#done .alt{font-size:15px;padding:9px 16px}
+#done .box{box-sizing:border-box}
+@media (max-width:380px){ #done .box{padding:16px 12px} #done .alt{font-size:14px;padding:8px 12px} #done .big{font-size:56px} .go{font-size:19px} }
+@media (max-height:500px){
+  #tray{top:56px;bottom:8px}
+  #steps{gap:1px;padding:4px}
+  .step .ring{width:36px;height:36px}.step .ring i{width:30px;height:30px;font-size:17px}
+  #tip{left:10px;right:auto;margin:0;max-width:calc(100vw - 170px)}
+  #toast{max-width:calc(100vw - 170px)}
+  #done .box{padding:10px 14px}
+  #done .big{font-size:34px;line-height:1.1}
+  #done h2{font-size:20px;margin:2px 0 4px}
+  #done p{font-size:13px;margin:0 0 8px}
+  #done .btns{gap:6px}
+  #done .btns .go{flex-basis:auto;font-size:16px;padding:8px 16px;box-shadow:0 4px 0 #22915f}
+  #done .alt{font-size:13.5px;padding:7px 11px}
+}
+@media (max-height:500px) and (min-width:1000px){ body.panel #tip{left:354px} }
