@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script src="/rm/rm-save.js?v=3" data-game="cuci-kendaraan"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Cuci Kendaraan — Game Anak</title>
+<meta name="description" content="Game cuci kendaraan untuk anak: semprot lumpur, gosok sabun, bilas, keringkan, lalu kilapkan mobil, motor, bus, truk, mobil pemadam, dan lainnya.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2329b6f6'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🫧 Memuat tempat cuci…</div>
+
+<button id="btnPick" type="button" title="Pilih kendaraan (P)" aria-label="Pilih kendaraan"><span id="pbThumb"></span><span class="pbt"><b id="pbName">Mobil</b><small>⭐ <span id="pbCount">0/8</span> dicuci</small></span><i>▾</i></button>
+<div id="topbar">
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnHorn" class="chip" type="button" title="Klakson (H)">📯</button>
+  <button id="btnMute" class="chip" type="button" title="Suara (M)">🔊</button>
+  <button id="btnMusic" class="chip" type="button" title="Musik">🎵</button>
+</div>
+<div id="tip" role="status" aria-live="polite"><span class="te" id="tipEmoji">🚿</span><span id="tipText"></span></div>
+<div id="toast"></div>
+<div id="tray"><div id="steps"></div></div>
+
+<div id="pick" class="ov" hidden>
+  <div class="pbox">
+    <div class="phead"><h2>🚗 Pilih kendaraan</h2><span id="pickDone"></span><button id="pickClose" class="px" type="button" aria-label="Tutup">✕</button></div>
+    <div id="pickGrid"></div>
+  </div>
+</div>
+
+<div id="done" class="ov" hidden>
+  <div class="box"><div class="big" id="doneBig">✨</div><h2 id="doneTitle">Bersih!</h2><p id="doneText"></p>
+    <div class="btns"><button id="doneNext" class="go" type="button">▶ Kendaraan berikutnya</button><button id="doneAgain" class="alt" type="button">🔁 Cuci lagi</button><button id="donePick" class="alt" type="button">🚗 Pilih kendaraan</button></div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="big">🚗🧽💦✨</div>
+    <h1>Cuci Kendaraan</h1>
+    <p>Kendaraannya kotor penuh lumpur! Semprot air, gosok sabun, bilas, keringkan, lalu ketuk bintang biar mengkilap. Cukup gosok layar dengan jari.</p>
+    <button id="btnStart" class="go" type="button">▶ Mulai</button>
+    <p class="keys">Keyboard: <kbd>P</kbd> pilih kendaraan · <kbd>H</kbd> klakson · <kbd>M</kbd> suara</p>
+  </div>
+</div>
+<div id="musicBox"><div id="ytplayer"></div></div>
+
+<script>
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
+</script>
+<script src="app.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
+</body>
+</html>
