@@ -116,9 +116,9 @@ window.GAMES = [
   {
     id: 'pemadam-cilik',
     title: 'Pemadam Cilik',
-    desc: 'Jadi pemadam kebakaran cilik! Nyalakan sirene, semprot api kecil yang lucu, usir asap, naikkan tangga, lalu tolong kucing dan anak ayam. Ada pesan aman tentang api di akhir misi.',
-    tags: ['Belajar', 'Kendaraan', 'Santai'],
-    img: 'pemadam.webp?v=1',
+    desc: 'Kemudikan truk pemadam 3D dari Pos Damkar ke Desa Sukamaju, kota, dan ladang jagung. Nyalakan sirene, semprot api, naikkan tangga untuk menolong kucing, lalu pulang ke pos.',
+    tags: ['3D', 'Berkendara', 'Belajar'],
+    img: 'pemadam.webp?v=2',
     url: '/pemadam-cilik/',
     status: 'live',
     emoji: '🚒',
