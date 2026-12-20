@@ -537,6 +537,8 @@
     requestAnimationFrame(tick);
     const now = performance.now(), dt = Math.min(.05, (now - lastT) / 1000), t = now / 1000; lastT = now;
     const show = !g.showroom; $('pdHud').hidden = !M || !show;
+    // panel ditutup tanpa memilih misi: langsung mulai misi supaya anak tetap ada tujuan
+    if (!M && show) startMission(MMAP(D.cur) || MISSIONS[0]);
     // api
     let nearest = null, nd = 1e9;
     g.camera.getWorldDirection(cv); const camYaw = Math.atan2(cv.x, cv.z) + Math.PI;

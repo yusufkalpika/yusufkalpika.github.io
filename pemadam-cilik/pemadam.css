@@ -37,3 +37,30 @@
 .howto li{margin-bottom:4px}
 @media (max-width:640px){#pdHud{max-width:calc(100vw - 24px);top:64px}#pdTop{font-size:12px;padding:5px 10px}#pdMission{display:none}.pst{width:24px;height:24px;font-size:13px}#pdTip{font-size:14px}#pdTipBtn{bottom:auto;top:150px}}
 @media (max-height:500px){#pdHud{top:6px}#pdTipBtn{bottom:auto;top:84px}.pdbig{font-size:44px}.pdbox h2{font-size:22px}.pdbtns{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+
+/* ===== Tata letak HP (perbaikan 20 Des) ===== */
+/* nomor tombol keyboard tidak berguna di layar sentuh dan tertutup tombol di bawahnya */
+body.touch #featBar .feat small{display:none}
+@media (orientation:portrait) and (max-width:520px){
+  /* joystick tanpa zoom, supaya gigi 1-4 tidak menumpuk di atas joystick */
+  #touchUI .tl{zoom:1}
+  #joy{width:136px!important;height:136px!important}
+  #joyBase{width:112px!important;height:112px!important}
+  #joyKnob{width:48px!important;height:48px!important;margin:-24px 0 0 -24px!important}
+  #touchUI .gearBtn{width:32px!important;height:32px!important;margin:-16px 0 0 -16px!important;font-size:14px!important}
+  /* 4 tombol aksi jadi 2 baris supaya tidak terpotong di tepi kiri */
+  #touchUI{align-items:flex-end;padding:0 10px max(14px,env(safe-area-inset-bottom))!important}
+  #touchUI .tr{display:grid!important;grid-template-columns:repeat(2,58px);gap:10px!important;align-items:center;justify-items:center}
+  #touchUI .tr button{width:56px!important;height:56px!important;font-size:22px!important;margin:0!important}
+  #touchUI #tSiren{width:62px!important;height:62px!important;font-size:26px!important}
+  #touchUI #tBoost{order:1}#touchUI #tHorn{order:2}#touchUI #tHb{order:3}#touchUI #tSiren{order:4}
+  /* petunjuk boleh 2 baris dan tidak menabrak tombol kanan */
+  #pdTip{white-space:normal;max-width:calc(100vw - 150px);text-align:left;line-height:1.25;font-size:14px;padding:7px 12px 7px 8px;border-radius:18px}
+  #pdTipBtn{top:142px!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #touchUI .tl{zoom:1}
+  #pdTip{max-width:calc(100vw - 300px);white-space:normal;text-align:left;line-height:1.2;border-radius:18px}
+}
+#hud{text-shadow:0 1px 4px rgba(0,0,0,.55)}
+@media (orientation:landscape) and (max-height:500px){body.touch #featBar{top:132px}}
