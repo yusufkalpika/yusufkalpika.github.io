@@ -549,16 +549,27 @@ function drop(g, x, y, r) {
   g.fillStyle = 'rgba(120,200,255,.75)'; g.fill(); g.lineWidth = Math.max(1, r * .18); g.strokeStyle = 'rgba(40,120,200,.7)'; g.stroke();
   g.beginPath(); g.arc(x - r * .3, y, r * .25, 0, TAU); g.fillStyle = 'rgba(255,255,255,.9)'; g.fill();
 }
+// sprite siap pakai: jauh lebih cepat daripada menggambar gradien satu per satu (penting di HP)
+const SPR = {};
+function sprite(kind, r) {
+  const k = kind + Math.max(2, Math.round(r));
+  if (SPR[k]) return SPR[k];
+  const rr = Math.max(2, Math.round(r)), pad = Math.ceil(rr * .3) + 2, size = rr * 2 + pad * 2 + (kind === 'drop' ? rr : 0);
+  const c = mk(size, size), g = c.getContext('2d'), cx = size / 2, cy = size / 2 + (kind === 'drop' ? rr * .3 : 0);
+  if (kind === 'drop') drop(g, cx, cy, rr); else bubble(g, cx, cy, rr);
+  return (SPR[k] = c);
+}
+function stamp(g, kind, x, y, r) { const c = sprite(kind, r); g.drawImage(c, x - c.width / 2, y - c.height / 2); }
 function makeDrops() {
   const c = veh.layers.drops, g = c.getContext('2d'), Q = veh.Q;
   g.clearRect(0, 0, c.width, c.height);
   const n = Math.round(veh.cells.length / 2.2);
-  for (let k = 0; k < n; k++) { const p = pickCell(false); drop(g, (p.x + rnd(-4, 4)) * Q, (p.y + rnd(-4, 4)) * Q, rnd(3, 6.5) * Q); }
+  for (let k = 0; k < n; k++) { const p = pickCell(false); stamp(g, 'drop', (p.x + rnd(-4, 4)) * Q, (p.y + rnd(-4, 4)) * Q, rnd(3, 6.5) * Q); }
   clipToMask(g);
 }
 function fillFoamRest() {
   const g = veh.layers.foam.getContext('2d'), Q = veh.Q;
-  veh.cells.forEach(i => { if (veh.grid[i] < .75) { const x = (i % veh.gx + .5) * CU, y = (Math.floor(i / veh.gx) + .5) * CU; for (let k = 0; k < 2; k++) bubble(g, (x + rnd(-6, 6)) * Q, (y + rnd(-6, 6)) * Q, rnd(6, 11) * Q); } });
+  veh.cells.forEach(i => { if (veh.grid[i] < .75) { const x = (i % veh.gx + .5) * CU, y = (Math.floor(i / veh.gx) + .5) * CU; for (let k = 0; k < 2; k++) stamp(g, 'bub', (x + rnd(-6, 6)) * Q, (y + rnd(-6, 6)) * Q, rnd(6, 11) * Q); } });
   clipToMask(g);
 }
 function makeStars() {
@@ -583,7 +594,7 @@ function applyBrush(ux, uy, str) {
     gr.addColorStop(0, `rgba(0,0,0,${Math.min(1, str * 1.25)})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = gr; g.beginPath(); g.arc(lx, ly, R, 0, TAU); g.fill(); g.restore();
   } else {
-    for (let k = 0; k < 3; k++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * BR * .8; bubble(g, lx + Math.cos(a) * d * Q, ly + Math.sin(a) * d * Q, rnd(6, 13) * Q); }
+    for (let k = 0; k < 3; k++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * BR * .8; stamp(g, 'bub', lx + Math.cos(a) * d * Q, ly + Math.sin(a) * d * Q, rnd(6, 13) * Q); }
     g.save(); g.globalCompositeOperation = 'destination-in';
     const x0 = Math.max(0, lx - R - 16 * Q) | 0, y0 = Math.max(0, ly - R - 16 * Q) | 0, w = Math.min(veh.lw - x0, R * 2 + 32 * Q) | 0, h = Math.min(veh.lh - y0, R * 2 + 32 * Q) | 0;
     if (w > 0 && h > 0) { g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.drawImage(veh.mask, 0, 0); }
@@ -752,7 +763,7 @@ function drawParts(dt) {
     const a = Math.min(1, p.life / 20); ctx.globalAlpha = a;
     if (p.k === 'star') { ctx.fillStyle = p.c; star4(p.x, p.y, p.r * 1.6); }
     else if (p.k === 'conf') { p.rot += p.vr * kf; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r * .5, p.r * 2, p.r); ctx.restore(); }
-    else if (p.k === 'bub') { ctx.globalAlpha = a * .9; bubble(ctx, p.x, p.y, p.r); }
+    else if (p.k === 'bub') { ctx.globalAlpha = a * .9; stamp(ctx, 'bub', p.x, p.y, p.r); }
     else if (p.k === 'water') { ctx.fillStyle = '#5ec0ff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill(); }
     else if (p.k === 'wind') { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + p.r * .5, p.y - 6, p.x + p.r, p.y); ctx.stroke(); }
     else if (p.k === 'spark') { ctx.fillStyle = '#fff6a8'; star4(p.x, p.y, p.r * (1 - p.life / 30) + 4); }
