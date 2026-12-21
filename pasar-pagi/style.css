@@ -243,3 +243,28 @@ body.paying #joy{display:none}
 #steps:not(.n6) .step{width:84px}#steps:not(.n6) .step b{font-size:13px}
 @media (max-height:500px){#steps:not(.n6) .step .ring{width:48px;height:48px}#steps:not(.n6) .step .ring i{width:40px;height:40px;font-size:23px}#steps:not(.n6) .step{width:auto}}
 @media (max-width:520px){#pay{bottom:calc(124px + env(safe-area-inset-bottom))}#goBtn{bottom:calc(250px + env(safe-area-inset-bottom))}}
+
+/* ---- v9: anak jadi penjual ---- */
+#tray,#pay,#bag,#tip,#goBtn,#guide,#joy{display:none!important}
+#dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+#dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);display:block}
+#dots i.on{background:#ffd54f}
+#order{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 24px);top:max(70px,calc(env(safe-area-inset-top) + 62px));z-index:12;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 18px 8px;border-radius:26px;background:rgba(255,255,255,.96);color:#173048;box-shadow:0 8px 24px rgba(40,30,10,.28);animation:orderIn .35s ease-out;cursor:pointer}
+#order[hidden]{display:none}
+#order::after{content:'';position:absolute;left:50%;bottom:-12px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:rgba(255,255,255,.96)}
+#orderPics{display:flex;gap:6px}
+#orderPics .op{font-size:52px;line-height:1.1;filter:none;transition:.2s}
+#orderPics .op.got{opacity:.35;transform:scale(.85)}
+#orderSay{font-weight:900;font-size:16px;color:#5d4037}
+@keyframes orderIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (max-height:500px){#order{top:56px;padding:6px 14px 4px}#orderPics .op{font-size:38px}#orderSay{font-size:14px}}
+@media (min-width:1000px){body.panel #order{left:342px}}
+
+/* layar lebar: gelembung pesanan di samping kiri wajah pembeli */
+@media (orientation:landscape) and (min-aspect-ratio:4/3){
+  #order{left:auto;right:calc(50% + 78px);margin:0;top:max(64px,calc(env(safe-area-inset-top) + 58px))}
+  #order::after{left:auto;right:-12px;bottom:auto;top:50%;margin:-12px 0 0;border:12px solid transparent;border-right:0;border-left-color:rgba(255,255,255,.96)}
+  body.panel #order{left:auto}
+}
+
+@media (max-width:370px){#dots{display:none}}
