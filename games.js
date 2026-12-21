@@ -133,4 +133,14 @@ window.GAMES = [
     status: 'live',
     emoji: '🚂',
   },
+  {
+    id: 'kolam-ikan',
+    title: 'Kolam Ikan',
+    desc: 'Kolam ikan 3D dari dermaga kayu: taburkan makanan, lalu pancing ikan sesuai warna dan ukurannya dengan joran bambu, masukkan ke toples, dan lepaskan lagi. Ikannya acak tiap main.',
+    tags: ['3D', 'Warna', 'Ukuran'],
+    img: 'kolam.webp?v=1',
+    url: '/kolam-ikan/',
+    status: 'live',
+    emoji: '🐟',
+  },
 ];
