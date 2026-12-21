@@ -226,3 +226,20 @@ body.paying #joy{display:none}
 #guide[hidden]{display:none}
 @media (max-width:520px) and (min-height:501px){ #guide{top:160px} }
 @media (max-height:500px){ #guide{top:104px;width:44px;height:44px;margin-left:-22px;font-size:24px} }
+
+/* ---- versi mudah: tombol panah besar ---- */
+#goBtn{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 24px);bottom:calc(236px + env(safe-area-inset-bottom));z-index:13;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:none;border-radius:999px;background:#ffc928;color:#3b2a00;font:900 22px/1 Nunito,ui-rounded,system-ui,sans-serif;box-shadow:0 6px 0 #c99500,0 10px 24px rgba(20,40,80,.35);animation:goPulse 1.1s ease-in-out infinite alternate;cursor:pointer}
+#goBtn[hidden]{display:none}
+#goBtn #goE{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff6d6;font-size:28px}
+#goBtn .ga{font-size:30px}
+#goBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99500}
+@keyframes goPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#goBtn{animation:none}}
+@media (min-width:1000px){body.panel #goBtn{left:342px}}
+@media (max-height:500px){#goBtn{bottom:auto;top:114px;left:0;right:130px;font-size:19px;padding:9px 16px 9px 10px}#goBtn #goE{width:38px;height:38px;font-size:23px}}
+@media (max-width:360px){#goBtn{font-size:19px}}
+/* daftar 3 barang: gambar lebih besar */
+#steps:not(.n6) .step .ring{width:62px;height:62px}#steps:not(.n6) .step .ring i{width:52px;height:52px;font-size:30px}
+#steps:not(.n6) .step{width:84px}#steps:not(.n6) .step b{font-size:13px}
+@media (max-height:500px){#steps:not(.n6) .step .ring{width:48px;height:48px}#steps:not(.n6) .step .ring i{width:40px;height:40px;font-size:23px}#steps:not(.n6) .step{width:auto}}
+@media (max-width:520px){#pay{bottom:calc(124px + env(safe-area-inset-bottom))}#goBtn{bottom:calc(250px + env(safe-area-inset-bottom))}}

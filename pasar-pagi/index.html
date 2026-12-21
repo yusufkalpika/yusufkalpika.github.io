@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
@@ -35,12 +35,7 @@
     <section id="pickSec">
       <h2><i>📝</i> Daftar belanja baru <span id="pickDone" class="cnt"></span></h2>
       <div id="themeGrid"></div>
-      <p class="note">Isi daftar selalu diacak. Memilih tema memulai belanja baru dari gerbang dengan wadah kosong.</p>
-    </section>
-    <section>
-      <h2><i>🛒</i> Bawa apa?</h2>
-      <div id="carGrid"></div>
-      <p class="note">Makin besar wadahnya, makin panjang daftar belanjanya. Wadah baru terbuka setelah beberapa kali belanja, dan bisa juga dipilih di Toko Wadah di dalam pasar.</p>
+      <p class="note">Isi daftar selalu diacak. Memilih tema memulai belanja baru dari gerbang.</p>
     </section>
     <section>
       <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
@@ -62,14 +57,14 @@
     <section class="help">
       <h2><i>❓</i> Cara main</h2>
       <ul>
-        <li>Daftar belanja ada di bawah. Ikuti <b>panah kuning</b> ke lapak yang dituju.</li>
-        <li><b>Jalan:</b> ketuk tanah atau lapak, pakai joystick, atau W/S/A/D. <b>Geser layar</b> untuk melihat sekeliling (panah kiri/kanan juga bisa).</li>
-        <li>Di depan lapak, <b>ketuk tampah</b> berisi barang yang dicari. Nama, warna, dan hitungannya dibacakan.</li>
-        <li><b>Bayar</b> dengan mengetuk koin, satu barang satu koin. Belum bayar, belum boleh pergi dari lapak.</li>
-        <li>Kalau semua sudah dibeli dan dibayar, pulang lewat gerbang. Lingkaran kuning dan jari 👆 muncul kalau perlu bantuan.</li>
-        <li class="kb">Keyboard: W/S/A/D jalan, panah menoleh, P bayar, G menu, B bel, M suara.</li>
+        <li>Daftar belanja ada di bawah: <b>3 barang bergambar</b> dengan jumlahnya.</li>
+        <li>Ketuk <b>panah kuning</b> besar atau ketuk lapaknya. Kamera berjalan sendiri ke depan lapak.</li>
+        <li>Di depan lapak, <b>ketuk tampah</b> berisi barang yang dicari. Kalau salah, barangnya memantul kembali dan penjual menunjuk tampah yang benar.</li>
+        <li><b>Bayar</b> dengan mengetuk koin satu per satu, satu barang satu koin.</li>
+        <li>Kalau semua sudah dibeli, ketuk panah <b>Pulang</b>. Setelah belanja sekali, tas kain berganti jadi keranjang.</li>
+        <li class="kb">Keyboard: Enter atau spasi untuk panah kuning, P bayar, G menu, B bel, M suara.</li>
       </ul>
-      <p class="note">Jumlah belanja dan wadah yang terbuka tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
+      <p class="note">Jumlah belanja tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
     </section>
   </div>
 </aside>
@@ -79,7 +74,7 @@
 <div id="pay" hidden><span id="payWho">Bayar</span><div id="payCoins"></div></div>
 <div id="finger" hidden>👆</div>
 <div id="guide" hidden aria-hidden="true">⬆</div>
-<div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div>
+<button id="goBtn" type="button" hidden><span id="goE">🥕</span><span id="goTxt"></span><span class="ga">➜</span></button>
 
 <div id="done" class="ov" hidden>
   <div class="box"><div class="big" id="doneBig">🧺</div><h2 id="doneTitle">Belanjaan lengkap!</h2><p id="doneBag"></p><p id="doneText"></p>
@@ -99,7 +94,7 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
 </script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="music.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
