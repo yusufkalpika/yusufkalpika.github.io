@@ -36,7 +36,7 @@
   function paint() {
     Object.keys(SLOTS).forEach(function (slot) {
       var b = box(slot); if (!b) return;
-      for (var i = 0; i < b.children.length; i++) b.children[i].classList.toggle('ttLock', !owns(slot, i));
+      for (var i = 0; i < b.children.length; i++) { b.children[i].classList.toggle('ttLock', !owns(slot, i)); b.children[i].classList.toggle('ttOpen', !!(TT && TT.openedByAdmin(id(slot, i)))); }
     });
     var n = $('coinN'); if (n && TT) n.textContent = TT.coins();
   }

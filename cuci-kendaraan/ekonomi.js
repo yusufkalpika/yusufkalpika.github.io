@@ -11,7 +11,7 @@
   function owns(v) { return TT ? TT.owns(GAME + '_' + v) : FREE.indexOf(v) >= 0; }
   function open() { if (!TT) return; TT.openGarage(GAME, { title: 'Garasi Cuci', icon: '🧽', onEquip: function (it) { var v = it.id.slice(GAME.length + 1), d = window.__cuci && window.__cuci.list().filter(function (x) { return x.id === v; })[0]; if (d) window.__cuci.select(d); }, onClose: paint }); }
   function paint() {
-    var g = $('pickGrid'); if (g) for (var i = 0; i < g.children.length; i++) g.children[i].classList.toggle('ttLock', !owns(IDS[i]));
+    var g = $('pickGrid'); if (g) for (var i = 0; i < g.children.length; i++) { g.children[i].classList.toggle('ttLock', !owns(IDS[i])); g.children[i].classList.toggle('ttOpen', !!(TT && TT.openedByAdmin(GAME + '_' + IDS[i]))); }
     var n = $('coinN'); if (n && TT) n.textContent = TT.coins();
   }
   window.CuciEco = { owns: owns, open: open, coins: function () { return TT ? TT.coins() : 0; }, TT: TT,
