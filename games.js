@@ -106,9 +106,9 @@ window.GAMES = [
   {
     id: 'pasar-pagi',
     title: 'Pasar Pagi',
-    desc: 'Jadi penjual di pasar 3D: pembeli datang membawa pesanan bergambar, ketuk bakul sambil berhitung, lalu terima koinnya. Tiap 5 pembeli lapaknya berganti. Cocok untuk anak 3 sampai 5 tahun.',
+    desc: 'Jadi penjual di pasar 3D: gerobak datang membawa pesanan bergambar, ketuk bakul yang cocok sambil berhitung, lalu terima koinnya. Tiap 5 pesanan lapaknya berganti. Cocok untuk anak 3 sampai 5 tahun.',
     tags: ['3D', 'Belajar', 'Berhitung'],
-    img: 'pasar.webp?v=6',
+    img: 'pasar.webp?v=7',
     url: '/pasar-pagi/',
     status: 'live',
     emoji: '🧺',
