@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script src="/rm/rm-save.js?v=3" data-game="kebun-kecil"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kebun Kecil — Game Anak</title>
+<meta name="description" content="Game berkebun 3D untuk anak: tanam biji, siram, biarkan matahari menumbuhkannya, panen sayur, lalu hitung hasilnya. Sayur dan jumlahnya berganti acak setiap main.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2381c784'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🌱 Memuat kebun 3D…</div>
+<div id="hand" hidden>👆</div>
+<div id="confetti"></div>
+
+<div id="topbar">
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
+  <button id="btnBird" class="chip" type="button" title="Kicau burung" aria-label="Kicau burung">🐦</button>
+  <button id="btnMute" class="chip" type="button" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
+</div>
+<div id="counter" title="Macam sayur yang sudah dipanen">🥕 <b id="cntDone">0</b>/<span id="cntAll">6</span> <small>dipanen</small></div>
+
+<aside id="side">
+  <header class="phead">
+    <h1><span class="logo">🌱</span> Kebun Kecil</h1>
+    <button id="closePanel" class="x" type="button" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section id="pickSec">
+      <h2><i>🥕</i> Pilih sayur <span id="pickDone" class="cnt"></span></h2>
+      <div id="pickGrid"></div>
+      <p class="note">Jumlah lubang tanam, warna bunga, dan cuacanya berganti acak setiap main. Memilih sayur lain memulai kebun baru dari langkah pertama.</p>
+    </section>
+    <section>
+      <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
+      <button id="btnMusic" class="wide" type="button" disabled>🎵 Putar musik</button>
+      <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
+      <div id="musicBox"><div id="ytplayer"></div></div>
+      <p id="musicNote">Lagu yang sama dengan game Ruang Main lain, diputar dari YouTube.</p>
+    </section>
+    <section>
+      <h2><i>🗣️</i> Suara petunjuk</h2>
+      <label class="tog"><input type="checkbox" id="optSpeak" checked> Bacakan petunjuk dan hitungan</label>
+    </section>
+    <section>
+      <h2><i>🧰</i> Lainnya</h2>
+      <button id="btnRandom" class="wide" type="button">🎲 Sayur acak</button>
+      <button id="btnAgain" class="wide" type="button">🔁 Tanam lagi dari awal</button>
+      <button id="btnPhoto" class="wide" type="button">📸 Simpan foto kebun</button>
+    </section>
+    <section class="help">
+      <h2><i>❓</i> Cara main</h2>
+      <ul>
+        <li>Ikuti 5 langkah di bawah: tanam, siram, tumbuh, panen, hitung.</li>
+        <li>Cukup <b>ketuk</b>. Lingkaran kuning menunjukkan tempat yang perlu diketuk, dan jari 👆 muncul kalau diam lama.</li>
+        <li>Setiap ketukan dihitung keras-keras: satu, dua, tiga.</li>
+        <li>Di akhir, ketuk angka yang sama dengan jumlah sayur di keranjang.</li>
+        <li class="kb">Keyboard: G menu, M suara, angka 1 sampai 5 untuk menjawab.</li>
+      </ul>
+      <p class="note">Sayur yang sudah dipanen tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
+    </section>
+  </div>
+</aside>
+<div id="tip" role="status" aria-live="polite"><span class="te" id="tipEmoji">🌱</span><span id="tipText"></span><span id="tipLeft" class="left" hidden></span></div>
+<div id="toast"></div>
+<div id="quiz" hidden><div id="quizRow"></div></div>
+<div id="tray"><div id="steps"></div></div>
+
+<div id="done" class="ov" hidden>
+  <div class="box"><div class="big" id="doneBig">🥕</div><h2 id="doneTitle">Panen!</h2><p id="doneText"></p>
+    <div class="btns"><button id="doneNext" class="go" type="button">▶ Tanam sayur lain</button><button id="doneAgain" class="alt" type="button">🔁 Tanam lagi</button><button id="donePick" class="alt" type="button">🥕 Pilih sayur</button></div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="big">🌱🥕🍅🌽</div>
+    <h1>Kebun Kecil</h1>
+    <p>Ayo berkebun! Tanam biji, siram dengan gembor, ketuk matahari supaya tumbuh, lalu panen dan hitung sayurnya. Sayurnya berganti acak setiap main.</p>
+    <button id="btnStart" class="go" type="button">▶ Mulai</button>
+    <p class="keys">Semua pilihan ada di 🎛️ Menu: pilih sayur, 🎲 sayur acak, musik, suara.</p>
+  </div>
+</div>
+<script>
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
+</script>
+<script src="app.js?v=1"></script>
+<script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
+</body>
+</html>
