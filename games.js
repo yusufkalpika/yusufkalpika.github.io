@@ -143,4 +143,14 @@ window.GAMES = [
     status: 'live',
     emoji: '🐟',
   },
+  {
+    id: 'kebun-kecil',
+    title: 'Kebun Kecil',
+    desc: 'Berkebun di bedeng kayu 3D: tanam biji, siram dengan gembor, ketuk matahari supaya tumbuh, lalu panen wortel, tomat, jagung, atau labu dan hitung hasilnya. Sayur dan jumlahnya acak tiap main.',
+    tags: ['3D', 'Berhitung', 'Berkebun'],
+    img: 'kebun-kecil.webp?v=1',
+    url: '/kebun-kecil/',
+    status: 'live',
+    emoji: '🌱',
+  },
 ];
