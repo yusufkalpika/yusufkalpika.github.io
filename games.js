@@ -123,4 +123,14 @@ window.GAMES = [
     status: 'live',
     emoji: '🚒',
   },
+  {
+    id: 'kereta-hewan',
+    title: 'Kereta Hewan',
+    desc: 'Stasiun kereta 3D: sambung gerbong warna-warni ke lokomotif uap, naikkan gajah, panda, zebra, dan teman-temannya ke gerbong yang warnanya sama, lalu tuut tuut, kereta keliling lewat jembatan dan terowongan. Isinya acak tiap main.',
+    tags: ['3D', 'Warna', 'Hewan'],
+    img: 'kereta.webp?v=1',
+    url: '/kereta-hewan/',
+    status: 'live',
+    emoji: '🚂',
+  },
 ];
