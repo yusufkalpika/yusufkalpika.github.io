@@ -455,6 +455,7 @@
   function finishMission() {
     active = false; finished = true;
     const id = M.random ? 'acak' : M.id; D.done[id] = (D.done[id] || 0) + 1; D.total = (D.total || 0) + 1; save();
+    try { window.PemadamEco && window.PemadamEco.mission(id, D); } catch (e) { }
     renderMisi(); renderSteps(); fanfare();
     const SAFE = ['Kalau melihat api, segera beri tahu orang dewasa.', 'Korek api dan kompor bukan mainan ya.', 'Pemadam kebakaran bisa dipanggil di nomor 113.', 'Kalau ada asap, menunduk dan keluar bersama orang dewasa.'];
     const safe = SAFE[(D.total - 1) % SAFE.length];
