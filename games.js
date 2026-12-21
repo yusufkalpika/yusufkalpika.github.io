@@ -106,7 +106,7 @@ window.GAMES = [
   {
     id: 'pasar-pagi',
     title: 'Pasar Pagi',
-    desc: 'Jalan-jalan 3D di pasar desa: ikuti panah, ambil sayur, buah, ikan, kue, dan bunga sesuai daftar acak, lalu bayar penjual dengan koin. Makin sering belanja, wadahnya naik dari tas ke keranjang, troli, sampai gerobak.',
+    desc: 'Belanja di pasar desa 3D: ketuk panah kuning atau lapaknya, kamera berjalan sendiri. Ambil 3 barang bergambar sesuai daftar, lalu bayar penjual dengan koin. Cocok untuk anak 3 sampai 5 tahun.',
     tags: ['3D', 'Belajar', 'Berhitung'],
     img: 'pasar.webp?v=4',
     url: '/pasar-pagi/',
