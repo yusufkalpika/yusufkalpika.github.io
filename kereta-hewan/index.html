@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script src="/rm/rm-save.js?v=3" data-game="kereta-hewan"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kereta Hewan 3D — Game Anak</title>
+<meta name="description" content="Game kereta 3D untuk anak 3 sampai 5 tahun: sambung gerbong, naikkan hewan ke gerbong yang warnanya sama, lalu tiup peluit dan kereta keliling lewat terowongan dan jembatan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e53935'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%9A%82%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🚂 Memuat stasiun…</div>
+<div id="finger" hidden>👆</div>
+<div id="confetti"></div>
+
+<div id="topbar">
+  <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
+  <button id="btnBell" class="chip" type="button" title="Peluit kereta (B)" aria-label="Peluit kereta">📯</button>
+  <button id="btnMute" class="chip" type="button" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
+</div>
+<div id="counter" title="Kereta yang sudah keliling">🚂 <b id="cntTrips">0</b> <small>keliling</small></div>
+
+<aside id="side">
+  <header class="phead">
+    <h1><span class="logo">🚂</span> Kereta Hewan</h1>
+    <button id="closePanel" class="x" type="button" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <section>
+      <h2><i>🚃</i> Jumlah gerbong</h2>
+      <div id="carGrid"></div>
+      <p class="note">Warna gerbong dan hewannya berganti acak setiap kali main.</p>
+    </section>
+    <section>
+      <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
+      <button id="btnMusic" class="wide" type="button" disabled>🎵 Putar musik</button>
+      <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
+      <div id="musicBox"><div id="ytplayer"></div></div>
+      <p id="musicNote">Lagu yang sama dengan game Ruang Main lain, diputar dari YouTube.</p>
+    </section>
+    <section>
+      <h2><i>🗣️</i> Suara petunjuk</h2>
+      <label class="tog"><input type="checkbox" id="optSpeak" checked> Bacakan petunjuk, warna, dan nama hewan</label>
+    </section>
+    <section>
+      <h2><i>🧰</i> Lainnya</h2>
+      <button id="btnAgain" class="wide" type="button">🔁 Main lagi dari awal</button>
+      <button id="btnPhoto" class="wide" type="button">📸 Simpan foto kereta</button>
+    </section>
+    <section class="help">
+      <h2><i>❓</i> Cara main</h2>
+      <ul>
+        <li><b>Sambung:</b> gerbong datang satu per satu. Ketuk gerbongnya supaya tersambung ke kereta.</li>
+        <li><b>Naikkan:</b> hewan menunggu di alas berwarna. Ketuk gerbong yang <b>warnanya sama</b>.</li>
+        <li><b>Berangkat:</b> ketuk kereta atau tombol Tuut. Kereta keliling lewat jembatan dan terowongan.</li>
+        <li>Lingkaran kuning dan jari 👆 muncul kalau anak diam lama. Ketuk petunjuk di atas untuk mendengar lagi.</li>
+        <li class="kb">Keyboard: spasi untuk sambung dan berangkat, 1 sampai 4 untuk gerbong, G menu, B peluit, M suara.</li>
+      </ul>
+      <p class="note">Jumlah keliling tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p>
+    </section>
+  </div>
+</aside>
+<div id="tip" role="status" aria-live="polite"><span class="te" id="tipEmoji">🚂</span><span id="tipText"></span></div>
+<div id="toast"></div>
+<button id="goBtn" type="button" hidden>🚂 Tuut! Berangkat</button>
+<div id="tray"><div id="steps"></div></div>
+
+<div id="done" class="ov" hidden>
+  <div class="box"><div class="big">🚂🎉</div><h2>Sampai!</h2><p id="doneText"></p>
+    <div class="btns"><button id="doneNext" class="go" type="button">▶ Main lagi</button></div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="big">🚂🚃🐘🦒</div>
+    <h1>Kereta Hewan</h1>
+    <p>Sambung gerbong ke kereta, naikkan hewan ke gerbong yang warnanya sama, lalu tiup peluit. Tuut tuut, kereta keliling lewat jembatan dan terowongan!</p>
+    <button id="btnStart" class="go" type="button">▶ Mulai</button>
+    <p class="keys">Cukup ketuk. Jumlah gerbong, musik, dan suara ada di 🎛️ Menu.</p>
+  </div>
+</div>
+<script>
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
+</script>
+<script src="app.js?v=1"></script>
+<script src="music.js?v=1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
+</body>
+</html>
