@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
 </head>
 <body>
@@ -21,6 +21,7 @@
 
 <div id="topbar">
   <a class="chip" href="/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnKoin" class="chip" title="Garasi dan koin" aria-label="Garasi dan koin" style="display:none"><span>🪙 <b id="coinN">0</b></span></button>
   <button id="btnPanel" class="chip menu" type="button" title="Menu (G)" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
   <button id="btnHorn" class="chip" type="button" title="Klakson (H)" aria-label="Klakson">📯</button>
   <button id="btnMute" class="chip" type="button" title="Suara (M)" aria-label="Suara"><span class="e">🔊</span></button>
@@ -91,7 +92,10 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'</small>';}});
 </script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="/core/config.js"></script>
+<script src="/core/tumbuhtahu-core.js?v=1.3.0"></script>
+<script src="ekonomi.js?v=1"></script>
 <script src="music.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>

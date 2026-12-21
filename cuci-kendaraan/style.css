@@ -169,3 +169,6 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
   #done .alt{font-size:13.5px;padding:7px 11px}
 }
 @media (max-height:500px) and (min-width:1000px){ body.panel #tip{left:354px} }
+
+/* ekonomi koin */
+.ttLock{opacity:.6;position:relative}.ttLock::after{content:'🔒';position:absolute;top:2px;right:4px;font-size:12px}#btnKoin b{font-size:15px}
