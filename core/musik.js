@@ -1,4 +1,4 @@
-/* Musik latar Ruang Main TumbuhTahu: jingle TumbuhTahu lalu lagu instrumen TumbuhTahu, bergantian, tanpa iklan.
+/* Musik latar Ruang Main TumbuhTahu: jingle dan lagu instrumen TumbuhTahu, mulai acak lalu bergantian, tanpa iklan.
    Lagu 2-5 dibuat di Suno paket Free (non-komersial): ganti sebelum pembayaran dibuka ke publik.
    Antarmukanya sengaja meniru pemutar lama (YT.Player) agar kode tiap game tidak perlu diubah. */
 (function () {
@@ -9,7 +9,7 @@
     var self = this, ev = (opts && opts.events) || {};
     var el = document.getElementById(id);
     if (el) { el.style.display = "none"; if (el.parentNode && el.parentNode.id === "musicBox") el.parentNode.style.display = "none"; }
-    var a = new Audio(), ke = 0; a.preload = "none"; a.src = LAGU[0];
+    var a = new Audio(), ke = Math.floor(Math.random() * LAGU.length); a.preload = "none"; a.src = LAGU[ke]; // lagu pembuka acak
     function ganti(n) { ke = n % LAGU.length; a.src = LAGU[ke]; }
     var AC = window.AudioContext || window.webkitAudioContext, ctx = null, gain = null;
     var vol = 60, muted = false, want = false, last = -1;
@@ -33,7 +33,7 @@
     }
     this.playVideo = function () { want = true; level(); go(); };
     this.pauseVideo = function () { want = false; a.pause(); notify(); };
-    this.stopVideo = function () { self.pauseVideo(); ganti(0); };
+    this.stopVideo = function () { self.pauseVideo(); try { a.currentTime = 0; } catch (e) {} };
     this.setVolume = function (v) { vol = Math.max(0, Math.min(100, +v || 0)); level(); };
     this.mute = function () { muted = true; level(); };
     this.unMute = function () { muted = false; level(); };
