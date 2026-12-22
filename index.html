@@ -96,6 +96,19 @@ a.card:hover .thumb img{transform:scale(1.06)}
 @keyframes cdrift{from{transform:translateX(calc(-1 * var(--w) - 20px))}to{transform:translateX(calc(100vw + 20px))}}
 @keyframes cdraw{0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}35%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.consts{display:none}}
+/* ===== Main lagi dan saringan ===== */
+.lagi{margin:18px 0 0}.lagi[hidden]{display:none}
+.lagi h2{margin:0 0 10px;font-size:18px;font-weight:700}
+.lagi div{display:flex;gap:12px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:none}
+.lagi a{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-height:64px;padding:7px 18px 7px 7px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.08);color:inherit;text-decoration:none;font-weight:700}
+.lagi a:hover{border-color:rgba(255,209,102,.7)}
+.lagi img{width:84px;height:50px;object-fit:cover;border-radius:12px;display:block}
+.saring{display:flex;gap:10px;overflow-x:auto;margin:14px 0 0;padding:4px 3px;scrollbar-width:none}
+.lagi div::-webkit-scrollbar,.saring::-webkit-scrollbar{display:none}
+.saring button{flex:0 0 auto;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg);font:700 16px var(--font);cursor:pointer}
+.saring button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#2a1d00}
+.lagi a:focus-visible,.saring button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.card[hidden]{display:none}
 /* ===== Panel profil ===== */
 .hub-panel{margin:6px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(255,209,102,.1));animation:rise .6s ease-out both}
 .hub-panel:empty{display:none}
@@ -122,10 +135,12 @@ a.card:hover .thumb img{transform:scale(1.06)}
     <p>Kumpulan game 3D yang jalan langsung di browser, di HP maupun komputer. Tanpa unduh.</p>
   </header>
   <section class="hub-panel" id="hubPanel" aria-label="Profil dan ringkasan"></section>
-  <main class="grid" id="grid" aria-live="polite"></main>
+  <section class="lagi" id="lagi" aria-label="Main lagi" hidden></section>
+  <div class="saring" id="saring" role="group" aria-label="Pilih jenis game"></div>
+  <main class="grid" id="grid"></main>
   <footer>Dibuat dengan Three.js. Game baru akan muncul di sini.<span class="owner">Pemilik &amp; pembuat: <b>Dresthia Yusuf Kalpika Wiratama</b></span></footer>
 </div>
-<script src="games.js?v=27"></script>
+<script src="games.js?v=28"></script>
 <script src="/core/tumbuhtahu-core.js?v=1.4.0"></script>
 <script src="/core/hub-panel.js?v=1"></script>
 <script>
@@ -162,13 +177,36 @@ a.card:hover .thumb img{transform:scale(1.06)}
     var live=g.status==='live'&&g.url;
     var el=document.createElement(live?'a':'div');
     el.className='card'+(live?'':' soon');
-    el.style.setProperty('--i',i);
+    el.style.setProperty('--i',i);el.dataset.id=g.id;el.dataset.kat=g.kat||'';
     if(live){el.href=g.url;}
     var th=g.img?'<div class="thumb"><img src="'+g.img+'" alt="" width="640" height="360"'+(i<3?' fetchpriority="high"':' loading="lazy"')+' decoding="async">':'<div class="thumb"><span class="big">'+(g.emoji||'🎮')+'</span>';
     th+='<span class="badge '+(live?'live':'soon')+'">'+(live?'Bisa dimainkan':'Segera hadir')+'</span></div>';
     var tags=(g.tags||[]).map(function(t){return '<span>'+t+'</span>';}).join('');
     el.innerHTML=th+'<div class="body"><h2>'+g.title+'</h2><p>'+g.desc+'</p><div class="tags">'+tags+'</div><span class="play">'+(live?'Main sekarang ▸':'Belum tersedia')+'</span></div>';
     grid.appendChild(el);
+  });
+  // Main lagi: 3 game terakhir yang dibuka di perangkat ini
+  var KL='rm-terakhir',lagi=document.getElementById('lagi');
+  function baca(){try{var v=JSON.parse(localStorage.getItem(KL));return Array.isArray(v)?v:[]}catch(e){return []}}
+  function catat(id){try{localStorage.setItem(KL,JSON.stringify([id].concat(baca().filter(function(x){return x!==id})).slice(0,3)))}catch(e){}}
+  function gambarLagi(){
+    var l=baca().map(function(id){return (window.GAMES||[]).filter(function(g){return g.id===id&&g.status==='live'&&g.url})[0]}).filter(Boolean);
+    lagi.hidden=!l.length;
+    lagi.innerHTML=l.length?'<h2>Main lagi</h2><div>'+l.map(function(g){return '<a href="'+g.url+'" data-id="'+g.id+'"><img src="'+g.img+'" alt="" width="84" height="50">'+g.title+'</a>'}).join('')+'</div>':'';
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-id]');if(a)catat(a.dataset.id)});
+  addEventListener('pageshow',function(e){if(e.persisted)gambarLagi()});
+  gambarLagi();
+  // Saringan jenis game
+  var KAT=[['','✨ Semua'],['kendaraan','🚗 Kendaraan'],['belajar','📚 Belajar'],['kreatif','🎨 Kreatif'],['puzzle','🧩 Puzzle'],['alam','🐾 Hewan & Alam']],sar=document.getElementById('saring');
+  KAT.forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.textContent=k[1];b.setAttribute('aria-pressed',String(!k[0]));
+    b.onclick=function(){
+      [].forEach.call(sar.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+      [].forEach.call(grid.children,function(c){c.hidden=!!k[0]&&(' '+c.dataset.kat+' ').indexOf(' '+k[0]+' ')<0});
+      b.scrollIntoView({block:'nearest',inline:'center'});
+    };
+    sar.appendChild(b);
   });
 })();
 </script>
