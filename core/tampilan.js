@@ -21,14 +21,21 @@
     jalan: '<circle cx="13" cy="4.5" r="2"/><path d="M8 21l3-7-1-5 4 1 3 3M10 9l-3 3M11 14l4 3 1 4"/>',
     turbo: '<path d="M4 5l7 7-7 7M12 5l7 7-7 7"/>',
     rem: '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M8 12h8"/>',
+    tangga: '<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>',
+    kaki: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+    air: '<path d="M12 3s6.5 7 6.500 11.500a6.500 6.500 0 01-13 0C5.500 10 12 3 12 3z"/><path d="M9 15a3 3 0 003 3"/>',
+    burung: '<path d="M4 20l4-5a6 6 0 01-1-3.500V8a5 5 0 0110-.500L21 9l-4 2v1.500A6.500 6.500 0 0110.500 19H8z"/><path d="M13 7.500h.01"/>',
+    gelembung: '<circle cx="9" cy="14" r="6"/><circle cx="18" cy="6.500" r="3"/><circle cx="19" cy="17" r="1.500"/><path d="M6 13a3 3 0 012.500-2.500"/>',
+    kiri: '<path d="M4 4v6h6"/><path d="M4.500 10A8 8 0 114 14"/>',
+    kanan: '<path d="M20 4v6h-6"/><path d="M19.500 10A8 8 0 1020 14"/>',
     atur: '<path d="M10.1 5.2L10.4 2.5L13.6 2.5L13.9 5.2L15.5 5.8L17.5 4.2L19.8 6.5L18.2 8.5L18.8 10.1L21.5 10.4L21.5 13.6L18.8 13.9L18.2 15.5L19.8 17.5L17.5 19.8L15.5 18.2L13.9 18.8L13.6 21.5L10.4 21.5L10.1 18.8L8.5 18.2L6.5 19.8L4.2 17.5L5.8 15.5L5.2 13.9L2.5 13.6L2.5 10.4L5.2 10.1L5.8 8.5L4.2 6.5L6.5 4.2L8.5 5.8z"/><circle cx="12" cy="12" r="3"/>'
   };
-  var PETA = { '🏠': 'rumah', '🎛️': 'menu', '🔊': 'suara', '🔇': 'bisu', '📷': 'kamera', '🎥': 'kamera', '↩️': 'kembali', '↶': 'kembali', '🎵': 'musik', '🔔': 'bel', '📯': 'klakson', '🚨': 'sirene', '📖': 'buku', '👁': 'mata', '👁️': 'mata', '💡': 'lampu', '🔄': 'baru', '🚗': 'mobil', '🚶': 'jalan', '🚀': 'turbo', '🛑': 'rem' };
+  var PETA = { '🏠': 'rumah', '🎛️': 'menu', '🔊': 'suara', '🔇': 'bisu', '📷': 'kamera', '🎥': 'kamera', '↩️': 'kembali', '↶': 'kembali', '🎵': 'musik', '🔔': 'bel', '📯': 'klakson', '🚨': 'sirene', '📖': 'buku', '👁': 'mata', '👁️': 'mata', '💡': 'lampu', '🔄': 'baru', '🚗': 'mobil', '🚶': 'jalan', '🚀': 'turbo', '🛑': 'rem', '🪜': 'tangga', '↔️': 'kaki', '💦': 'air', '🐦': 'burung', '🫧': 'gelembung', '↺': 'kiri', '↻': 'kanan' };
   function url(n) { return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + P[n] + '</svg>') + '")'; }
   function beriIkon(el, n) { if (el.dataset.ik === n) return; el.dataset.ik = n; el.style.setProperty('--ik', url(n)); }
   function ikon(el) {
     var t = ''; el.childNodes.forEach(function (c) { if (c.nodeType === 3) t += c.data; else if (c.classList && c.classList.contains('e')) t += c.textContent; });
-    var n = PETA[t.trim()]; if (n) beriIkon(el, n); else if (el.dataset.ik && t.trim()) { delete el.dataset.ik; }
+    var n = PETA[t.trim()] || (el.classList.contains('feat') && el.firstElementChild && PETA[el.firstElementChild.textContent.trim()]); if (n) beriIkon(el, n); else if (el.dataset.ik && t.trim()) { delete el.dataset.ik; }
   }
   function pantau(el) { ikon(el); new MutationObserver(function () { ikon(el); }).observe(el, { childList: true, characterData: true, subtree: true }); }
 
@@ -73,6 +80,9 @@
 
   bar.querySelectorAll('.chip').forEach(function (c) { if (c !== koin && c !== set) pantau(c); });
   d.querySelectorAll('#touchUI .tl>button,#touchUI .tr>button').forEach(pantau);
+  d.querySelectorAll('#rot button').forEach(pantau);
+  var fb = $('featBar'); // isinya berganti mengikuti kendaraan
+  if (fb) { var isiFb = function () { fb.querySelectorAll('.feat').forEach(ikon); }; isiFb(); new MutationObserver(isiFb).observe(fb, { childList: true }); }
   if ($('touchUI')) d.querySelectorAll('#touchUI>button:not(.gearBtn)').forEach(pantau);
 
   // ---- panel kiri: ketuk game untuk menutup ----

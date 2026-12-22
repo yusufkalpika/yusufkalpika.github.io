@@ -22,7 +22,7 @@ html body #topbar #btnPlaces,html body #topbar #btnPics{padding:0 12px 0 5px}
 #btnPlaces #pbEmoji{font-size:22px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center}
 #btnPics #pbThumb{width:34px!important;height:34px!important}
 /* ikon seragam: gambar garis putih, bukan emoji yang berbeda tiap HP */
-html body [data-ik],html body #topbar [data-ik],html body #touchUI .tl>button[data-ik],html body #touchUI .tr>button[data-ik],html body #touchUI>button[data-ik]{font-size:0!important}[data-ik] .e{font-size:0!important}
+html body [data-ik],html body #topbar [data-ik],html body #touchUI .tl>button[data-ik],html body #touchUI .tr>button[data-ik],html body #touchUI>button[data-ik],html body #featBar [data-ik],html body #rot [data-ik]{font-size:0!important}[data-ik] .e{font-size:0!important}
 html body #touchUI [data-ik]::before{width:27px;height:27px}
 [data-ik]::before{content:"";flex:none;width:var(--tt-ikon);height:var(--tt-ikon);background:currentColor;-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat}
 [data-ik]{display:flex;align-items:center;justify-content:center;gap:6px}
@@ -138,3 +138,4 @@ html body .go:not(.wide):not(.hero *):not(#ghostBar *):not(#side *):not(#panel *
 #ttPutar button.tipis{background:transparent;color:#b9c6de;font-weight:700;font-size:15px}
 @media (prefers-reduced-motion:no-preference){#ttPutar svg .hp{transform-origin:60px 60px;animation:ttputar 2.4s ease-in-out infinite}@keyframes ttputar{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}}
 html body .tt-toast{bottom:calc(var(--tt-bawah) + 76px)} /* jangan menutupi penunjuk kecepatan */
+html body #featBar .feat[data-ik]>*{display:none}

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/core/font/nunito.css?v=1">
 <link rel="stylesheet" href="style.css?v=15">
 <link rel="stylesheet" href="pemadam.css?v=4">
-<link rel="stylesheet" href="/core/tampilan.css?v=3">
+<link rel="stylesheet" href="/core/tampilan.css?v=4">
 <script src="/core/kualitas.js?v=2"></script>
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip,#btnHome'))go(e)},{capture:true,passive:false})})();</script>
 </head>
@@ -139,13 +139,13 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||!/\/pemadam-cilik\/(app|pemadam)\.js/.test(e.filename))return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script src="pemadam.js?v=4"></script>
 <script src="/core/config.js"></script>
 <script src="/core/tumbuhtahu-core.js?v=1.5.2"></script>
 <script src="ekonomi.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 <script src="/core/intro.js?v=1" data-icons="🚒🔥💧" data-title="Pemadam Cilik" data-text="Ada panggilan kebakaran! Pilih misi, kemudikan truk dengan joystick ke lokasi, lalu padamkan api dengan selang air." data-keys="W A S D kemudi · L sirene"></script>
-<script src="/core/tampilan.js?v=1"></script>
+<script src="/core/tampilan.js?v=2"></script>
 </body>
 </html>
