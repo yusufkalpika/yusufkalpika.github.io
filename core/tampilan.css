@@ -74,6 +74,14 @@ html body #pdHud{top:calc(var(--tt-atas) + 54px);right:var(--tt-kanan);left:auto
 html body #pdTipBtn{position:fixed;bottom:auto;top:calc(var(--tt-atas) + 52px);left:var(--tt-kiri);right:auto;transform:none;zoom:1;margin:0;width:auto;max-width:48vw;text-align:left}
 html body #stage~#tip{top:var(--tt-atas);right:var(--tt-kanan);height:var(--tt-chip);max-width:240px}
 
+/* Bianglala, jalan-jalan sebagai orang */
+html body #personHud .phb{height:var(--tt-chip);padding:0 16px;font-size:15px;font-weight:800!important;background:var(--tt-latar)}
+html body #personHud #phExit{top:var(--tt-atas);right:var(--tt-kanan)}html body #personHud #phQueue{top:var(--tt-atas);right:calc(var(--tt-kanan) + 118px)}
+html body #personHud #phHint{top:calc(var(--tt-atas) + 54px);left:var(--tt-kiri);transform:none;max-width:min(420px,60vw);text-align:left;font-size:14px}
+html body #personHud #phJoy{left:auto;right:var(--tt-kanan);bottom:var(--tt-bawah)}
+html body #personHud #phBoard{height:auto;min-height:var(--tt-aksi);bottom:var(--tt-bawah);font-size:18px;background:linear-gradient(135deg,#22c55e,#0ea5e9)}
+html body #side,html body #panel{overflow-x:hidden}
+
 /* ---- Alat langkah di kanan ---- */
 html body #steps .step b{font-size:13px}
 
