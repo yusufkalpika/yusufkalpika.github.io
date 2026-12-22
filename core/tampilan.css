@@ -137,3 +137,4 @@ html body .go:not(.wide):not(.hero *):not(#ghostBar *):not(#side *):not(#panel *
 #ttPutar button{display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:999px;font:800 17px/1 Nunito,system-ui,sans-serif;cursor:pointer;background:#3ddc97;color:#06210f}
 #ttPutar button.tipis{background:transparent;color:#b9c6de;font-weight:700;font-size:15px}
 @media (prefers-reduced-motion:no-preference){#ttPutar svg .hp{transform-origin:60px 60px;animation:ttputar 2.4s ease-in-out infinite}@keyframes ttputar{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}}
+html body .tt-toast{bottom:calc(var(--tt-bawah) + 76px)} /* jangan menutupi penunjuk kecepatan */

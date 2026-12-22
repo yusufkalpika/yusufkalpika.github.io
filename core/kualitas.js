@@ -17,6 +17,15 @@
     if (mode === 'hemat') return Math.min(dpr, 1.1);
     return kini;
   }
+  // Ukuran sama = kanvas tidak dibuat ulang. Tanpa ini gambar tersendat setiap game memeriksa kecepatannya sendiri.
+  function hemat(rend, el) {
+    var asli = rend.setSize, kunci = '';
+    rend.setSize = function (w, h, gaya) {
+      var k = w + 'x' + h + '@' + rend.getPixelRatio();
+      if (k === kunci && (gaya === false || el.style.width === w + 'px' && el.style.height === h + 'px')) return;
+      kunci = k; rend.__ubah = (rend.__ubah || 0) + 1; return asli.apply(rend, arguments);
+    };
+  }
   function pasang() {
     utama.forEach(function (r) { try { r.setPixelRatio(1); } catch (e) {} });
     dispatchEvent(new Event('resize')); // game yang memakai composer ikut menyesuaikan ukuran
@@ -27,13 +36,14 @@
       var el = rend && rend.domElement;
       if (!el || !(el.id || el.isConnected)) return x;
       if (utama.indexOf(rend) < 0) {
-        utama.push(rend);
+        utama.push(rend); hemat(rend, el);
         if (mode === 'hemat') Promise.resolve().then(function () { if (rend.shadowMap) rend.shadowMap.enabled = false; });
       }
       return rasio();
     },
     mode: function () { return mode; },
     rasio: rasio,
+    ubah: function () { return utama.map(function (r) { return r.__ubah || 0; }); },
     setel: function (m) { if (!MODE[m]) return; mode = m; simpan(K, m); pasang(); }
   };
   // Otomatis: turun perlahan bila patah-patah, tetapi tidak pernah sampai buram.
