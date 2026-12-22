@@ -1,14 +1,16 @@
-/* Musik latar Ruang Main TumbuhTahu: jingle TumbuhTahu (milik sendiri), diputar berulang, tanpa iklan.
+/* Musik latar Ruang Main TumbuhTahu: jingle TumbuhTahu lalu lagu instrumen TumbuhTahu, bergantian, tanpa iklan.
+   Lagu 2-5 dibuat di Suno paket Free (non-komersial): ganti sebelum pembayaran dibuka ke publik.
    Antarmukanya sengaja meniru pemutar lama (YT.Player) agar kode tiap game tidak perlu diubah. */
 (function () {
   "use strict";
-  var SRC = "/core/tumbuhtahu.mp3";
+  var LAGU = ["/core/tumbuhtahu.mp3", "/core/tumbuhtahu-2.mp3", "/core/tumbuhtahu-3.mp3", "/core/tumbuhtahu-4.mp3", "/core/tumbuhtahu-5.mp3"];
 
   function Player(id, opts) {
     var self = this, ev = (opts && opts.events) || {};
     var el = document.getElementById(id);
     if (el) { el.style.display = "none"; if (el.parentNode && el.parentNode.id === "musicBox") el.parentNode.style.display = "none"; }
-    var a = new Audio(); a.loop = true; a.preload = "none"; a.src = SRC;
+    var a = new Audio(), ke = 0; a.preload = "none"; a.src = LAGU[0];
+    function ganti(n) { ke = n % LAGU.length; a.src = LAGU[ke]; }
     var AC = window.AudioContext || window.webkitAudioContext, ctx = null, gain = null;
     var vol = 60, muted = false, want = false, last = -1;
     // iPhone mengabaikan audio.volume, jadi volume diatur lewat Web Audio.
@@ -31,12 +33,13 @@
     }
     this.playVideo = function () { want = true; level(); go(); };
     this.pauseVideo = function () { want = false; a.pause(); notify(); };
-    this.stopVideo = function () { self.pauseVideo(); try { a.currentTime = 0; } catch (e) {} };
+    this.stopVideo = function () { self.pauseVideo(); ganti(0); };
     this.setVolume = function (v) { vol = Math.max(0, Math.min(100, +v || 0)); level(); };
     this.mute = function () { muted = true; level(); };
     this.unMute = function () { muted = false; level(); };
     this.getPlayerState = state;
     this.destroy = function () { want = false; a.pause(); if (ctx) ctx.close(); };
+    a.addEventListener("ended", function () { ganti(ke + 1); go(); });
     a.addEventListener("playing", notify);
     a.addEventListener("pause", notify);
     a.addEventListener("error", function () { ev.onError && ev.onError({ target: self }); });
