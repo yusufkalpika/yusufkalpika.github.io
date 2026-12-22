@@ -24,7 +24,7 @@
       '<button type="button" class="hp-btn" id="hpPar">👪 Kontrol Orang Tua</button></div>' +
       '<div class="hp-stats"><div><b>🪙 ' + TT.coins() + '</b><span>Koin</span></div><div><b>⏱️ ' + dur(sec) + '</b><span>Main hari ini</span></div>' +
       '<div><b>⭐ ' + ach + '</b><span>Pencapaian</span></div><div><b>' + (admin ? '🔓 Semua' : '🎁 ' + TT.catalog.items().filter(function (i) { return !i.free && TT.profile.data().owned[i.id]; }).length) + '</b><span>Item terbuka</span></div></div>' +
-      (name && c.age ? '' : '<div class="hp-hint">Isi tanggal lahir anak di Kontrol Orang Tua agar usia terhitung otomatis.</div>');
+      (name && c.age ? '' : '<div class="hp-hint">Isi tanggal lahir anak di Kontrol Orang Tua agar usianya terhitung otomatis.</div>');
     var b = document.getElementById('hpPar');
     if (b) b.onclick = function () { TT.openParentDashboard({ games: window.GAMES || [] }).then(render); };
   }

@@ -19,7 +19,7 @@
     var vol = 60, muted = false, want = false, last = null;
     var pindah = false, pernah = false, gagal = 0;
     var catatan = document.getElementById("musicNote"), pesan = null;
-    var panel = !!document.getElementById("musicState"), diTombol = false;
+    var jeda = false, panel = !!document.getElementById("musicState"), diTombol = false;
 
     function ganti() { ke = (ke + 1) % LAGU.length; pindah = true; a.src = LAGU[ke]; }
     // iPhone mengabaikan audio.volume, jadi volume diatur lewat Web Audio (dibuat setelah ada sentuhan).
@@ -41,7 +41,7 @@
     function state() { return !want ? 2 : pindah || (!a.paused && !a.error && (!ctx || ctx.state === "running")) ? 1 : -1; }
     function notify() { var s = state(); if (s !== last) { last = s; ev.onStateChange && ev.onStateChange({ data: s, target: self }); } }
     function go() {
-      if (!want || document.hidden) return;
+      if (!want || jeda || document.hidden) return;
       sambung();
       if (ctx && ctx.state !== "running") { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
       var p = a.play();
@@ -87,6 +87,9 @@
       }, true);
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden) a.pause(); else go(); });
+    // layar istirahat (batas waktu main dari orang tua)
+    window.addEventListener("tt-jeda", function () { jeda = true; a.pause(); });
+    window.addEventListener("tt-lanjut", function () { jeda = false; go(); });
     window.addEventListener("pagehide", function () { a.pause(); });
     window.addEventListener("pageshow", function (e) { if (e.persisted) go(); });
 

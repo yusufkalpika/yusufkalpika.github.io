@@ -6,14 +6,21 @@
 <script src="/core/config.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruang Main TumbuhTahu — Kumpulan Game 3D</title>
-<meta name="description" content="Kumpulan game 3D buatan sendiri. Pilih satu dan langsung main.">
+<meta name="description" content="16 game 3D gratis untuk anak usia 3 tahun ke atas: berhitung, warna, hewan, rambu, memasak, dan puzzle. Tanpa iklan, tanpa obrolan, ada kontrol orang tua.">
+<link rel="canonical" href="https://main.tumbuhtahu.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Ruang Main TumbuhTahu: 16 game 3D untuk anak">
+<meta property="og:description" content="Main sambil belajar, tanpa iklan, dengan kontrol orang tua.">
+<meta property="og:url" content="https://main.tumbuhtahu.com/">
+<meta property="og:image" content="https://main.tumbuhtahu.com/icons/bagikan.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/core/halaman.js?v=1"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1b2340">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b2350'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23ffd166'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/core/font/nunito.css?v=1">
 <style>
 :root{--bg:#0b1030;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--fg:#f2f5ff;--muted:#a9b4d6;--accent:#ffd166;--accent2:#38bdf8;--go:#3ddc97;
 --font:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
@@ -109,6 +116,30 @@ a.card:hover .thumb img{transform:scale(1.06)}
 .saring button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#2a1d00}
 .lagi a:focus-visible,.saring button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .card[hidden]{display:none}
+/* ===== Untuk orang tua ===== */
+.keortu{display:inline-flex;align-items:center;min-height:44px;color:var(--accent2);font-weight:700}
+.ortu{padding:28px 0 36px;scroll-margin-top:12px}
+.ortu h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:44px 0 8px}
+.ortu h2:first-child{margin-top:0}
+.ortu h3{margin:0 0 4px;font-size:18px}.ortu p{margin:0;color:var(--muted)}
+.ortu .lead{max-width:640px;font-size:17px}
+.fakta{display:grid;gap:22px 32px;margin:22px 0}
+.belajar{display:grid;gap:14px;margin:18px 0 0}
+.belajar>div{padding:18px;border-radius:18px;background:rgba(11,16,48,.7);border:1px solid var(--line)}
+@media (min-width:640px){.fakta,.belajar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.fakta{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.belajar .gl{margin-top:8px;display:flex;flex-wrap:wrap;gap:0 16px}
+.belajar .gl a,.tanya a{color:#7dd3fc}.belajar .gl a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tepi{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--fg);font-weight:700;text-decoration:none}
+.pasang{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:44px;padding:20px;border-radius:22px;background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(255,209,102,.12));border:1px solid var(--line)}
+.pasang>div{flex:1 1 280px}.pasang h2{margin:0 0 4px;font-size:22px}.pasang [hidden]{display:none}
+.tanya{margin-top:10px}.tanya details{border-bottom:1px solid var(--line)}
+.tanya summary{min-height:56px;padding:15px 4px;font-weight:700;font-size:17px;cursor:pointer}
+.tanya details p{padding:0 4px 18px;max-width:720px}
+.tautan{display:flex;flex-wrap:wrap;gap:0 22px}.tautan a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg)}
+.usia{display:inline-block;font-size:13px;font-weight:700;color:var(--go)}
+.ortu a:focus-visible,.ortu button:focus-visible,.ortu summary:focus-visible,footer a:focus-visible,.keortu:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 /* ===== Panel profil ===== */
 .hub-panel{margin:6px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(255,209,102,.1));animation:rise .6s ease-out both}
 .hub-panel:empty{display:none}
@@ -132,17 +163,52 @@ a.card:hover .thumb img{transform:scale(1.06)}
   <header>
     <div class="brand"><i>🎮</i> Ruang Main TumbuhTahu</div>
     <h1>Pilih game, <em>langsung main</em></h1>
-    <p>Kumpulan game 3D yang jalan langsung di browser, di HP maupun komputer. Tanpa unduh.</p>
+    <p>16 game 3D untuk anak usia 3 tahun ke atas. Gratis dimainkan, tanpa iklan, dan orang tua bisa memasang batas waktu.</p>
+    <a class="keortu" href="#ortu">Info untuk Ayah dan Bunda</a>
   </header>
   <section class="hub-panel" id="hubPanel" aria-label="Profil dan ringkasan"></section>
   <section class="lagi" id="lagi" aria-label="Main lagi" hidden></section>
   <div class="saring" id="saring" role="group" aria-label="Pilih jenis game"></div>
   <main class="grid" id="grid"></main>
-  <footer>Dibuat dengan Three.js. Game baru akan muncul di sini.<span class="owner">Pemilik &amp; pembuat: <b>Dresthia Yusuf Kalpika Wiratama</b></span></footer>
+  <section class="ortu" id="ortu">
+    <h2>Untuk Ayah dan Bunda</h2>
+    <p class="lead">Anda yang memegang kendali: berapa lama anak main, apa yang dimainkan, dan boleh tidaknya membeli.</p>
+    <div class="fakta">
+      <div><h3>Tidak ada iklan</h3><p>Tidak ada video sela, spanduk, atau tautan yang membawa anak ke tempat lain.</p></div>
+      <div><h3>Tidak ada orang asing</h3><p>Tidak ada obrolan, daftar teman, atau kiriman foto. Orang lain tidak bisa menghubungi anak dari sini.</p></div>
+      <div><h3>Ada batas waktu</h3><p>Pasang batas 15 sampai 120 menit sehari. Saat habis, anak diajak istirahat.</p></div>
+      <div><h3>Belanja butuh orang tua</h3><p>Semua game gratis. Item tambahan sekali bayar, lewat soal atau PIN orang tua, dan bisa dimatikan.</p></div>
+    </div>
+    <p class="aksi"><button type="button" class="hp-btn" id="bukaKontrol">Buka Kontrol Orang Tua</button><a class="tepi" href="/orangtua/">Panduan dan saran usia tiap game</a></p>
+
+    <h2>Anak belajar apa?</h2>
+    <div class="belajar">
+      <div><h3>Berhitung dan mencocokkan</h3><p>Satu per satu, dengan benda yang bisa disentuh.</p><p class="gl" data-g="pasar-pagi kebun-kecil kereta-hewan kolam-ikan"></p></div>
+      <div><h3>Kebiasaan baik</h3><p>Merapikan, membersihkan, dan mengikuti urutan.</p><p class="gl" data-g="beres-beres cuci-kendaraan memasak"></p></div>
+      <div><h3>Dunia di sekitar</h3><p>Hewan, kendaraan, dan rambu lalu lintas Indonesia.</p><p class="gl" data-g="kebun-binatang rambu-lalu-lintas pemadam-cilik jelajah-roda"></p></div>
+      <div><h3>Berpikir dan berkarya</h3><p>Mencoba, salah, lalu mencoba lagi.</p><p class="gl" data-g="balok-ceria rakit-baut puzzle-gambar labirin bianglala"></p></div>
+    </div>
+
+    <div class="pasang hanya-web">
+      <div><h2>Simpan di layar utama HP</h2><p id="caraPasang">Buka menu browser (⋮ atau tombol Bagikan), lalu pilih <b>Tambahkan ke layar utama</b>. Ruang Main terbuka seperti aplikasi.</p></div>
+      <button type="button" class="hp-btn" id="btnPasang" hidden>Pasang sekarang</button>
+    </div>
+
+    <h2>Yang sering ditanyakan</h2>
+    <div class="tanya">
+      <details><summary>Apakah benar gratis?</summary><p>Ya. Semua game bisa dimainkan tanpa membayar dan tanpa langganan. Sebagian kendaraan, model, dan hiasan terkunci. Item itu bisa dibuka dengan koin hasil bermain<span class="hanya-web">, atau dibeli orang tua sekali bayar</span>.</p></details>
+      <details><summary>Untuk usia berapa?</summary><p>Mulai usia 3 tahun. Beberapa game, seperti Rambu Jalan dan Labirin Roda, lebih pas untuk 5 tahun ke atas. Lihat <a href="/orangtua/">saran usia tiap game</a>.</p></details>
+      <details><summary>Harus membuat akun?</summary><p>Tidak. Tanpa akun, progres tersimpan di perangkat ini. Akun orang tua berguna supaya progres tidak hilang saat ganti HP.</p></details>
+      <details><summary>Data apa yang disimpan?</summary><p>Tanpa akun, data hanya ada di perangkat Anda. Dengan akun, kami menyimpan email orang tua, progres, dan profil anak bila Anda mengisinya. Rinciannya ada di <a href="/privasi/">Kebijakan Privasi</a>, dan semuanya bisa <a href="/hapus-akun/">dihapus kapan saja</a>.</p></details>
+      <details><summary>Bisa dimainkan tanpa internet?</summary><p>Game yang pernah dibuka biasanya tersimpan di perangkat dan tetap bisa dimainkan. Musik dan penyimpanan ke akun butuh internet.</p></details>
+      <details><summary>Game terasa lambat atau tidak terbuka</summary><p>Tutup aplikasi lain, lalu muat ulang halaman. Game 3D butuh browser terbaru, seperti Chrome atau Safari versi baru. Kalau masih bermasalah, kirim jenis HP dan nama gamenya ke <a href="mailto:kontak@tumbuhtahu.com">kontak@tumbuhtahu.com</a>.</p></details>
+    </div>
+  </section>
+  <footer><nav class="tautan" aria-label="Tautan"><a href="/orangtua/">Panduan orang tua</a><a href="/privasi/">Kebijakan privasi</a><a href="/ketentuan/">Ketentuan</a><a href="/hapus-akun/">Hapus akun</a><a href="mailto:kontak@tumbuhtahu.com">Hubungi kami</a></nav><span class="owner">Pemilik &amp; pembuat: <b>Dresthia Yusuf Kalpika Wiratama</b></span></footer>
 </div>
-<script src="games.js?v=28"></script>
-<script src="/core/tumbuhtahu-core.js?v=1.4.0"></script>
-<script src="/core/hub-panel.js?v=1"></script>
+<script src="games.js?v=30"></script>
+<script src="/core/tumbuhtahu-core.js?v=1.5.0"></script>
+<script src="/core/hub-panel.js?v=2"></script>
 <script>
 (function(){
   var st=document.getElementById('stars'),n=window.innerWidth<600?28:50,h='';
@@ -181,8 +247,8 @@ a.card:hover .thumb img{transform:scale(1.06)}
     if(live){el.href=g.url;}
     var th=g.img?'<div class="thumb"><img src="'+g.img+'" alt="" width="640" height="360"'+(i<3?' fetchpriority="high"':' loading="lazy"')+' decoding="async">':'<div class="thumb"><span class="big">'+(g.emoji||'🎮')+'</span>';
     th+='<span class="badge '+(live?'live':'soon')+'">'+(live?'Bisa dimainkan':'Segera hadir')+'</span></div>';
-    var tags=(g.tags||[]).map(function(t){return '<span>'+t+'</span>';}).join('');
-    el.innerHTML=th+'<div class="body"><h2>'+g.title+'</h2><p>'+g.desc+'</p><div class="tags">'+tags+'</div><span class="play">'+(live?'Main sekarang ▸':'Belum tersedia')+'</span></div>';
+    var tags=(g.latih||g.tags||[]).slice(0,2).map(function(t){return '<span>'+t+'</span>';}).join('');
+    el.innerHTML=th+'<div class="body">'+(g.usia?'<span class="usia">Usia '+g.usia+'</span>':'')+'<h2>'+g.title+'</h2><p>'+g.desc+'</p><div class="tags">'+tags+'</div><span class="play">'+(live?'Main sekarang ▸':'Belum tersedia')+'</span></div>';
     grid.appendChild(el);
   });
   // Main lagi: 3 game terakhir yang dibuka di perangkat ini
@@ -197,6 +263,13 @@ a.card:hover .thumb img{transform:scale(1.06)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-id]');if(a)catat(a.dataset.id)});
   addEventListener('pageshow',function(e){if(e.persisted)gambarLagi()});
   gambarLagi();
+  // Bagian orang tua: tautan game, tombol kontrol, pasang ke layar utama
+  [].forEach.call(document.querySelectorAll('.gl'),function(p){p.innerHTML=p.dataset.g.split(' ').map(function(id){var g=(window.GAMES||[]).filter(function(x){return x.id===id})[0];return g?'<a data-id="'+id+'" href="'+g.url+'">'+g.title+'</a>':''}).join('')});
+  document.getElementById('bukaKontrol').onclick=function(){var b=document.getElementById('hpPar');if(b)b.click()};
+  var pas=null,bp=document.getElementById('btnPasang');
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();pas=e;bp.hidden=false;document.getElementById('caraPasang').textContent='Ruang Main terbuka seperti aplikasi, tanpa mengetik alamat lagi.'});
+  bp.onclick=function(){if(!pas)return;pas.prompt();pas.userChoice.then(function(){pas=null;bp.hidden=true})};
+  if(matchMedia('(display-mode: standalone)').matches)document.querySelector('.pasang').hidden=true,document.querySelector('.pasang').style.display='none';
   // Saringan jenis game
   var KAT=[['','✨ Semua'],['kendaraan','🚗 Kendaraan'],['belajar','📚 Belajar'],['kreatif','🎨 Kreatif'],['puzzle','🧩 Puzzle'],['alam','🐾 Hewan & Alam']],sar=document.getElementById('saring');
   KAT.forEach(function(k){

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1030">
+<title>Panduan orang tua — Ruang Main TumbuhTahu</title>
+<meta name="description" content="Panduan mendampingi anak bermain: saran usia tiap game, yang dilatih, ide kegiatan bersama, dan cara memasang batas waktu.">
+<link rel="canonical" href="https://main.tumbuhtahu.com/orangtua/">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/core/font/nunito.css?v=1">
+<link rel="stylesheet" href="/core/halaman.css?v=1">
+<script src="/core/config.js?v=2"></script>
+<script src="/core/halaman.js?v=1"></script>
+</head>
+<body>
+<nav class="atas"><a href="/">🏠 Beranda</a></nav>
+<main>
+<h1>Panduan untuk Ayah dan Bunda</h1>
+<p>Game di sini dibuat untuk dimainkan sebentar, lalu dilanjutkan dengan kegiatan nyata. Paling baik kalau Anda ikut duduk di samping anak.</p>
+
+<h2>Memasang batas waktu main</h2>
+<ol>
+  <li>Buka beranda, ketuk <b>Kontrol Orang Tua</b>, lalu jawab soalnya.</li>
+  <li>Pilih <b>Batas main per hari</b>, mulai dari 15 menit.</li>
+  <li>Saat waktunya habis, muncul layar istirahat. Hanya orang tua yang bisa menambah 15 menit.</li>
+</ol>
+<p>Sebagai patokan, <a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">WHO menyarankan</a> anak usia 2 sampai 4 tahun menatap layar sambil duduk paling lama 1 jam sehari, dan lebih sedikit lebih baik.</p>
+<p class="muted">Batas ini berlaku di perangkat tempat Anda memasangnya.</p>
+
+<h2>Yang bisa Anda atur</h2>
+<ul>
+  <li><b>Lihat aktivitas:</b> lama main tiap hari, game yang dimainkan, dan pencapaian anak.</li>
+  <li><b>Kunci dengan PIN:</b> ganti soal hitungan dengan PIN 4 angka buatan Anda.</li>
+  <li><b>Matikan pembelian</b> atau pasang batas belanja per bulan.</li>
+  <li><b>Musik dan suara:</b> bisa dimatikan dari menu di tiap game.</li>
+</ul>
+
+<h2>Tips mendampingi</h2>
+<ul>
+  <li>Minta anak bercerita: "Tadi kamu membuat apa?"</li>
+  <li>Biarkan ia mencoba sendiri dulu. Salah tidak mengurangi apa pun.</li>
+  <li>Beri tahu 5 menit sebelum selesai supaya anak siap berhenti.</li>
+  <li>Setelah main, pilih satu ide <b>Ajak bersama</b> di bawah.</li>
+</ul>
+
+<h2>Semua game</h2>
+<p class="muted">Usia adalah saran kami, bukan patokan baku. Anda yang paling mengenal anak Anda.</p>
+<div id="daftar"></div>
+</main>
+<footer class="kaki"><a href="/orangtua/">Panduan orang tua</a><a href="/privasi/">Kebijakan privasi</a><a href="/ketentuan/">Ketentuan</a><a href="/hapus-akun/">Hapus akun</a><a href="mailto:kontak@tumbuhtahu.com">kontak@tumbuhtahu.com</a></footer>
+<script src="/games.js?v=29"></script>
+<script>
+(function(){
+  var h='';
+  (window.GAMES||[]).forEach(function(g){
+    h+='<article class="g" id="'+g.id+'"><img src="/'+g.img+'" alt="" width="112" height="72" loading="lazy"><div><h3>'+g.title+' <span class="u">Usia '+g.usia+'</span></h3><p>'+g.desc+'</p><p><b>Yang dilatih:</b> '+g.latih.join(', ')+'</p><p><b>Ajak bersama:</b> '+g.ajak+'</p><p><a href="'+g.url+'">Main '+g.title+'</a></p></div></article>';
+  });
+  document.getElementById('daftar').innerHTML=h;
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+})();
+</script>
+</body>
+</html>

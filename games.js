@@ -1,11 +1,15 @@
 // Tambah game baru: cukup tambah satu entri di sini.
+// usia = saran usia, latih = yang dilatih, ajak = kegiatan nyata bersama orang tua (tampil di /orangtua/)
 // kat = kelompok di beranda (boleh lebih dari satu): kendaraan, belajar, kreatif, puzzle, alam
 window.GAMES = [
   {
     id: 'bianglala',
     kat: 'kreatif',
+    usia: '3+',
+    latih: ['Mengamati', 'Mengenal warna', 'Pagi, siang, malam'],
+    ajak: "Tanya anak: lampu warna apa yang paling ia suka? Lalu gambar bianglala bersama di kertas.",
     title: 'Bianglala 3D',
-    desc: 'Bianglala raksasa dengan 10 model, 22 gaya lampu, ganti waktu, dan bisa jalan-jalan lalu naik sebagai orang.',
+    desc: 'Bianglala raksasa dengan 10 model, 22 gaya lampu, ganti waktu, dan bisa jalan-jalan lalu ikut naik.',
     tags: ['3D', 'Santai', 'Musik'],
     img: 'bianglala.webp?v=3',
     url: '/bianglala-3d/',
@@ -14,6 +18,9 @@ window.GAMES = [
   {
     id: 'jelajah-roda',
     kat: 'kendaraan',
+    usia: '4+',
+    latih: ['Koordinasi mata dan tangan', 'Mengenal kendaraan', 'Menjelajah'],
+    ajak: "Saat naik kendaraan, main tebak: itu mobil, bus, atau truk?",
     title: 'Jelajah Roda',
     desc: 'Menyusuri bukit, lembah, dan sungai dengan mobil, bus, truk, polisi, atau pemadam. Warna dan aksesoris bisa diganti.',
     tags: ['3D', 'Berkendara'],
@@ -24,6 +31,9 @@ window.GAMES = [
   {
     id: 'labirin',
     kat: 'kendaraan puzzle',
+    usia: '5+',
+    latih: ['Memecahkan masalah', 'Mengingat arah', 'Kiri dan kanan'],
+    ajak: "Buat labirin dari bantal di rumah dan cari jalan keluarnya bersama.",
     title: 'Labirin Roda',
     desc: 'Labirin tampak atas: kemudikan kendaraan dari Jelajah Roda lewat lorong semak sampai ke bianglala. Ada petunjuk, level bertambah besar, dan catatan waktu.',
     tags: ['Puzzle', 'Berkendara', 'Santai'],
@@ -34,6 +44,9 @@ window.GAMES = [
   {
     id: 'rambu-lalu-lintas',
     kat: 'kendaraan belajar',
+    usia: '6+',
+    latih: ['Mengenal rambu Indonesia', 'Menunggu giliran', 'Aturan di jalan'],
+    ajak: "Di jalan, minta anak mencari rambu yang pernah ia lihat di game dan sebutkan artinya.",
     title: 'Rambu Jalan',
     desc: 'Free play lalu lintas Indonesia: rambu & lampu mengikat. Lampu merah, STOP, zebra cross, batas kecepatan, dilarang parkir. Melanggar = layar sirine polisi!',
     tags: ['Belajar', 'Rambu', 'Free play'],
@@ -44,6 +57,9 @@ window.GAMES = [
   {
     id: 'balok-ceria',
     kat: 'kreatif puzzle',
+    usia: '3+',
+    latih: ['Kreativitas', 'Bentuk dan ukuran', 'Membayangkan ruang'],
+    ajak: "Tiru bangunan di game memakai balok atau kardus bekas.",
     title: 'Balok Ceria',
     desc: 'Susun 18 bentuk balok warna-warni di papan 3D di tengah taman. Pilih balok, warna, dan ukuran papan dari satu menu, atau pasang 10 bangunan jadi seperti rumah, istana, dan roket.',
     tags: ['3D', 'Kreatif', 'Santai'],
@@ -54,6 +70,9 @@ window.GAMES = [
   {
     id: 'kebun-binatang',
     kat: 'kendaraan alam belajar',
+    usia: '3+',
+    latih: ['Nama dan suara hewan', 'Mengamati', 'Mengumpulkan'],
+    ajak: "Main tebak suara hewan bergantian.",
     title: 'Kebun Binatang Keliling',
     desc: 'Setir mobil safari keliling kebun binatang 3D. Dekati 22 hewan, dengar suara dan namanya, lalu kumpulkan di album.',
     tags: ['3D', 'Berkendara', 'Belajar'],
@@ -64,6 +83,9 @@ window.GAMES = [
   {
     id: 'beres-beres',
     kat: 'belajar',
+    usia: '3+',
+    latih: ['Kebiasaan merapikan', 'Mengelompokkan benda', 'Nama benda di rumah'],
+    ajak: "Pasang lagu, lalu rapikan mainan sungguhan sampai lagunya habis.",
     title: 'Ayo Beres-Beres!',
     desc: 'Rapikan 13 tempat 3D: kamar, dapur, kamar mandi, taman, garasi, kelas, sampai pantai. Ketuk benda yang berserakan lalu bawa ke tempatnya. Namanya dibacakan, ada bintang dan musik.',
     tags: ['3D', 'Belajar', 'Santai'],
@@ -74,6 +96,9 @@ window.GAMES = [
   {
     id: 'puzzle-gambar',
     kat: 'puzzle belajar',
+    usia: '3+',
+    latih: ['Bentuk dan pola', 'Ketekunan', 'Memecahkan masalah'],
+    ajak: "Gunting gambar bekas jadi 6 potong lalu susun kembali.",
     title: 'Puzzle Gambar',
     desc: 'Susun 9 potongan sampai gambarnya jadi: kucing, mobil, roket, bianglala, dan lainnya. Seret atau ketuk potongan, ada bantuan bayangan dan hadiah konfeti.',
     tags: ['Puzzle', 'Belajar', 'Santai'],
@@ -85,6 +110,9 @@ window.GAMES = [
   {
     id: 'rakit-baut',
     kat: 'kreatif puzzle',
+    usia: '5+',
+    latih: ['Sebab dan akibat', 'Merancang', 'Kreativitas'],
+    ajak: "Ajak anak melihat baut di sepeda atau meja. Apa gunanya?",
     title: 'Rakit Mur Baut',
     desc: 'Rakit papan berlubang warna-warni dengan mur dan baut: mobil, robot, rumah, atau apa saja. Tekan Coba untuk menguji. Yang belum dibaut jatuh, roda berputar, mobilnya jalan!',
     tags: ['3D', 'Kreatif', 'Belajar'],
@@ -96,6 +124,9 @@ window.GAMES = [
   {
     id: 'cuci-kendaraan',
     kat: 'kendaraan',
+    usia: '3+',
+    latih: ['Urutan langkah', 'Kebiasaan bersih', 'Mengenal kendaraan'],
+    ajak: "Cuci sepeda atau mainan bersama dengan urutan yang sama: basahi, sabun, bilas, lap.",
     title: 'Cuci Kendaraan',
     desc: 'Cuci kendaraan 3D yang bisa diputar keliling! Mobil, motor, bus, truk, sampai mobil pemadam datang kotor secara acak. Semprot, gosok sabun, bilas, keringkan, lalu ketuk bintang biar kinclong.',
     tags: ['3D', 'Kendaraan', 'Santai'],
@@ -107,6 +138,9 @@ window.GAMES = [
   {
     id: 'memasak',
     kat: 'kreatif',
+    usia: '4+',
+    latih: ['Urutan langkah', 'Mengenal bahan makanan', 'Mengikuti petunjuk'],
+    ajak: "Biarkan anak mencuci sayur atau mengaduk adonan. Pisau dan kompor tetap urusan orang dewasa.",
     title: 'Ayo Memasak!',
     desc: 'Dapur 3D sungguhan: potong wortel di talenan, nyalakan kompor gas, blender jus, panggang pizza di oven, lalu sajikan. Bahan dan resepnya berganti acak setiap kali memasak.',
     tags: ['3D', 'Memasak', 'Acak'],
@@ -118,6 +152,9 @@ window.GAMES = [
   {
     id: 'pasar-pagi',
     kat: 'belajar',
+    usia: '3+',
+    latih: ['Berhitung', 'Mencocokkan', 'Melayani dengan sabar'],
+    ajak: "Main jual-jualan dengan buah di meja. Hitung bersama satu per satu.",
     title: 'Pasar Pagi',
     desc: 'Jadi penjual di pasar 3D: gerobak datang membawa pesanan bergambar, ketuk bakul yang cocok sambil berhitung, lalu terima koinnya. Tiap 5 pesanan lapaknya berganti. Cocok untuk anak 3 sampai 5 tahun.',
     tags: ['3D', 'Belajar', 'Berhitung'],
@@ -129,6 +166,9 @@ window.GAMES = [
   {
     id: 'pemadam-cilik',
     kat: 'kendaraan belajar',
+    usia: '4+',
+    latih: ['Tolong-menolong', 'Koordinasi mata dan tangan', 'Mengikuti misi'],
+    ajak: "Bicarakan apa yang dilakukan kalau ada api: menjauh dan panggil orang dewasa. Nomor pemadam 113.",
     title: 'Pemadam Cilik',
     desc: 'Kemudikan truk pemadam 3D dari Pos Damkar ke Desa Sukamaju, kota, dan ladang jagung. Nyalakan sirene, semprot api, naikkan tangga untuk menolong kucing, lalu pulang ke pos.',
     tags: ['3D', 'Berkendara', 'Belajar'],
@@ -140,6 +180,9 @@ window.GAMES = [
   {
     id: 'kereta-hewan',
     kat: 'alam belajar kendaraan',
+    usia: '3+',
+    latih: ['Warna', 'Mencocokkan', 'Nama hewan'],
+    ajak: "Kelompokkan mainan atau kaus kaki menurut warnanya.",
     title: 'Kereta Hewan',
     desc: 'Stasiun kereta 3D: sambung gerbong warna-warni ke lokomotif uap, naikkan gajah, panda, zebra, dan teman-temannya ke gerbong yang warnanya sama, lalu tuut tuut, kereta keliling lewat jembatan dan terowongan. Isinya acak tiap main.',
     tags: ['3D', 'Warna', 'Hewan'],
@@ -151,6 +194,9 @@ window.GAMES = [
   {
     id: 'kolam-ikan',
     kat: 'alam belajar',
+    usia: '3+',
+    latih: ['Warna dan ukuran', 'Kesabaran', 'Mencocokkan'],
+    ajak: "Bandingkan benda di rumah: mana yang besar, mana yang kecil?",
     title: 'Kolam Ikan',
     desc: 'Kolam ikan 3D dari dermaga kayu: taburkan makanan, lalu pancing ikan sesuai warna dan ukurannya dengan joran bambu, masukkan ke toples, dan lepaskan lagi. Ikannya acak tiap main.',
     tags: ['3D', 'Warna', 'Ukuran'],
@@ -162,6 +208,9 @@ window.GAMES = [
   {
     id: 'kebun-kecil',
     kat: 'alam belajar',
+    usia: '3+',
+    latih: ['Berhitung', 'Cara tanaman tumbuh', 'Merawat'],
+    ajak: "Tanam kacang hijau di kapas dan amati setiap hari.",
     title: 'Kebun Kecil',
     desc: 'Berkebun di bedeng kayu 3D: tanam biji, siram dengan gembor, ketuk matahari supaya tumbuh, lalu panen wortel, tomat, jagung, atau labu dan hitung hasilnya. Sayur dan jumlahnya acak tiap main.',
     tags: ['3D', 'Berhitung', 'Berkebun'],
