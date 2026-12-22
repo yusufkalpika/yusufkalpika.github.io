@@ -74,3 +74,5 @@ h2{margin:0;font-size:18px;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #rm-akun{display:none!important} /* akun ada di tab Orang Tua dan Profilku */
 .hp-sub a{display:inline-flex;align-items:center;min-height:44px}
+.logo{display:block;height:84px;width:auto}
+@media(max-height:460px){.logo{height:66px}}
