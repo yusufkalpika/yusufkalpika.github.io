@@ -6,7 +6,7 @@
   "start_url": "/?source=twa",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "landscape",
   "background_color": "#1b2340",
   "theme_color": "#1b2340",
   "lang": "id",

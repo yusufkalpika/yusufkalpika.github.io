@@ -169,10 +169,5 @@ body.panel #side{transform:none;opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== Tampilan HP: tombol diperkecil, sama seperti game Ruang Main lain ===== */
-@media (orientation:landscape) and (max-height:500px){
-  body>:where(*:not(canvas):not(#c):not(#loading):not(script):not(style)){zoom:.62}
-}
-@media (orientation:portrait) and (max-width:520px){
-  body>:where(*:not(canvas):not(#c):not(#loading):not(script):not(style)){zoom:.8}
-  body>#topbar{zoom:.72}
-}
+
+

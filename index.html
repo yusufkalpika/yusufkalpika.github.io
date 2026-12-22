@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="/rm/rm-save.js?v=3" data-hub></script>
 <script src="/core/config.js?v=2"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ruang Main TumbuhTahu — Kumpulan Game 3D</title>
 <meta name="description" content="16 game 3D gratis untuk anak usia 3 tahun ke atas: berhitung, warna, hewan, rambu, memasak, dan puzzle. Tanpa iklan, tanpa obrolan, ada kontrol orang tua.">
 <link rel="canonical" href="https://main.tumbuhtahu.com/">
@@ -17,272 +17,52 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="/core/halaman.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#1b2340">
+<meta name="theme-color" content="#10163a">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b2350'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23ffd166'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/core/font/nunito.css?v=1">
-<style>
-:root{--bg:#0b1030;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--fg:#f2f5ff;--muted:#a9b4d6;--accent:#ffd166;--accent2:#38bdf8;--go:#3ddc97;
---font:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{font:400 16px/1.5 var(--font);color:var(--fg);background:
- radial-gradient(1000px 520px at 85% -10%,rgba(56,189,248,.22),transparent 60%),
- radial-gradient(800px 480px at 0% 10%,rgba(255,209,102,.14),transparent 55%),var(--bg);min-height:100vh}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding:44px 0 22px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.brand i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,209,102,.18);font-size:20px}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:16px 0 8px;font-weight:700}
-h1 em{font-style:normal;color:var(--accent)}
-header p{margin:0;max-width:560px;color:var(--muted);font-size:17px}
-.grid{display:grid;grid-template-columns:1fr;gap:18px;padding:18px 0 40px}
-@media (min-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;color:inherit;text-decoration:none;
- transition:transform .18s,border-color .18s,box-shadow .18s;background:linear-gradient(var(--card),var(--card)),rgba(11,16,48,.9)}
-a.card:hover{transform:translateY(-4px);border-color:rgba(255,209,102,.7);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-a.card:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
-.thumb{aspect-ratio:16/9;background:#141a47;position:relative;display:grid;place-items:center}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;z-index:0}
-.thumb .big{font-size:64px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
-.badge{position:absolute;top:12px;left:12px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(11,16,48,.8);border:1px solid var(--line)}
-.badge.live{color:var(--go);border-color:rgba(61,220,151,.5)}
-.badge.soon{color:var(--accent)}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h2{margin:0;font-size:20px;font-weight:700}
-.body p{margin:0;color:var(--muted);font-size:15px;flex:1 0 auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;max-height:6.6em;flex-grow:0}
-.body .tags{margin-top:auto}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tags span{font-size:12.5px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
-.play{margin-top:6px;align-self:flex-start;padding:9px 20px;border-radius:999px;font-weight:700;font-size:15px;background:linear-gradient(135deg,#3ddc97,#38bdf8);color:#06210f}
-.card.soon{opacity:.78}
-.card.soon .play{background:rgba(255,255,255,.1);color:var(--muted);font-weight:500}
-footer{padding:20px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-footer .owner{display:block;margin-top:6px}
-footer .owner b{color:var(--accent);font-weight:800}
-
-/* ===== Animasi ===== */
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
-.stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.2;
- animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--dl)}
-.glow{position:fixed;width:640px;height:640px;border-radius:50%;pointer-events:none;z-index:0;opacity:.35;animation:float 18s ease-in-out infinite;will-change:transform}
-.glow.g1{background:radial-gradient(closest-side,#38bdf8 62%,rgba(56,189,248,0));top:-240px;right:-200px}
-.glow.g2{background:radial-gradient(closest-side,#ffd166 62%,rgba(255,209,102,0));top:60px;left:-280px;opacity:.18;animation-duration:24s;animation-direction:reverse}
-.wrap{position:relative;z-index:1}
-body{overflow-x:hidden}
-.brand i{animation:bob 3s ease-in-out infinite}
-h1 em{background:linear-gradient(90deg,#ffd166,#ff9f68,#ffd166);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-header>*{animation:rise .6s ease-out both}
-header .brand{animation-delay:0s}header h1{animation-delay:.08s}header p{animation-delay:.16s}
-.card{animation:rise .6s ease-out both;animation-delay:calc(.2s + var(--i,0)*.08s)}
-.thumb{overflow:hidden}
-.thumb .badge,.thumb .big{z-index:1}
-a.card:hover .thumb img{transform:scale(1.06)}
-.play{position:relative;overflow:hidden}
-.play::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-150%) skewX(-20deg);animation:sweep 3.2s ease-in-out infinite;animation-delay:calc(1s + var(--i,0)*.4s)}
-.card.soon .play::after{display:none}
-.badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--go);margin-right:6px;vertical-align:1px;animation:pulse 1.8s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
-@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes shine{to{background-position:-200% 0}}
-@keyframes rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-@keyframes sweep{0%{transform:translateX(-150%) skewX(-20deg)}35%,100%{transform:translateX(325%) skewX(-20deg)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}50%{box-shadow:0 0 0 5px rgba(61,220,151,0)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* ===== Rasi bintang mainan ===== */
-.consts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
-.const{position:absolute;left:0;width:var(--w);animation:cdrift var(--t) linear infinite;animation-delay:var(--dl);will-change:transform}
-.const svg{display:block;width:100%;height:auto;overflow:visible}
-.const path{fill:none;stroke:rgba(190,220,255,.2);stroke-width:.6;stroke-linecap:round;stroke-linejoin:round;
- stroke-dasharray:1;stroke-dashoffset:1;animation:cdraw 16s ease-in-out infinite;animation-delay:var(--dl2)}
-.const circle{fill:rgba(255,255,255,.8);animation:twinkle var(--d,3s) ease-in-out infinite}
-@keyframes cdrift{from{transform:translateX(calc(-1 * var(--w) - 20px))}to{transform:translateX(calc(100vw + 20px))}}
-@keyframes cdraw{0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}35%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@media (prefers-reduced-motion:reduce){.consts{display:none}}
-/* ===== Main lagi dan saringan ===== */
-.lagi{margin:18px 0 0}.lagi[hidden]{display:none}
-.lagi h2{margin:0 0 10px;font-size:18px;font-weight:700}
-.lagi div{display:flex;gap:12px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:none}
-.lagi a{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-height:64px;padding:7px 18px 7px 7px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.08);color:inherit;text-decoration:none;font-weight:700}
-.lagi a:hover{border-color:rgba(255,209,102,.7)}
-.lagi img{width:84px;height:50px;object-fit:cover;border-radius:12px;display:block}
-.saring{display:flex;gap:10px;overflow-x:auto;margin:14px 0 0;padding:4px 3px;scrollbar-width:none}
-.lagi div::-webkit-scrollbar,.saring::-webkit-scrollbar{display:none}
-.saring button{flex:0 0 auto;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg);font:700 16px var(--font);cursor:pointer}
-.saring button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#2a1d00}
-.lagi a:focus-visible,.saring button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-.card[hidden]{display:none}
-/* ===== Untuk orang tua ===== */
-.keortu{display:inline-flex;align-items:center;min-height:44px;color:var(--accent2);font-weight:700}
-.ortu{padding:28px 0 36px;scroll-margin-top:12px}
-.ortu h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:44px 0 8px}
-.ortu h2:first-child{margin-top:0}
-.ortu h3{margin:0 0 4px;font-size:18px}.ortu p{margin:0;color:var(--muted)}
-.ortu .lead{max-width:640px;font-size:17px}
-.fakta{display:grid;gap:22px 32px;margin:22px 0}
-.belajar{display:grid;gap:14px;margin:18px 0 0}
-.belajar>div{padding:18px;border-radius:18px;background:rgba(11,16,48,.7);border:1px solid var(--line)}
-@media (min-width:640px){.fakta,.belajar{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.fakta{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.belajar .gl{margin-top:8px;display:flex;flex-wrap:wrap;gap:0 16px}
-.belajar .gl a,.tanya a{color:#7dd3fc}.belajar .gl a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.aksi{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.tepi{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--fg);font-weight:700;text-decoration:none}
-.pasang{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:44px;padding:20px;border-radius:22px;background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(255,209,102,.12));border:1px solid var(--line)}
-.pasang>div{flex:1 1 280px}.pasang h2{margin:0 0 4px;font-size:22px}.pasang [hidden]{display:none}
-.tanya{margin-top:10px}.tanya details{border-bottom:1px solid var(--line)}
-.tanya summary{min-height:56px;padding:15px 4px;font-weight:700;font-size:17px;cursor:pointer}
-.tanya details p{padding:0 4px 18px;max-width:720px}
-.tautan{display:flex;flex-wrap:wrap;gap:0 22px}.tautan a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg)}
-.usia{display:inline-block;font-size:13px;font-weight:700;color:var(--go)}
-.ortu a:focus-visible,.ortu button:focus-visible,.ortu summary:focus-visible,footer a:focus-visible,.keortu:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-/* ===== Panel profil ===== */
-.hub-panel{margin:6px 0 4px;padding:16px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(255,209,102,.1));animation:rise .6s ease-out both}
-.hub-panel:empty{display:none}
-.hp-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hp-ava{width:52px;height:52px;border-radius:16px;background:rgba(255,209,102,.2);display:grid;place-items:center;font-size:28px}
-.hp-who{flex:1;min-width:180px}.hp-who b{font-size:20px}.hp-age{margin-left:6px;padding:2px 10px;border-radius:999px;background:rgba(61,220,151,.18);color:var(--go);font-size:13px;font-weight:700}
-.hp-sub{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}.hp-sub a{color:var(--accent2)}.hp-adm{color:var(--accent);font-weight:700}
-.hp-btn{min-height:46px;padding:0 18px;border:0;border-radius:999px;font:700 15px var(--font);background:var(--accent);color:#2a1d00;cursor:pointer}
-.hp-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
-.hp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
-.hp-stats div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
-.hp-stats b{font-size:18px}.hp-stats span{color:var(--muted);font-size:12.5px}
-.hp-hint{margin-top:10px;color:var(--muted);font-size:13px}
-</style>
+<link rel="stylesheet" href="/core/beranda.css?v=1">
+<script src="/core/kualitas.js?v=1"></script>
 </head>
 <body>
-<div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
-<div class="stars" id="stars" aria-hidden="true"></div>
-<div class="consts" id="consts" aria-hidden="true"></div>
-<div class="wrap">
-  <header>
-    <div class="brand"><i>🎮</i> Ruang Main TumbuhTahu</div>
-    <h1>Pilih game, <em>langsung main</em></h1>
-    <p>16 game 3D untuk anak usia 3 tahun ke atas. Gratis dimainkan, tanpa iklan, dan orang tua bisa memasang batas waktu.</p>
-    <a class="keortu" href="#ortu">Info untuk Ayah dan Bunda</a>
-  </header>
-  <section class="hub-panel" id="hubPanel" aria-label="Profil dan ringkasan"></section>
-  <section class="lagi" id="lagi" aria-label="Main lagi" hidden></section>
-  <div class="saring" id="saring" role="group" aria-label="Pilih jenis game"></div>
-  <main class="grid" id="grid"></main>
-  <section class="ortu" id="ortu">
-    <h2>Untuk Ayah dan Bunda</h2>
-    <p class="lead">Anda yang memegang kendali: berapa lama anak main dan apa yang dimainkan<span class="toko">, juga boleh tidaknya membeli</span>.</p>
-    <div class="fakta">
-      <div><h3>Tidak ada iklan</h3><p>Tidak ada video sela, spanduk, atau tautan yang membawa anak ke tempat lain.</p></div>
-      <div><h3>Tidak ada orang asing</h3><p>Tidak ada obrolan, daftar teman, atau kiriman foto. Orang lain tidak bisa menghubungi anak dari sini.</p></div>
-      <div><h3>Ada batas waktu</h3><p>Pasang batas 15 sampai 120 menit sehari. Saat habis, anak diajak istirahat.</p></div>
-      <div class="toko"><h3>Belanja butuh orang tua</h3><p>Semua game gratis. Item tambahan sekali bayar, lewat soal atau PIN orang tua, dan bisa dimatikan.</p></div>
+<nav class="rel" aria-label="Menu utama"><a href="#main" data-tab="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.600a2.500 2.500 0 0 1-4.300 1.200L15 16H9l-1.900 1.800a2.500 2.500 0 0 1-4.300-1.200L2.100 13A5 5 0 0 1 7 7Z"/><path d="M8 10v3M6.500 11.500h3M16 11h.01M18 13h.01"/></svg><span>Main</span></a><a href="#profil" data-tab="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profilku</span></a><a href="#ortu" data-tab="ortu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><span>Orang Tua</span></a><a href="#atur" data-tab="atur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Pengaturan</span></a></nav>
+<div class="isi">
+  <section class="tab" id="t-main" aria-label="Main">
+    <div class="atas"><h1>Ruang Main</h1><a class="koin" href="#profil" aria-label="Koin"><span aria-hidden="true">🪙</span><b id="koinAtas">0</b></a></div>
+    <div class="saring" id="saring" role="group" aria-label="Pilih jenis game"></div>
+    <main class="grid" id="grid"></main>
+  </section>
+  <section class="tab" id="t-profil" aria-label="Profilku" hidden>
+    <h1>Profilku</h1>
+    <div class="hub-panel" id="hubPanel"></div>
+  </section>
+  <section class="tab" id="t-ortu" aria-label="Orang Tua" hidden>
+    <h1>Orang Tua</h1>
+    <div class="daftar">
+      <button type="button" class="baris" id="bukaKontrol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Kontrol Orang Tua</b><small>Batas waktu, aktivitas, dan PIN</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <a class="baris" href="/masuk/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b>Akun</b><small>Simpan progres anak</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="baris" href="/orangtua/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6Zm0 0v13.500"/></svg><span><b>Panduan</b><small>Saran usia dan ide kegiatan</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="baris" href="/bantuan/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 16.500h.01"/></svg><span><b>Bantuan</b><small>Pertanyaan yang sering muncul</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="baris" href="mailto:kontak@tumbuhtahu.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span><b>Hubungi kami</b><small>kontak@tumbuhtahu.com</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
-    <p class="aksi"><button type="button" class="hp-btn" id="bukaKontrol">Buka Kontrol Orang Tua</button><a class="tepi" href="/orangtua/">Panduan dan saran usia tiap game</a></p>
-
-    <h2>Anak belajar apa?</h2>
-    <div class="belajar">
-      <div><h3>Berhitung dan mencocokkan</h3><p>Satu per satu, dengan benda yang bisa disentuh.</p><p class="gl" data-g="pasar-pagi kebun-kecil kereta-hewan kolam-ikan"></p></div>
-      <div><h3>Kebiasaan baik</h3><p>Merapikan, membersihkan, dan mengikuti urutan.</p><p class="gl" data-g="beres-beres cuci-kendaraan memasak"></p></div>
-      <div><h3>Dunia di sekitar</h3><p>Hewan, kendaraan, dan rambu lalu lintas Indonesia.</p><p class="gl" data-g="kebun-binatang rambu-lalu-lintas pemadam-cilik jelajah-roda"></p></div>
-      <div><h3>Berpikir dan berkarya</h3><p>Mencoba, salah, lalu mencoba lagi.</p><p class="gl" data-g="balok-ceria rakit-baut puzzle-gambar labirin bianglala"></p></div>
-    </div>
-
-    <div class="pasang hanya-web">
-      <div><h2>Simpan di layar utama HP</h2><p id="caraPasang">Buka menu browser (⋮ atau tombol Bagikan), lalu pilih <b>Tambahkan ke layar utama</b>. Ruang Main terbuka seperti aplikasi.</p></div>
-      <button type="button" class="hp-btn" id="btnPasang" hidden>Pasang sekarang</button>
-    </div>
-
-    <h2>Yang sering ditanyakan</h2>
-    <div class="tanya">
-      <details><summary>Apakah benar gratis?</summary><p>Ya. Semua game bisa dimainkan tanpa membayar dan tanpa langganan. Sebagian kendaraan, model, dan hiasan terkunci. Item itu bisa dibuka dengan koin hasil bermain<span class="hanya-web">, atau dibeli orang tua sekali bayar</span>.</p></details>
-      <details><summary>Untuk usia berapa?</summary><p>Mulai usia 3 tahun. Beberapa game, seperti Rambu Jalan dan Labirin Roda, lebih pas untuk 5 tahun ke atas. Lihat <a href="/orangtua/">saran usia tiap game</a>.</p></details>
-      <details><summary>Harus membuat akun?</summary><p>Tidak. Tanpa akun, progres tersimpan di perangkat ini. Akun orang tua berguna supaya progres tidak hilang saat ganti HP.</p></details>
-      <details><summary>Data apa yang disimpan?</summary><p>Tanpa akun, data hanya ada di perangkat Anda. Dengan akun, kami menyimpan email orang tua, progres, dan profil anak bila Anda mengisinya. Rinciannya ada di <a href="/privasi/">Kebijakan Privasi</a>, dan semuanya bisa <a href="/hapus-akun/">dihapus kapan saja</a>.</p></details>
-      <details><summary>Bisa dimainkan tanpa internet?</summary><p>Game yang pernah dibuka biasanya tersimpan di perangkat dan tetap bisa dimainkan. Musik dan penyimpanan ke akun butuh internet.</p></details>
-      <details><summary>Game terasa lambat atau tidak terbuka</summary><p>Tutup aplikasi lain, lalu muat ulang halaman. Game 3D butuh browser terbaru, seperti Chrome atau Safari versi baru. Kalau masih bermasalah, kirim jenis HP dan nama gamenya ke <a href="mailto:kontak@tumbuhtahu.com">kontak@tumbuhtahu.com</a>.</p></details>
+    <div class="daftar kecil">
+      <a class="baris" href="/privasi/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M9 12h6M9 16h6"/></svg><span><b>Kebijakan privasi</b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="baris" href="/ketentuan/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M9 12h6M9 16h6"/></svg><span><b>Ketentuan</b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="baris" href="/hapus-akun/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span><b>Hapus akun dan data</b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
   </section>
-  <footer><nav class="tautan" aria-label="Tautan"><a href="/orangtua/">Panduan orang tua</a><a href="/privasi/">Kebijakan privasi</a><a href="/ketentuan/">Ketentuan</a><a href="/hapus-akun/">Hapus akun</a><a href="mailto:kontak@tumbuhtahu.com">Hubungi kami</a></nav><span class="owner">Pemilik &amp; pembuat: <b>Dresthia Yusuf Kalpika Wiratama</b></span></footer>
+  <section class="tab" id="t-atur" aria-label="Pengaturan" hidden>
+    <h1>Pengaturan</h1>
+    <div class="kartu"><h2>Kualitas gambar</h2><div class="pilih" id="kual" role="group" aria-label="Kualitas gambar"></div></div>
+    <div class="kartu geser"><h2 id="lm">Musik</h2><button type="button" id="musik" class="saklar" role="switch" aria-labelledby="lm"></button></div>
+    <div class="kartu geser hanya-web pasang"><div><h2>Pasang di layar utama</h2><p id="caraPasang">Menu browser, lalu <b>Tambahkan ke layar utama</b></p></div><button type="button" class="hp-btn" id="btnPasang" hidden>Pasang</button></div>
+    <p class="tentang">Ruang Main TumbuhTahu<br>Dibuat oleh Dresthia Yusuf Kalpika Wiratama</p>
+  </section>
 </div>
 <script src="games.js?v=30"></script>
-<script src="/core/tumbuhtahu-core.js?v=1.5.1"></script>
-<script src="/core/hub-panel.js?v=2"></script>
-<script>
-(function(){
-  var st=document.getElementById('stars'),n=window.innerWidth<600?28:50,h='';
-  for(var k=0;k<n;k++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;--s:'+(1+Math.random()*2).toFixed(1)+'px;--d:'+(2+Math.random()*4).toFixed(1)+'s;--dl:-'+(Math.random()*6).toFixed(1)+'s"></i>';}
-  st.innerHTML=h;
-  // Rasi bintang berbentuk mainan, bergerak pelan melintasi langit
-  var TOYS=[
-    {n:'mobil',l:[[[8,48],[8,36],[26,33],[36,20],[62,20],[74,33],[92,36],[92,48],[8,48]],[[38,22],[38,33]],[[60,22],[60,33]],[[19,52],[25,46],[31,52],[25,58],[19,52]],[[69,52],[75,46],[81,52],[75,58],[69,52]]]},
-    {n:'kuda goyang',l:[[[24,32],[60,32],[66,14],[72,6],[76,12],[90,20],[86,26],[74,24],[68,44],[30,44],[24,32]],[[24,32],[14,38],[18,46]],[[32,44],[28,56]],[[66,44],[70,56]],[[12,54],[30,60],[50,62],[70,60],[88,54]]]},
-    {n:'roket',l:[[[50,4],[60,22],[60,50],[40,50],[40,22],[50,4]],[[40,38],[30,56],[40,50]],[[60,38],[70,56],[60,50]],[[44,50],[50,64],[56,50]],[[47,26],[53,26],[53,32],[47,32],[47,26]]]},
-    {n:'layang-layang',l:[[[50,4],[68,26],[50,50],[32,26],[50,4]],[[50,4],[50,50]],[[32,26],[68,26]],[[50,50],[44,58],[54,63],[46,70]]]},
-    {n:'perahu',l:[[[10,44],[90,44],[78,56],[22,56],[10,44]],[[50,44],[50,6]],[[52,8],[78,40],[52,40]],[[48,12],[26,40],[48,40]]]},
-    {n:'kereta',l:[[[8,46],[8,30],[22,30],[22,16],[40,16],[40,30],[64,30],[64,46],[8,46]],[[48,30],[48,20],[56,20],[56,30]],[[64,40],[72,40]],[[72,46],[72,32],[94,32],[94,46],[72,46]],[[16,52],[16,52]],[[34,52],[34,52]],[[54,52],[54,52]],[[82,52],[82,52]]]}
-  ];
-  var cs=document.getElementById('consts'),small=window.innerWidth<600,html='',N=TOYS.length;
-  TOYS.forEach(function(t,i){
-    var seen={},dots='',paths='';
-    t.l.forEach(function(line){
-      if(line.length>1&&(line[0][0]!==line[1][0]||line[0][1]!==line[1][1]))
-        paths+='<path pathLength="1" d="M'+line.map(function(p){return p[0]+' '+p[1];}).join(' L')+'"/>';
-      line.forEach(function(p){var k=p[0]+','+p[1];if(!seen[k]){seen[k]=1;
-        dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(0.8+Math.random()*0.6).toFixed(1)+'" style="--d:'+(2+Math.random()*3).toFixed(1)+'s;animation-delay:-'+(Math.random()*4).toFixed(1)+'s"/>';}});
-    });
-    var w=small?110+Math.random()*30:160+Math.random()*70, dur=small?70+Math.random()*30:95+Math.random()*40;
-    var top=4+((i*37)%80)+Math.random()*6;
-    html+='<div class="const" title="'+t.n+'" style="top:'+top.toFixed(1)+'%;--w:'+w.toFixed(0)+'px;--t:'+dur.toFixed(0)+'s;--dl:-'+(dur*i/N).toFixed(0)+'s;--dl2:-'+(i*2.7).toFixed(1)+'s">'+
-      '<svg viewBox="0 0 100 72">'+paths+dots+'</svg></div>';
-  });
-  cs.innerHTML=html;
-  var grid=document.getElementById('grid');
-  (window.GAMES||[]).forEach(function(g,i){
-    var live=g.status==='live'&&g.url;
-    var el=document.createElement(live?'a':'div');
-    el.className='card'+(live?'':' soon');
-    el.style.setProperty('--i',i);el.dataset.id=g.id;el.dataset.kat=g.kat||'';
-    if(live){el.href=g.url;}
-    var th=g.img?'<div class="thumb"><img src="'+g.img+'" alt="" width="640" height="360"'+(i<3?' fetchpriority="high"':' loading="lazy"')+' decoding="async">':'<div class="thumb"><span class="big">'+(g.emoji||'🎮')+'</span>';
-    th+='<span class="badge '+(live?'live':'soon')+'">'+(live?'Bisa dimainkan':'Segera hadir')+'</span></div>';
-    var tags=(g.latih||g.tags||[]).slice(0,2).map(function(t){return '<span>'+t+'</span>';}).join('');
-    el.innerHTML=th+'<div class="body">'+(g.usia?'<span class="usia">Usia '+g.usia+'</span>':'')+'<h2>'+g.title+'</h2><p>'+g.desc+'</p><div class="tags">'+tags+'</div><span class="play">'+(live?'Main sekarang ▸':'Belum tersedia')+'</span></div>';
-    grid.appendChild(el);
-  });
-  // Main lagi: 3 game terakhir yang dibuka di perangkat ini
-  var KL='rm-terakhir',lagi=document.getElementById('lagi');
-  function baca(){try{var v=JSON.parse(localStorage.getItem(KL));return Array.isArray(v)?v:[]}catch(e){return []}}
-  function catat(id){try{localStorage.setItem(KL,JSON.stringify([id].concat(baca().filter(function(x){return x!==id})).slice(0,3)))}catch(e){}}
-  function gambarLagi(){
-    var l=baca().map(function(id){return (window.GAMES||[]).filter(function(g){return g.id===id&&g.status==='live'&&g.url})[0]}).filter(Boolean);
-    lagi.hidden=!l.length;
-    lagi.innerHTML=l.length?'<h2>Main lagi</h2><div>'+l.map(function(g){return '<a href="'+g.url+'" data-id="'+g.id+'"><img src="'+g.img+'" alt="" width="84" height="50">'+g.title+'</a>'}).join('')+'</div>':'';
-  }
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-id]');if(a)catat(a.dataset.id)});
-  addEventListener('pageshow',function(e){if(e.persisted)gambarLagi()});
-  gambarLagi();
-  // Bagian orang tua: tautan game, tombol kontrol, pasang ke layar utama
-  [].forEach.call(document.querySelectorAll('.gl'),function(p){p.innerHTML=p.dataset.g.split(' ').map(function(id){var g=(window.GAMES||[]).filter(function(x){return x.id===id})[0];return g?'<a data-id="'+id+'" href="'+g.url+'">'+g.title+'</a>':''}).join('')});
-  document.getElementById('bukaKontrol').onclick=function(){var b=document.getElementById('hpPar');if(b)b.click()};
-  var pas=null,bp=document.getElementById('btnPasang');
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();pas=e;bp.hidden=false;document.getElementById('caraPasang').textContent='Ruang Main terbuka seperti aplikasi, tanpa mengetik alamat lagi.'});
-  bp.onclick=function(){if(!pas)return;pas.prompt();pas.userChoice.then(function(){pas=null;bp.hidden=true})};
-  if(matchMedia('(display-mode: standalone)').matches)document.querySelector('.pasang').hidden=true,document.querySelector('.pasang').style.display='none';
-  // Saringan jenis game
-  var KAT=[['','✨ Semua'],['kendaraan','🚗 Kendaraan'],['belajar','📚 Belajar'],['kreatif','🎨 Kreatif'],['puzzle','🧩 Puzzle'],['alam','🐾 Hewan & Alam']],sar=document.getElementById('saring');
-  KAT.forEach(function(k){
-    var b=document.createElement('button');b.type='button';b.textContent=k[1];b.setAttribute('aria-pressed',String(!k[0]));
-    b.onclick=function(){
-      [].forEach.call(sar.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
-      [].forEach.call(grid.children,function(c){c.hidden=!!k[0]&&(' '+c.dataset.kat+' ').indexOf(' '+k[0]+' ')<0});
-      b.scrollIntoView({block:'nearest',inline:'center'});
-    };
-    sar.appendChild(b);
-  });
-})();
-</script>
+<script src="/core/tumbuhtahu-core.js?v=1.5.2"></script>
+<script src="/core/hub-panel.js?v=3"></script>
+<script src="/core/beranda.js?v=1"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>

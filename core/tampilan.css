@@ -1,0 +1,131 @@
+/* ATURAN TAMPILAN RUANG MAIN. Berlaku untuk semua game, dimuat paling akhir.
+   Ubah angka di :root, semua game ikut berubah.
+   Tombol atas 44px, tombol aksi 56px, jarak 8px, panel kiri 300px, huruf minimal 12px. */
+:root{--tt-chip:44px;--tt-aksi:56px;--tt-ikon:22px;--tt-jarak:8px;--tt-tepi:12px;--tt-panel:300px;
+  --tt-latar:rgba(14,22,40,.9);--tt-garis:rgba(255,255,255,.16);--tt-kuning:#ffd166;--tt-hijau:#3ddc97;
+  --tt-kiri:max(var(--tt-tepi),env(safe-area-inset-left));--tt-kanan:max(var(--tt-tepi),env(safe-area-inset-right));
+  --tt-atas:max(10px,env(safe-area-inset-top));--tt-bawah:max(10px,env(safe-area-inset-bottom))}
+html body{font-family:Nunito,ui-rounded,system-ui,sans-serif}
+/* blur di atas kanvas 3D berat di HP */
+@media (pointer:coarse){html body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* ---- Bar atas: selalu kiri atas, urutan sama ---- */
+html body #topbar{position:fixed;top:var(--tt-atas);left:var(--tt-kiri);right:auto;bottom:auto;z-index:12;display:flex;flex-wrap:nowrap;gap:var(--tt-jarak);margin:0;transform:none;transition:none;zoom:1}
+html body #topbar>*{width:auto!important;position:relative!important;inset:auto!important;margin:0;flex:none;zoom:1}
+html body #topbar .chip,html body #btnPlaces,html body #btnPics{display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:var(--tt-chip);height:var(--tt-chip);padding:0 10px;border:1px solid var(--tt-garis);border-radius:999px;background:var(--tt-latar);color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif;text-decoration:none;box-shadow:none}
+html body #topbar .chip[hidden]{display:none}
+html body #topbar .chip.on{background:rgba(255,80,80,.75);border-color:#ff9a9a}
+html body #topbar .chip b{font-size:15px;font-weight:800}
+html body #topbar .chip .lbl{font:800 15px/1 Nunito,system-ui,sans-serif}
+html body #topbar #btnPlaces,html body #topbar #btnPics{padding:0 12px 0 5px}
+#btnPlaces b,#btnPics b{font-size:14px!important}#btnPlaces small,#btnPics small{font-size:12px!important}
+#btnPlaces #pbEmoji{font-size:22px!important;width:34px!important;height:34px!important;display:grid!important;place-items:center}
+#btnPics #pbThumb{width:34px!important;height:34px!important}
+/* ikon seragam: gambar garis putih, bukan emoji yang berbeda tiap HP */
+html body [data-ik],html body #topbar [data-ik],html body #touchUI .tl>button[data-ik],html body #touchUI .tr>button[data-ik],html body #touchUI>button[data-ik]{font-size:0!important}[data-ik] .e{font-size:0!important}
+html body #touchUI [data-ik]::before{width:27px;height:27px}
+[data-ik]::before{content:"";flex:none;width:var(--tt-ikon);height:var(--tt-ikon);background:currentColor;-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat}
+[data-ik]{display:flex;align-items:center;justify-content:center;gap:6px}
+[data-ik][hidden]{display:none!important}
+
+/* ---- Penghitung kanan atas ---- */
+html body #counter{position:fixed;top:var(--tt-atas);right:var(--tt-kanan);left:auto;display:block;height:var(--tt-chip);padding:0 14px;border-radius:999px;white-space:nowrap;font:800 15px/42px Nunito,system-ui,sans-serif;background:var(--tt-latar);zoom:1}
+html body #counter b{font-size:16px}html body #counter small{font-size:13px}
+
+/* ---- Panel: selalu di kiri ---- */
+html body #side,html body #panel{top:var(--tt-atas);bottom:var(--tt-bawah);left:var(--tt-kiri);right:auto;width:min(var(--tt-panel),calc(100vw - 24px));max-width:none;max-height:none;height:auto;z-index:20;zoom:1;background:rgba(14,22,40,.97);border-radius:20px;font-size:14px}
+html body #panel.closed,html body #side.closed,html body.touch #panel.closed{transform:translateX(-120%)}
+html body .phead h1,html body .phead h2{font:800 18px/1.2 Nunito,system-ui,sans-serif}
+html body .phead h1 small{font-size:13px}
+html body #side .x,html body #panel .x,html body .phead .x,html body .px,html body #album .x{width:40px;height:40px;font-size:16px;padding:0;border-radius:50%;flex:none}
+html body #side section h2,html body #panel section h2{font:800 15px/1.2 Nunito,system-ui,sans-serif}
+html body #side h3,html body #panel h3,html body #side .cap,html body #panel .cap{font-size:13px}
+html body #side .note,html body #panel .note{font-size:13px;line-height:1.45}
+html body #side .tile,html body #panel .tile,html body #side .vt,html body #side .pb{min-height:60px;font-size:12px;line-height:1.15}
+html body #panel .tile .e,html body #side .vt .e,html body #side .pb .e{font-size:24px}
+html body #side .wide,html body #panel .wide{min-height:44px;font-size:14px;font-weight:700}
+
+html body.panel #dock,html body.panel #side~#tray:has(#btnBuild),html body.panel #tray:has(#btnBuild){left:calc((100vw + var(--tt-panel) + 12px)/2)}
+
+/* ---- Tombol aksi dan joystick: sama di semua game mobil ---- */
+html body #touchUI{left:0;right:0;bottom:0;padding:0 var(--tt-kanan) var(--tt-bawah) var(--tt-kiri);align-items:flex-end;zoom:1}
+html body #touchUI .tl,html body #touchUI .tr{zoom:1;gap:10px;flex-direction:row;flex-wrap:nowrap;align-items:flex-end}
+html body #touchUI .tl>button,html body #touchUI .tr>button,html body #touchUI>button:not(.gearBtn){box-sizing:border-box;width:var(--tt-aksi)!important;height:var(--tt-aksi)!important;min-width:0;padding:0;border-radius:50%;font-size:24px!important;background:rgba(14,22,40,.72);border:2px solid rgba(255,255,255,.4)}
+html body #touchUI button.down{background:rgba(255,209,102,.6)!important}
+html body #touchUI #tSiren,html body #touchUI #tHb,html body #touchUI #tBrake{background:rgba(214,60,60,.72)}
+html body #joy{width:150px!important;height:150px!important}
+html body #joyBase{width:124px!important;height:124px!important}
+html body #joyKnob{width:52px!important;height:52px!important;margin:-26px 0 0 -26px!important}
+html body #touchUI .gearBtn,html body .gearBtn{width:36px!important;height:36px!important;margin:-18px 0 0 -18px!important;font:800 15px/1 Nunito,system-ui,sans-serif!important}
+html body #featBar,html body.touch #featBar{top:auto;bottom:var(--tt-bawah);right:calc(var(--tt-kanan) + 205px);flex-direction:row;gap:10px;zoom:1}
+html body #featBar .feat{width:var(--tt-aksi);height:var(--tt-aksi);font-size:24px;border-radius:50%}
+
+/* ---- Penunjuk kecepatan, waktu, peta, kartu ---- */
+html body #hud,html body.touch #hud{position:fixed;top:var(--tt-atas);right:var(--tt-kanan);left:auto;bottom:auto;transform:none;zoom:1;text-align:right;align-items:flex-end}
+html body .spd b,html body.touch .spd b{font-size:36px}html body .spd{justify-content:flex-end}
+html body #hud .sub{font-size:14px}
+html body #mapbox{top:calc(var(--tt-atas) + 54px);right:var(--tt-kanan);width:168px;height:168px;zoom:1}
+html body #mapbox~#hud{top:calc(var(--tt-atas) + 54px);left:auto;transform:none;right:calc(var(--tt-kanan) + 180px)}
+html body #card{top:calc(var(--tt-atas) + 54px)}
+html body #obj:empty,html body #dots:empty{display:none}#stage~#dots{display:none}
+
+/* Pemadam: petunjuk di kiri, misi di kanan, satu baris di bawah bar atas */
+html body #pdHud{top:calc(var(--tt-atas) + 54px);right:var(--tt-kanan);left:auto;transform:none;align-items:flex-end;max-width:52vw;zoom:1}
+html body #pdTipBtn{position:fixed;bottom:auto;top:calc(var(--tt-atas) + 52px);left:var(--tt-kiri);right:auto;transform:none;zoom:1;margin:0;width:auto;max-width:48vw;text-align:left}
+html body #stage~#tip{top:var(--tt-atas);right:var(--tt-kanan);height:var(--tt-chip);max-width:240px}
+
+/* ---- Alat langkah di kanan ---- */
+html body #steps .step b{font-size:13px}
+
+/* ---- Kotak tengah (mulai, selesai) ---- */
+html body #start .box,html body #done .box,html body .ov .box{border-radius:24px}
+html body #start h1,html body #done h2{font-size:26px}
+html body #start p,html body #done p{font-size:15px;line-height:1.5}
+html body .go:not(.wide):not(.hero *):not(#ghostBar *):not(#side *):not(#panel *){min-height:52px}
+
+/* ---- HP miring ---- */
+@media (orientation:landscape) and (max-height:500px){
+  html body #start .big,html body #done .big{font-size:38px;line-height:1.15}
+  html body #start h1,html body #done h2{font-size:23px;margin:4px 0}
+  html body #start p,html body #done p{font-size:14px;margin-bottom:10px}
+  html body #start .keys,html body #ttIntro .tk,html body #keys{display:none}
+  html body .phead{padding:10px 12px 6px}
+  html body #toast{font-size:15px;zoom:1}
+  html body #mapbox{width:112px;height:112px}
+  html body #mapbox~#hud{padding:7px 12px;border-radius:14px;background:rgba(14,22,40,.72);gap:3px}html body #mapbox~#hud span{font-size:20px}html body #mapbox~#hud em{font-size:14px}
+  html body #spd{top:auto;right:auto;left:50%;bottom:var(--tt-bawah);transform:translateX(-50%);zoom:1}
+  html body #mapbox~#hud{top:calc(var(--tt-atas) + 54px);right:calc(var(--tt-kanan) + 124px)}
+  html body #card{width:min(400px,calc(100vw - 400px))}html body #card .ce{font-size:44px}html body #card b{font-size:20px}html body #card p{font-size:14px}
+  html body #steps .step .ring{width:44px;height:44px}html body #steps .step .ring i{width:36px;height:36px;font-size:20px}
+}
+/* petunjuk keyboard tidak berguna di layar sentuh */
+@media (pointer:coarse){html body .kb,html body .keys,html body #keys,html body #ttIntro .tk{display:none!important}}
+
+/* ---- Laci Pengaturan (sama di semua game) ---- */
+#ttLaci{position:fixed;inset:0;z-index:9500;font:400 15px/1.45 Nunito,system-ui,sans-serif;color:#f2f5ff}
+#ttLaci[hidden]{display:none}
+#ttLaci .tutup{position:absolute;inset:0;border:0;border-radius:0;background:rgba(6,10,22,.45);width:100%;height:100%;padding:0}
+#ttLaci .isi{position:absolute;top:var(--tt-atas);bottom:var(--tt-bawah);left:var(--tt-kiri);width:min(320px,calc(100vw - 24px));display:flex;flex-direction:column;background:#0e1628;border:1px solid var(--tt-garis);border-radius:20px;overflow:hidden}
+#ttLaci header{display:flex;align-items:center;gap:10px;padding:10px 10px 6px 16px}
+#ttLaci h2{flex:1;margin:0;font:800 18px/1.2 Nunito,system-ui,sans-serif;color:#fff}
+#ttLaci h3{margin:14px 0 8px;font:800 15px/1.2 Nunito,system-ui,sans-serif;color:#fff}
+#ttLaci .gulir{overflow-y:auto;padding:0 16px 16px;touch-action:pan-y;overscroll-behavior:contain}
+#ttLaci .x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;padding:0}
+.ttPil{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ttPil button{display:block;min-height:60px;padding:9px 12px;text-align:left;border:2px solid var(--tt-garis,rgba(255,255,255,.16));border-radius:14px;background:rgba(255,255,255,.06);color:#f2f5ff;font:800 15px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}
+.ttPil button small{display:block;margin-top:3px;font:400 13px/1.25 Nunito,system-ui,sans-serif;color:#b9c6de}
+.ttPil button[aria-pressed=true]{border-color:#ffd166;background:rgba(255,209,102,.16)}
+#ttLaci .baris{display:flex;align-items:center;gap:12px;min-height:48px;width:100%;margin-top:10px;padding:0 14px;border:1px solid var(--tt-garis);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+
+/* ---- Tutup panel dengan mengetuk game ---- */
+#ttLuar{position:fixed;inset:0;z-index:19;background:transparent}#ttLuar[hidden]{display:none}
+
+/* ---- Ajakan memutar HP ---- */
+#ttPutar{position:fixed;inset:0;z-index:9600;display:grid;place-items:center;padding:24px;background:#0b1030;color:#f2f5ff;text-align:center;font:400 17px/1.5 Nunito,system-ui,sans-serif}
+#ttPutar[hidden]{display:none}
+#ttPutar svg{width:120px;height:120px;color:#ffd166}
+#ttPutar h2{margin:12px 0 6px;font:800 26px/1.2 Nunito,system-ui,sans-serif}
+#ttPutar p{margin:0 0 20px;color:#b9c6de}
+#ttPutar button{display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:999px;font:800 17px/1 Nunito,system-ui,sans-serif;cursor:pointer;background:#3ddc97;color:#06210f}
+#ttPutar button.tipis{background:transparent;color:#b9c6de;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:no-preference){#ttPutar svg .hp{transform-origin:60px 60px;animation:ttputar 2.4s ease-in-out infinite}@keyframes ttputar{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}}
