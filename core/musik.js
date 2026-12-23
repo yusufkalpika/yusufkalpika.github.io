@@ -1,4 +1,4 @@
-/* Musik latar Ruang Main TumbuhTahu: jingle dan lagu instrumen TumbuhTahu, mulai acak lalu bergantian, tanpa iklan.
+/* Musik latar Tumbuh Tahu Main: jingle dan lagu instrumen TumbuhTahu, mulai acak lalu bergantian, tanpa iklan.
    Lagu 2-5 dibuat di Suno paket Free (non-komersial): ganti sebelum pembayaran dibuka ke publik.
    Antarmukanya sengaja meniru pemutar lama (YT.Player) agar kode tiap game tidak perlu diubah.
    Pilihan "jeda musik" dan volume diingat untuk semua game yang punya panel musik (#musicState). */

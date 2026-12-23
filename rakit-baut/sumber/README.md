@@ -1,6 +1,6 @@
 # Rakit Mur Baut — sumber
 
-Game merakit papan berlubang dengan mur dan baut. Bagian dari [Ruang Main](https://yusufkalpika.github.io/).
+Game merakit papan berlubang dengan mur dan baut. Bagian dari [Tumbuh Tahu Main](https://yusufkalpika.github.io/).
 
 - `core.js`: bentuk papan, cara pasang papan dan baut, tabrakan, turun ke alas, dan uji gerak.
 - `main.js`: tampilan 3D (Three.js), tombol, suara.
