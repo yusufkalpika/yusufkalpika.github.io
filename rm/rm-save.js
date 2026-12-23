@@ -27,6 +27,7 @@
   // Awalan kunci localStorage yang sudah dipakai game yang ada (id = id di games.js).
   // Game lain cukup memakai kunci "<id-game>:..." atau ditambahkan di sini.
   var PREFIX = {
+    'robot-coding': [], 'jaga-siber': [], 'bengkel-robot': [], 'ajari-ai': [],
     'puzzle-gambar': ['pz-'],
     'beres-beres': ['rr-'],
     'kebun-binatang': ['kbk-'],

@@ -30,7 +30,7 @@
   });
   function akhir() { try { var v = JSON.parse(baca('rm-terakhir')); return Array.isArray(v) ? v.filter(function (id) { return kartu[id]; }) : []; } catch (e) { return []; } }
   // Jenis game
-  var KAT = [['', 'Semua'], ['*', 'Terakhir'], ['kendaraan', 'Kendaraan'], ['belajar', 'Belajar'], ['kreatif', 'Kreatif'], ['puzzle', 'Puzzle'], ['alam', 'Hewan & Alam']], pilih = '', tb = {};
+  var KAT = [['', 'Semua'], ['*', 'Terakhir'], ['teknologi', 'Coding & AI'], ['kendaraan', 'Kendaraan'], ['belajar', 'Belajar'], ['kreatif', 'Kreatif'], ['puzzle', 'Puzzle'], ['alam', 'Hewan & Alam']], pilih = '', tb = {};
   function saring() {
     var l = akhir(); tb['*'].hidden = !l.length; if (pilih === '*' && !l.length) pilih = '';
     KAT.forEach(function (k) { tb[k[0]].setAttribute('aria-pressed', String(k[0] === pilih)); });

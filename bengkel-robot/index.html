@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script src="/rm/rm-save.js?v=4" data-game="bengkel-robot"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Bengkel Robot — Game Anak</title>
+<meta name="description" content="Game robotik 3D untuk anak: pilih kaki, tangan, dan sensor yang cocok, lalu uji robot buatanmu di 15 misi.">
+<link rel="canonical" href="https://main.tumbuhtahu.com/bengkel-robot/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:title" content="Bengkel Robot — Game Anak">
+<meta property="og:description" content="Game robotik 3D untuk anak: pilih kaki, tangan, dan sensor yang cocok, lalu uji robot buatanmu di 15 misi.">
+<meta property="og:image" content="https://main.tumbuhtahu.com/icons/bagikan.png?v=3">
+<link rel="icon" href="/icons/icon-192.png?v=2">
+<link rel="stylesheet" href="/core/font/nunito.css?v=1">
+<link rel="stylesheet" href="/core/lab.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="/core/tampilan.css?v=4">
+<script src="/core/kualitas.js?v=2"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">Memuat bengkel…</div>
+<div id="confetti"></div>
+<div id="topbar">
+  <a class="chip" href="/" title="Kembali ke daftar game" aria-label="Kembali ke daftar game">🏠</a>
+  <button id="btnPanel" class="chip menu" type="button" title="Menu" aria-label="Menu">🎛️ <span class="lbl">Menu</span></button>
+  <button id="btnRobot" class="chip" type="button" title="Ganti robot" aria-label="Ganti robot">🤖</button>
+  <button id="btnMute" class="chip" type="button" title="Suara" aria-label="Suara"><span class="e">🔊</span></button>
+</div>
+<div id="counter" title="Bintang">⭐ <b id="cntDone">0</b>/<span id="cntAll">0</span></div>
+<aside id="side">
+  <header class="phead"><h1>Bengkel Robot</h1><button id="closePanel" class="x" type="button" title="Tutup" aria-label="Tutup">✕</button></header>
+  <div class="panes">
+    <section><h2>Pilih level</h2><div id="pickGrid"></div><button id="btnUlang" class="wide" type="button">Ulangi level ini</button></section>
+    <section><h2>Musik <span id="musicState"></span></h2><button id="btnMusic" class="wide" type="button" disabled>🎵 Putar musik</button><label class="slider">Pelan<input type="range" id="vol" min="0" max="100" step="1" value="45" aria-label="Volume musik">Keras</label><div id="musicBox"><div id="ytplayer"></div></div><p id="musicNote">Musik TumbuhTahu, tanpa iklan.</p></section>
+    <section><h2>Suara petunjuk</h2><label class="tog"><input type="checkbox" id="optSpeak" checked> Bacakan petunjuk</label></section>
+    <section class="help"><h2>Cara main</h2><ul><li>Baca misinya, lalu lihat medannya.</li><li>Pilih <b>Kaki</b> untuk medan, <b>Tangan</b> untuk tugas, dan <b>Sensor</b> supaya robot bisa merasakan.</li><li>Tekan <b>Uji Robot</b>. Kalau gagal, Bito memberi tahu sebabnya.</li><li>Berhasil sekali coba dapat tiga bintang.</li><li class="kb">Keyboard: G menu, M suara, Enter untuk menguji robot.</li></ul><p class="note">Bintang tersimpan otomatis di perangkat ini, dan di akun kalau orang tua masuk.</p></section>
+  </div>
+</aside>
+<div id="tip" role="status" aria-live="polite"><span id="tipEmoji"></span><span id="tipText"></span></div>
+<div id="toast"></div>
+<div id="kerja"></div>
+<div id="done" class="ov" hidden><div class="box"><div id="doneBig"></div><h2 id="doneTitle"></h2><p id="doneText"></p><div class="btns"><button id="doneNext" class="go" type="button">Level berikutnya</button><button id="doneAgain" class="alt" type="button">Main lagi</button></div></div></div>
+<div id="start"><div class="box"><div class="big">🔧🤖⚙️</div><h1>Bengkel Robot</h1><p>Setiap misi butuh robot yang berbeda. Pilih kaki, tangan, dan sensornya, lalu uji di lintasan!</p><button id="btnStart" class="go" type="button">▶ Mulai</button></div></div>
+<script>window.LAB_ID='bengkel-robot';addEventListener('error',function(e){if(!e.filename||!/app\.js|lab\.js/.test(e.filename))return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.textContent='Gagal memuat game. Coba muat ulang.'}});</script>
+<script src="/core/config.js?v=2"></script>
+<script src="/core/tumbuhtahu-core.js?v=1.6.0"></script>
+<script src="/core/eco-lite.js?v=1" data-game="bengkel" data-reward="level_selesai"></script>
+<script src="/core/lab.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="music.js?v=6"></script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
+<script src="/core/tampilan.js?v=3"></script>
+</body>
+</html>

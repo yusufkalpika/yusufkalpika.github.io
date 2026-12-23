@@ -19,6 +19,7 @@
     baru: '<path d="M20 11a8 8 0 00-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0014.5 3.5L20 15M20 20v-5h-5"/>',
     mobil: '<path d="M3 16v-4l2.5-5.5h13L21 12v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
     jalan: '<circle cx="13" cy="4.5" r="2"/><path d="M8 21l3-7-1-5 4 1 3 3M10 9l-3 3M11 14l4 3 1 4"/>',
+    robot: '<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 13v2M15 13v2M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/>',
     turbo: '<path d="M4 5l7 7-7 7M12 5l7 7-7 7"/>',
     rem: '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M8 12h8"/>',
     tangga: '<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>',
@@ -30,7 +31,7 @@
     kanan: '<path d="M20 4v6h-6"/><path d="M19.500 10A8 8 0 1020 14"/>',
     atur: '<path d="M10.1 5.2L10.4 2.5L13.6 2.5L13.9 5.2L15.5 5.8L17.5 4.2L19.8 6.5L18.2 8.5L18.8 10.1L21.5 10.4L21.5 13.6L18.8 13.9L18.2 15.5L19.8 17.5L17.5 19.8L15.5 18.2L13.9 18.8L13.6 21.5L10.4 21.5L10.1 18.8L8.5 18.2L6.5 19.8L4.2 17.5L5.8 15.5L5.2 13.9L2.5 13.6L2.5 10.4L5.2 10.1L5.8 8.5L4.2 6.5L6.5 4.2L8.5 5.8z"/><circle cx="12" cy="12" r="3"/>'
   };
-  var PETA = { '🏠': 'rumah', '🎛️': 'menu', '🔊': 'suara', '🔇': 'bisu', '📷': 'kamera', '🎥': 'kamera', '↩️': 'kembali', '↶': 'kembali', '🎵': 'musik', '🔔': 'bel', '📯': 'klakson', '🚨': 'sirene', '📖': 'buku', '👁': 'mata', '👁️': 'mata', '💡': 'lampu', '🔄': 'baru', '🚗': 'mobil', '🚶': 'jalan', '🚀': 'turbo', '🛑': 'rem', '🪜': 'tangga', '↔️': 'kaki', '💦': 'air', '🐦': 'burung', '🫧': 'gelembung', '↺': 'kiri', '↻': 'kanan' };
+  var PETA = { '🏠': 'rumah', '🎛️': 'menu', '🔊': 'suara', '🔇': 'bisu', '📷': 'kamera', '🎥': 'kamera', '↩️': 'kembali', '↶': 'kembali', '🎵': 'musik', '🔔': 'bel', '📯': 'klakson', '🚨': 'sirene', '📖': 'buku', '👁': 'mata', '👁️': 'mata', '💡': 'lampu', '🔄': 'baru', '🚗': 'mobil', '🚶': 'jalan', '🤖': 'robot', '🚀': 'turbo', '🛑': 'rem', '🪜': 'tangga', '↔️': 'kaki', '💦': 'air', '🐦': 'burung', '🫧': 'gelembung', '↺': 'kiri', '↻': 'kanan' };
   function url(n) { return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + P[n] + '</svg>') + '")'; }
   function beriIkon(el, n) { if (el.dataset.ik === n) return; el.dataset.ik = n; el.style.setProperty('--ik', url(n)); }
   function ikon(el) {

@@ -1,0 +1,2 @@
+#isiK{display:flex;flex-direction:column;gap:8px;flex:1}.tengah{display:block;text-align:center;font-size:18px;font-weight:800}.ket{color:var(--muted);font-size:14px!important}
+.tumpuk{display:flex;flex-direction:column;gap:8px}#jawab .tipis{font-size:15px;min-height:50px;line-height:1.25;overflow-wrap:anywhere}#jawab .aksi:disabled{opacity:.35}

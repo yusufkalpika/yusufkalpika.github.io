@@ -1,0 +1,9 @@
+#blok{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.b{display:grid;place-items:center;height:48px;padding:0;border:0;border-radius:13px;color:#fff}
+#blok .b{height:44px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.b.M{background:#2583e8}.b.L,.b.R{background:#8a56e8}.b.J{background:#d9552c}.b.U{background:#0f8f68}.b.K{background:#b0337f}
+.slot{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:5px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.07)}.slot.on{border-color:var(--accent)}.slot.u{background:rgba(61,220,151,.16)}
+.slot .b{height:36px;border-radius:10px}.slot svg.i{width:22px;height:22px}.b.kosong{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.22)}
+.b.kini{outline:3px solid #ffd166;outline-offset:0}.b.salah{outline:3px solid #ff5d6c;background:#a51d2d}.sorot{animation:sorot .6s ease-in-out 5 alternate}@keyframes sorot{to{outline:4px solid #ffd166;transform:scale(1.08)}}
+.kali{margin-left:auto;display:flex;align-items:center;gap:4px;color:#fff;border-radius:12px}.kali button{width:34px;height:30px;padding:0;font-size:18px;font-weight:800;line-height:1}.kali b{min-width:32px;text-align:center;font-size:16px}
+#ulang{display:flex;flex-direction:column;gap:6px}.kaki{display:grid;grid-template-columns:48px 48px 1fr;gap:6px;margin-top:auto}.kc{display:grid;place-items:center;height:52px;padding:0;border-radius:16px}.kaki .aksi{min-height:52px;font-size:15px;padding:4px 6px;gap:6px}
+#kerja{gap:6px;padding:8px}
