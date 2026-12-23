@@ -21,3 +21,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #38
 .tanya details{border-bottom:1px solid rgba(255,255,255,.14)}
 .tanya summary{min-height:56px;padding:14px 4px;font-weight:700;cursor:pointer}
 .tanya details p{margin:0;padding:0 4px 18px}
+/* Tema terang */
+[data-tema=terang]{color-scheme:light}
+[data-tema=terang] body{color:#17204a;background:#eaf4ff}
+[data-tema=terang] .atas a{background:#fff;color:#17204a}
+[data-tema=terang] h2{color:#8a3f00}
+[data-tema=terang] p,[data-tema=terang] li{color:#33406a}
+[data-tema=terang] a:not(.btn){color:#0b5fa5}
+[data-tema=terang] .muted{color:#4a5678}
+[data-tema=terang] .g,[data-tema=terang] .kaki,[data-tema=terang] .tanya details{border-color:#c3d6ee}
+[data-tema=terang] .g .u{background:#d3f3e2;color:#0b6e45}

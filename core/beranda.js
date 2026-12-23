@@ -52,7 +52,12 @@
     var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k[0]; b.innerHTML = '<b>' + k[1] + '</b><small>' + k[2] + '</small>';
     b.onclick = function () { TTK.setel(k[0]); tanda(); }; $('kual').appendChild(b);
   });
+  [['gelap', 'Gelap'], ['terang', 'Terang'], ['ikut', 'Ikut perangkat']].forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k[0]; b.innerHTML = '<b>' + k[1] + '</b>';
+    b.onclick = function () { TTT.setel(k[0]); tanda(); }; $('tema').appendChild(b);
+  });
   function tanda() {
+    [].forEach.call($('tema').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === TTT.pilihan())); });
     [].forEach.call($('kual').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === TTK.mode())); });
     $('musik').setAttribute('aria-checked', String(!baca('tt-musik-mati')));
   }

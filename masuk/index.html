@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1030">
+<script src="/core/tema.js?v=1"></script>
 <meta name="robots" content="noindex">
 <title>Masuk — Tumbuh Tahu Main</title>
 <meta name="description" content="Masuk akun orang tua Tumbuh Tahu Main untuk menyimpan progres anak.">
@@ -50,6 +51,11 @@ select{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14
 .card2{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06)}
 .card2 div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15px}
 .card2 span{color:var(--muted)}
+[data-tema=terang]{--bg:#eaf4ff;--card:#fff;--line:#b5c9e4;--fg:#17204a;--muted:#4a5678;--accent:#a34a00;--accent2:#0b5fa5;--go:#0b6e45;--bad:#b4232f;color-scheme:light}
+[data-tema=terang] body{background:var(--bg)}
+[data-tema=terang] :is(input,select){background:#fff!important}
+[data-tema=terang] :is(.keys button,button.ghost,.help,.card2,.avatars button){background:#e4eefb}
+[data-tema=terang] .avatars button.on{background:#ffe9b8}
 </style>
 </head>
 <body>

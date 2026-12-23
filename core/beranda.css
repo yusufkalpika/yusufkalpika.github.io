@@ -1,5 +1,5 @@
 /* Beranda Ruang Main sebagai aplikasi. Latar polos dan tanpa animasi terus-menerus supaya guliran ringan di HP. */
-:root{--bg:#10163a;--card:#1b2350;--card2:#262f63;--line:#323c74;--fg:#f4f6ff;--muted:#b3bde0;--accent:#ffd166;--accent2:#38bdf8;--go:#3ddc97;--rel:96px;
+:root{--bg:#10163a;--card:#1b2350;--card2:#262f63;--line:#323c74;--fg:#f4f6ff;--muted:#b3bde0;--accent:#ffd166;--accent2:#38bdf8;--go:#3ddc97;--rel:96px;--menu:#0b1030;--hijau:#3ddc97;--ikon:#ffd166;--taut:#7dd3fc;--mati:#4a5590;color-scheme:dark;
 --font:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
 --ka:env(safe-area-inset-left,0px);--kn:env(safe-area-inset-right,0px);--bw:env(safe-area-inset-bottom,0px);--at:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -10,7 +10,7 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 a,button{color:inherit;font-family:var(--font)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 /* Menu utama: rel kiri. HP tegak: bar bawah. */
-.rel{position:fixed;z-index:5;left:0;top:0;bottom:0;width:calc(var(--rel) + var(--ka));padding:calc(10px + var(--at)) 8px calc(10px + var(--bw)) calc(8px + var(--ka));display:flex;flex-direction:column;justify-content:center;gap:8px;background:#0b1030;border-right:1px solid var(--line)}
+.rel{position:fixed;z-index:5;left:0;top:0;bottom:0;width:calc(var(--rel) + var(--ka));padding:calc(10px + var(--at)) 8px calc(10px + var(--bw)) calc(8px + var(--ka));display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--menu);border-right:1px solid var(--line)}
 .rel a{flex:0 1 76px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;line-height:1.1}
 .rel a[aria-current]{background:var(--accent);color:#2a1d00}
 .isi{margin-left:calc(var(--rel) + var(--ka));padding:calc(14px + var(--at)) calc(20px + var(--kn)) calc(24px + var(--bw)) 20px}
@@ -32,14 +32,14 @@ h2{margin:0;font-size:18px;font-weight:800}
 .card:active{background:var(--card2)}
 .card img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#26306a}
 .card span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:6px 14px;font-weight:800;font-size:16px;line-height:1.2}
-.card small{flex:none;color:var(--go);font-size:13px;font-weight:700}
+.card small{flex:none;color:var(--hijau);font-size:13px;font-weight:700}
 @media(hover:hover){.card:hover{background:var(--card2)}}
 /* Baris menu */
 .daftar{border-radius:20px;background:var(--card);overflow:hidden;margin-bottom:14px}
 .baris{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:8px 18px;border:0;border-top:1px solid var(--line);background:none;text-align:left;text-decoration:none;font-size:16px;cursor:pointer}
 .baris:first-child{border-top:0}.baris:active{background:var(--card2)}
 .baris>span{flex:1;min-width:0}.baris b{display:block;font-weight:800}.baris small{display:block;color:var(--muted);font-size:14px}.baris small:empty{display:none}
-.baris svg:first-child{color:var(--accent)}.baris svg:last-child{width:20px;height:20px;color:var(--muted)}
+.baris svg:first-child{color:var(--ikon)}.baris svg:last-child{width:20px;height:20px;color:var(--muted)}
 .kecil .baris{min-height:56px}
 /* Pengaturan */
 .kartu{border-radius:20px;background:var(--card);padding:16px 18px;margin-bottom:14px}
@@ -49,15 +49,15 @@ h2{margin:0;font-size:18px;font-weight:800}
 .pilih button{min-height:64px;padding:8px 12px;border:2px solid var(--line);border-radius:16px;background:none;text-align:left;cursor:pointer;font-size:16px}
 .pilih button b{display:block;font-weight:800}.pilih button small{color:var(--muted);font-size:13px}
 .pilih button[aria-pressed=true]{border-color:var(--accent);background:rgba(255,209,102,.14)}
-.saklar{position:relative;width:60px;height:36px;border:0;border-radius:18px;background:#4a5590;cursor:pointer;flex:none}
+.saklar{position:relative;width:60px;height:36px;border:0;border-radius:18px;background:var(--mati);cursor:pointer;flex:none}
 .saklar::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .15s}
 .saklar[aria-checked=true]{background:var(--go)}.saklar[aria-checked=true]::after{transform:translateX(24px)}
 .tentang{color:var(--muted);font-size:14px;margin:18px 4px 0}
 /* Profil */
 .hp-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px;border-radius:20px;background:var(--card)}
 .hp-ava{width:60px;height:60px;border-radius:18px;background:var(--card2);display:grid;place-items:center;font-size:32px}
-.hp-who{flex:1;min-width:170px}.hp-who b{font-size:20px}.hp-age{margin-left:6px;color:var(--go);font-size:14px;font-weight:700}
-.hp-sub{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.hp-sub a{color:#7dd3fc}.hp-adm{color:var(--accent);font-weight:700}
+.hp-who{flex:1;min-width:170px}.hp-who b{font-size:20px}.hp-age{margin-left:6px;color:var(--hijau);font-size:14px;font-weight:700}
+.hp-sub{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.hp-sub a{color:var(--taut)}.hp-adm{color:var(--ikon);font-weight:700}
 .hp-btn{min-height:48px;padding:0 20px;border:0;border-radius:24px;font:800 16px var(--font);background:var(--accent);color:#2a1d00;cursor:pointer}
 .hp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .hp-stats div{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column}
@@ -76,3 +76,7 @@ h2{margin:0;font-size:18px;font-weight:800}
 .hp-sub a{display:inline-flex;align-items:center;min-height:44px}
 .logo{display:block;height:84px;width:auto}
 @media(max-height:460px){.logo{height:66px}}
+/* Tema terang */
+:root[data-tema=terang]{--bg:#eaf4ff;--card:#fff;--card2:#dcebff;--line:#c3d6ee;--fg:#17204a;--muted:#4a5678;--menu:#fff;--hijau:#0b6e45;--ikon:#a34a00;--taut:#0b5fa5;--go:#15803d;--mati:#8493b5;--accent2:#0b72c4;color-scheme:light}
+.pilih.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-tema=terang] .pilih button[aria-pressed=true]{border-color:var(--ikon);background:#fff1d1}

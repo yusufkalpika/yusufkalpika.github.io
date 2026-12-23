@@ -6,7 +6,7 @@
 <script src="/core/config.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tumbuh Tahu Main — Kumpulan Game Anak</title>
-<meta name="description" content="16 game 3D gratis untuk anak usia 3 tahun ke atas: berhitung, warna, hewan, rambu, memasak, dan puzzle. Tanpa iklan, tanpa obrolan, ada kontrol orang tua.">
+<meta name="description" content="16 game gratis untuk anak usia 3 tahun ke atas: berhitung, warna, hewan, rambu, memasak, dan puzzle. Tanpa iklan, tanpa obrolan, ada kontrol orang tua.">
 <link rel="canonical" href="https://main.tumbuhtahu.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
@@ -18,10 +18,11 @@
 <script src="/core/halaman.js?v=2"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#10163a">
+<script src="/core/tema.js?v=1"></script>
 <link rel="apple-touch-icon" href="/icons/icon-192.png?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b2350'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23ffd166'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/core/font/nunito.css?v=1">
-<link rel="stylesheet" href="/core/beranda.css?v=2">
+<link rel="stylesheet" href="/core/beranda.css?v=3">
 <script src="/core/kualitas.js?v=2"></script>
 </head>
 <body>
@@ -53,6 +54,7 @@
   </section>
   <section class="tab" id="t-atur" aria-label="Pengaturan" hidden>
     <h1>Pengaturan</h1>
+    <div class="kartu"><h2>Tampilan</h2><div class="pilih tiga" id="tema" role="group" aria-label="Tampilan"></div></div>
     <div class="kartu"><h2>Kualitas gambar</h2><div class="pilih" id="kual" role="group" aria-label="Kualitas gambar"></div></div>
     <div class="kartu geser"><h2 id="lm">Musik</h2><button type="button" id="musik" class="saklar" role="switch" aria-labelledby="lm"></button></div>
     <div class="kartu geser hanya-web pasang"><div><h2>Pasang di layar utama</h2><p id="caraPasang">Menu browser, lalu <b>Tambahkan ke layar utama</b></p></div><button type="button" class="hp-btn" id="btnPasang" hidden>Pasang</button></div>
@@ -62,7 +64,7 @@
 <script src="games.js?v=30"></script>
 <script src="/core/tumbuhtahu-core.js?v=1.5.2"></script>
 <script src="/core/hub-panel.js?v=3"></script>
-<script src="/core/beranda.js?v=1"></script>
+<script src="/core/beranda.js?v=2"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});</script>
 </body>
 </html>
