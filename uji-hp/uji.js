@@ -46,7 +46,7 @@
     if (!jalan) return null; var fr = [], lalu = 0, mulai = 0; await Promise.race([new Promise(function (ok) { w.requestAnimationFrame(function hit(t) { if (lalu) fr.push(t - lalu); else mulai = t; lalu = t; if (fr.length % 20 === 1) $('kini').textContent = label + ': ' + Math.round(fr.length * 1000 / Math.max(1, t - mulai)) + ' gambar/detik'; if (t - mulai < UKUR && jalan) w.requestAnimationFrame(hit); else ok(); }); }), tidur(UKUR + 6000)]);
     tekan('keyup'); if (!jalan) return null; if (galat) return { n: 'gagal', sebab: galat }; if (fr.length < 5) return { n: 'berat', fps: Math.round(fr.length * 1000 / UKUR), muat: siap, lambat: 0 };
     var tot = fr.reduce(function (a, b) { return a + b; }, 0), fps = Math.round(fr.length * 1000 / tot), s = fr.slice().sort(function (a, b) { return a - b; }), lambat = Math.round(s[Math.floor(s.length * 0.95)]);
-    return { n: fps >= 45 && lambat <= 45 ? 'lancar' : fps >= 27 ? 'cukup' : 'berat', fps: fps, muat: siap, lambat: lambat };
+    return { n: fps >= 45 && lambat <= 45 ? 'lancar' : fps >= 27 ? 'cukup' : 'berat', fps: fps, muat: siap, lambat: lambat, tajam: w.TTK && w.document.querySelector('canvas') ? +w.TTK.rasio().toFixed(2) : 0 };
   }
   async function uji(daftar) {
     if (jalan) return; if (innerHeight > innerWidth && innerWidth < 600) { $('putusan').hidden = false; $('putusan').textContent = 'Putar HP mendatar dulu, lalu tekan lagi.'; return; }
@@ -58,7 +58,7 @@
   $('henti').onclick = function () { jalan = false; };
   document.addEventListener('visibilitychange', function () { if (document.hidden && jalan) jalan = false; });
   $('salin').onclick = async function () {
-    var t = 'Uji HP Tumbuh Tahu Main\n' + alat + '\nLayar ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio + ', kualitas ' + mode() + '\n' + G.map(function (g) { var h = hasil[g.id]; return g.title + ': ' + (!h ? 'belum' : h.n === 'gagal' ? 'GAGAL ' + h.sebab : LABEL[h.n] + ', ' + h.fps + ' fps, terlambat ' + h.lambat + ' ms, muat ' + h.muat + ' dtk'); }).join('\n'), b = this, ok = false;
+    var t = 'Uji HP Tumbuh Tahu Main\n' + alat + '\nLayar ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio + ', kualitas ' + mode() + '\n' + G.map(function (g) { var h = hasil[g.id]; return g.title + ': ' + (!h ? 'belum' : h.n === 'gagal' ? 'GAGAL ' + h.sebab : LABEL[h.n] + ', ' + h.fps + ' fps, terlambat ' + h.lambat + ' ms, muat ' + h.muat + ' dtk' + (h.tajam ? ', ketajaman ' + h.tajam : '')); }).join('\n'), b = this, ok = false;
     try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) {} a.remove(); }
     b.textContent = ok ? 'Tersalin' : 'Gagal menyalin'; setTimeout(function () { b.textContent = 'Salin hasil'; }, 1800);
   };
