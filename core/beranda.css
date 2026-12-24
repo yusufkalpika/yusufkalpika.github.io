@@ -41,6 +41,7 @@ h2{margin:0;font-size:18px;font-weight:800}
 .baris>span{flex:1;min-width:0}.baris b{display:block;font-weight:800}.baris small{display:block;color:var(--muted);font-size:14px}.baris small:empty{display:none}
 .baris svg:first-child{color:var(--ikon)}.baris svg:last-child{width:20px;height:20px;color:var(--muted)}
 .kecil .baris{min-height:56px}
+.sub{margin:22px 4px 10px}.baris img{flex:none;width:52px;height:48px;object-fit:contain}
 /* Pengaturan */
 .kartu{border-radius:20px;background:var(--card);padding:16px 18px;margin-bottom:14px}
 .kartu p{margin:2px 0 0;color:var(--muted);font-size:14px}
