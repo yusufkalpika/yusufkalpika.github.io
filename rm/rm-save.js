@@ -344,6 +344,8 @@
   window.RM = {
     ready: ready,
     session: getSession,
+    /** Memanggil fungsi server. akun=true: memakai login orang tua. */
+    rpc: function (nama, isi, akun) { return (akun ? getSession() : Promise.resolve(null)).then(function (s) { if (akun && !s) throw new Error('perlu-masuk'); return api('/rest/v1/rpc/' + nama, { body: isi || {}, token: s && s.access_token }); }); },
     user: function () { var s = readJSON(SK); return s && s.user; },
     sendCode: sendCode,
     verifyCode: verifyCode,

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<script src="/core/tema.js?v=1"></script>
+<title>Jadi penguji — Tumbuh Tahu Main</title>
+<meta name="description" content="Bantu mencoba aplikasi game anak Tumbuh Tahu Main sebelum terbit di Play Store.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Jadi penguji — Tumbuh Tahu Main">
+<meta property="og:description" content="Bantu mencoba aplikasi game anak Tumbuh Tahu Main sebelum terbit di Play Store.">
+<meta property="og:image" content="https://main.tumbuhtahu.com/icons/bagikan.png?v=3">
+<link rel="canonical" href="https://main.tumbuhtahu.com/penguji/">
+<link rel="icon" href="/icons/icon-192.png?v=2">
+<link rel="stylesheet" href="/core/font/nunito.css?v=1">
+<link rel="stylesheet" href="/core/halaman.css?v=3">
+<link rel="stylesheet" href="/masukan/formulir.css?v=1">
+<script src="/core/config.js?v=2"></script>
+<script src="/core/halaman.js?v=2"></script>
+</head>
+<body>
+<nav class="atas"><a href="/#ortu">Kembali</a></nav>
+<main>
+<section id="daftar">
+<h1>Jadi penguji Tumbuh Tahu Main</h1>
+<p>Bantu kami mencoba aplikasinya sebelum terbit di Play Store. Gratis dan tanpa iklan.</p>
+<ul>
+  <li>Memakai HP atau tablet <b>Android</b>.</li>
+  <li>Aplikasi tetap terpasang <b>14 hari</b> dan sesekali dimainkan.</li>
+  <li>Mengirim masukan singkat, sekitar 1 menit.</li>
+</ul>
+<form id="fDaftar" class="fm" novalidate>
+  <label for="email">Gmail yang dipakai di Play Store</label>
+  <input id="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@gmail.com" required>
+  <label for="hp">Jenis HP</label>
+  <input id="hp" type="text" maxlength="60" placeholder="Contoh: Redmi Note 14">
+  <label class="cek"><input id="setuju" type="checkbox"><span>Saya berusia 18 tahun ke atas dan setuju email saya dipakai untuk undangan uji aplikasi. <a href="/privasi/#penguji">Lihat aturannya</a></span></label>
+  <p class="galat" id="gDaftar" role="alert"></p>
+  <button class="btn" type="submit">Daftar</button>
+</form>
+</section>
+<section id="sudah" hidden>
+<h1>Terima kasih, Anda sudah terdaftar</h1>
+<p>Tautan pasangnya kami kirim lewat email atau WhatsApp setelah aplikasinya siap. Setelah tautan dibuka, tekan tombol untuk ikut menguji, lalu pasang dari Play Store.</p>
+<p class="aksi"><a class="btn" href="/">Coba gamenya di web</a><button class="btn dua" type="button" id="ajak">Ajak teman</button></p>
+</section>
+<section id="pemilik" hidden>
+<h1>Data penguji</h1>
+<p class="muted">Hanya tampil untuk akun pemilik.</p>
+<dl class="angka"><div><dt>Pendaftar</dt><dd id="nP">0</dd></div><div><dt>Masukan</dt><dd id="nM">0</dd></div><div><dt>Rata-rata bintang</dt><dd id="nB">-</dd></div><div><dt>Boleh dikutip</dt><dd id="nK">0</dd></div></dl>
+<p class="muted" id="kurang"></p>
+<p class="aksi"><button class="btn" type="button" id="sEmail">Salin semua email</button><button class="btn dua" type="button" id="sRingkas">Salin ringkasan masukan</button><button class="btn dua" type="button" id="uCsv">Unduh CSV</button></p>
+<p class="muted">Email ditempel di Play Console. Ringkasan masukan tidak memuat email atau nama, jadi aman ditempel di chat Claude untuk pengajuan.</p>
+<h2>Pendaftar</h2><ul class="lis" id="lP"></ul>
+<h2>Masukan</h2><ul class="lis" id="lM"></ul>
+</section>
+</main>
+<footer class="kaki"><a href="/bantuan/">Bantuan</a><a href="/privasi/">Kebijakan privasi</a><a href="mailto:kontak@tumbuhtahu.com">kontak@tumbuhtahu.com</a></footer>
+<script src="/rm/rm-save.js?v=6"></script>
+<script src="/masukan/formulir.js?v=1"></script>
+</body>
+</html>

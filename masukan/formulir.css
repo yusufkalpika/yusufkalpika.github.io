@@ -1,0 +1,17 @@
+/* Formulir penguji dan masukan */
+[hidden]{display:none!important}
+.fm{display:grid;gap:8px;max-width:520px;margin-top:20px}.fm label,.fm legend{font-weight:700;color:#f2f5ff;margin-top:10px;padding:0}
+.fm input[type=text],.fm input[type=email],.fm select,.fm textarea{width:100%;min-height:52px;padding:12px 16px;border:2px solid #4a588f;border-radius:16px;background:#141b45;color:#f2f5ff;font:600 17px/1.4 Nunito,system-ui,sans-serif}
+.fm textarea{resize:vertical}.fm ::placeholder{color:#a9b4d6;opacity:1}.fm :is(input,select,textarea):focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.fm .cek{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:#d5dcf2;min-height:44px;cursor:pointer}.cek input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:#ffd166}
+.fm .btn{justify-self:start;margin-top:8px}.btn[disabled]{opacity:.55;cursor:default}.btn.dua{background:none;color:inherit;box-shadow:inset 0 0 0 2px #ffd166}
+.galat{margin:0;color:#ffb4a8;font-weight:700}.galat:empty{display:none}
+.bin{border:0;margin:0;padding:0;min-width:0}.bin>div{display:flex;gap:4px;margin-top:8px}.bin label{position:relative;margin:0;cursor:pointer}.bin input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.bin svg{display:block;width:52px;height:52px;padding:4px;fill:#2a356b;stroke:#8b98cc;stroke-width:1.2}.bin .on svg{fill:#ffd166;stroke:#ffd166}.bin input:focus-visible+svg{outline:3px solid #38bdf8;border-radius:12px}
+.aksi{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0 8px}.angka div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 16px}.angka dt{color:#a9b4d6;font-size:15px}.angka dd{margin:0;font-size:26px;font-weight:800}
+.lis{list-style:none;margin:0;padding:0}.lis li{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);margin:0}.lis li>div{min-width:0;overflow-wrap:anywhere}.lis p{margin:2px 0}.lis button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:inherit;font:700 15px Nunito,sans-serif;cursor:pointer}
+[data-tema=terang] .fm label,[data-tema=terang] .fm legend{color:#17204a}[data-tema=terang] .fm .cek{color:#33406a}
+[data-tema=terang] .fm :is(input[type=text],input[type=email],select,textarea){background:#fff;color:#17204a;border-color:#7f93bd}[data-tema=terang] .fm ::placeholder{color:#5b678c}
+[data-tema=terang] .galat{color:#a3260f}[data-tema=terang] .btn.dua{color:#17204a;box-shadow:inset 0 0 0 2px #8a3f00}[data-tema=terang] .cek input{accent-color:#8a3f00}
+[data-tema=terang] .bin svg{fill:#fff;stroke:#7f93bd}[data-tema=terang] .bin .on svg{fill:#f2a900;stroke:#8a3f00}
+[data-tema=terang] .angka div{background:#fff}[data-tema=terang] .angka dt{color:#4a5678}[data-tema=terang] .lis li{border-color:#c3d6ee}[data-tema=terang] .lis button{background:#fff}
