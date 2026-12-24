@@ -33,7 +33,7 @@
         if (dikenal.has(m)) return; dikenal.add(m);
         if (atur.bahan === false || !m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.metalness > (atur.logam || 0.45) || m.envMap || m.normalMap || m.metalnessMap || m.roughnessMap || Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')) return;
         if (m.version) m.needsUpdate = true;
-        m.isMeshStandardMaterial = false; m.isMeshLambertMaterial = true; m.type = 'MeshLambertMaterial'; m.defines = undefined;
+        m.isMeshStandardMaterial = false; m.isMeshLambertMaterial = true; Object.defineProperty(m, 'type', { value: 'MeshLambertMaterial', writable: true, configurable: true, enumerable: true }); /* di Three lama 'type' hanya getter */ m.defines = undefined;
         m.combine = 0; m.reflectivity = 1; m.refractionRatio = 0.98; m.specularMap = null;
       }
       // --- 2. penggabungan
