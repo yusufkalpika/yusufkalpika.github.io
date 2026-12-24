@@ -80,3 +80,4 @@ h2{margin:0;font-size:18px;font-weight:800}
 :root[data-tema=terang]{--bg:#eaf4ff;--card:#fff;--card2:#dcebff;--line:#c3d6ee;--fg:#17204a;--muted:#4a5678;--menu:#fff;--hijau:#0b6e45;--ikon:#a34a00;--taut:#0b5fa5;--go:#15803d;--mati:#8493b5;--accent2:#0b72c4;color-scheme:light}
 .pilih.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}
 [data-tema=terang] .pilih button[aria-pressed=true]{border-color:var(--ikon);background:#fff1d1}
+.kartu.baris{border-top:0;color:var(--fg)}

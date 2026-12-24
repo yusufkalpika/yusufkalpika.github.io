@@ -15,6 +15,20 @@
   'use strict';
 
   // === Isi dua nilai ini dari Supabase: Project Settings > API ===
+  // Dibuka oleh halaman Uji HP: pakai salinan simpanan di memori, tanpa akun dan tanpa musik,
+  // supaya pengujian tidak pernah mengubah progres, koin, atau data di server.
+  if (window.name === 'uji-hp') {
+    try {
+      var asli = window.localStorage, isi = new Map();
+      for (var q = 0; q < asli.length; q++) { var kq = asli.key(q); if (kq !== 'rm-session') isi.set(kq, asli.getItem(kq)); }
+      isi.set('tt-musik-mati', '1');
+      Object.defineProperty(window, 'localStorage', { configurable: true, value: {
+        getItem: function (k) { k = String(k); return isi.has(k) ? isi.get(k) : null; }, setItem: function (k, v) { isi.set(String(k), String(v)); },
+        removeItem: function (k) { isi.delete(String(k)); }, clear: function () { isi.clear(); }, key: function (i) { return Array.from(isi.keys())[i] || null; }, get length() { return isi.size; }
+      } });
+    } catch (e) {}
+  }
+
   var CFG = {
     url: 'https://bnacnaveonbtmhtntava.supabase.co',
     key: 'sb_publishable_5mgwKRmNJJL2W5BEKSDo_w_W6bxbegF',
