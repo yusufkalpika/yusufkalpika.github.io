@@ -42,6 +42,9 @@ h2{margin:0;font-size:18px;font-weight:800}
 .baris svg:first-child{color:var(--ikon)}.baris svg:last-child{width:20px;height:20px;color:var(--muted)}
 .kecil .baris{min-height:56px}
 .sub{margin:22px 4px 10px}.baris img{flex:none;width:52px;height:48px;object-fit:contain}
+/* kartu Smart RT di menu Orang Tua */
+.apk{background:#b34a00;color:#fff;border-top:0;padding-block:12px}.apk:active{background:#943d00}.apk em{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#b34a00;font-style:normal;font-weight:800}
+@media(max-width:560px){.apk{flex-wrap:wrap}.apk>span{flex:1 1 calc(100% - 68px)}.apk em{margin-left:68px}}
 /* Pengaturan */
 .kartu{border-radius:20px;background:var(--card);padding:16px 18px;margin-bottom:14px}
 .kartu p{margin:2px 0 0;color:var(--muted);font-size:14px}
