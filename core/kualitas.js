@@ -66,4 +66,18 @@
     else if (cepat >= 6 && kini < ATAP && t > tahan) { kini = Math.min(ATAP, kini * 1.12); cepat = 0; tahan = t + 12000; simpan(KA, kini.toFixed(2)); pasang(); }
   }
   requestAnimationFrame(detak);
+  // Layar HP tetap menyala selama game terbuka, juga saat tidak disentuh. Di aplikasi Android diurus MainActivity.
+  var layar = null, minta = false;
+  function nyala() {
+    if (layar || minta || document.hidden) return;
+    minta = true;
+    navigator.wakeLock.request('screen').then(function (k) {
+      minta = false; layar = k; k.addEventListener('release', function () { layar = null; });
+    }, function () { minta = false; }); // ditolak (misalnya hemat baterai): dicoba lagi saat layar disentuh
+  }
+  if (hp && navigator.wakeLock && !window.TTAndroid) {
+    document.addEventListener('visibilitychange', nyala); // kunci lepas sendiri saat pindah aplikasi
+    addEventListener('pointerdown', nyala, true);
+    nyala();
+  }
 })();
